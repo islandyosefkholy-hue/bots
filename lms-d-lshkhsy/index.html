@@ -45,18 +45,97 @@ button.btn.small{padding:7px 11px;font-size:14px}
 footer{text-align:center;color:#7a8a99;font-size:13px;padding:20px}
 .hidden{display:none}
 
-/* لمسة احترافية خفيفة — أيقونة البطل فقط (إضافة دون تغيير التصميم الأصلي) */
-.hero-ico{display:inline-flex;vertical-align:-12px;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;margin-inline-end:10px;color:#C9A227;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.45);box-shadow:0 0 24px rgba(201,162,39,.35);animation:heroFloat 4s ease-in-out infinite}
-.hero-ico svg{width:26px;height:26px}
 .brand-ico{display:inline-flex;vertical-align:-3px;width:20px;height:20px;color:#C9A227;margin-inline-end:6px}
 .brand-ico svg{width:20px;height:20px}
-@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
+
+/* ===== تصميم غني داكن — الطبقة المرئية فقط (الوظائف والـJS كما هي) ===== */
+:root{--bg:#0B1220;--card:#141d31;--text:#e8eef5;--muted:#9fb0c3;--line:#26334d;--navy:#0B2B4A;--gold:#C9A227;--gold2:#e9cd6a}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(201,162,39,.14),transparent 60%),radial-gradient(800px 500px at 10% 0%,rgba(56,189,248,.12),transparent 60%),#0B1220 !important;color:#e8eef5 !important}
+.topbar{background:rgba(7,15,30,.94) !important;border-bottom:1px solid rgba(201,162,39,.35);color:#e8eef5}
+.topbar a{color:#e9cd6a}
+header,header.hero{background:radial-gradient(640px 320px at 50% -40px,rgba(201,162,39,.24),transparent 70%),linear-gradient(160deg,#0d1b33,#0B1220 72%) !important;color:#fff;border-bottom:2px solid rgba(201,162,39,.5)}
+header h1,header.hero h1{color:#fff;text-shadow:0 2px 20px rgba(201,162,39,.4)}
+header p,header.hero p{color:#c3d0e0}
+.hero-scene{width:230px;max-width:82%;margin:2px auto 10px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.55));animation:sceneFloat 5s ease-in-out infinite}
+.hero-scene svg{width:100%;height:auto;display:block}
+.brand-ico{display:inline-flex;vertical-align:-3px;width:20px;height:20px;color:#C9A227;margin-inline-end:6px}
+.brand-ico svg{width:20px;height:20px}
+.card{background:linear-gradient(180deg,#16223a,#121b2e) !important;border:1px solid rgba(201,162,39,.28);box-shadow:0 8px 28px rgba(0,0,0,.45);color:#e8eef5;animation:cardIn .55s ease both}
+.card h2,.card h3,h2,h3{color:#f0d47a}
+.note,.disclaimer{background:#2a2113 !important;border-color:rgba(201,162,39,.5) !important;color:#f3e3ac !important}
+.tabs button,.tab-btn{background:#101a2e;color:#c3d0e0;border-color:#2c3d5c}
+.tabs button.active,.tab-btn.active{background:linear-gradient(135deg,#e3c766,#C9A227);color:#101a2c;border-color:#C9A227;box-shadow:0 4px 16px rgba(201,162,39,.4)}
+.btn{background:linear-gradient(135deg,#e3c766,#C9A227);color:#101a2c;box-shadow:0 4px 18px rgba(201,162,39,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,162,39,.5)}
+.btn.gold{background:linear-gradient(135deg,#e3c766,#C9A227);color:#101a2c}
+.btn.ghost{background:transparent;color:#e9cd6a;border-color:#C9A227}
+.btn.danger{background:linear-gradient(135deg,#e05252,#b3261e);color:#fff}
+input[type=text],input[type=date],input[type=number],input[type=password],input[type=email],input[type=time],select,textarea{background:#0f1a2e !important;color:#e8eef5;border-color:#2c3d5c !important}
+input::placeholder,textarea::placeholder{color:#7d8ea3}
+label{color:#e8eef5}
+table{color:#e8eef5}
+th{background:#0d1b33 !important;color:#e9cd6a}
+td,th{border-color:#26334d !important}
+tr:nth-child(even){background:#101a2e !important}
+.total-row td{background:#2a2113 !important}
+.muted,.hint{color:#9fb0c3 !important}
+a{color:#e9cd6a}
+.day{background:#101a2e;border-right-color:#C9A227}
+.day b{color:#f0d47a}
+.saved-trip{border-color:#26334d;background:#101a2e}
+.saved-trip b{color:#f0d47a}
+.checklist label{background:#101a2e;border-color:#26334d}
+.chips label{background:#101a2e;border-color:#2c3d5c;color:#e8eef5}
+.links a{background:#101a2e;border-color:#C9A227;color:#e9cd6a}
+.links a:hover{background:#C9A227;color:#101a2c}
+footer{color:#8ea0b5}
+.badge{background:rgba(201,162,39,.18);color:#e9cd6a;border:1px solid rgba(201,162,39,.5)}
+.progress{background:#1c2942}
+.drop{border-color:#2c3d5c;background:#101a2e}
+main,.container,.wrap{color:#e8eef5}
+/* حركات المشاهد */
+.anim-blink{transform-box:fill-box;transform-origin:center;animation:blink 3.4s ease-in-out infinite}
+.anim-float{animation:floatY 3s ease-in-out infinite}
+.anim-bob{animation:bob 2.6s ease-in-out infinite}
+.anim-pulse{transform-box:fill-box;transform-origin:center;animation:pulseSoft 2.4s ease-in-out infinite}
+.anim-grow{transform-box:fill-box;transform-origin:bottom;animation:growY 1.6s ease-out both}
+.anim-dash{stroke-dasharray:6 6;animation:dashMove 1.2s linear infinite}
+.anim-drift{animation:driftX 7s ease-in-out infinite alternate}
+.anim-fly{animation:flyPath 6s ease-in-out infinite}
+.anim-line{transform-box:fill-box;transform-origin:left center;animation:linePulse 2.4s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.08)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pulseSoft{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes growY{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+@keyframes dashMove{to{stroke-dashoffset:-24}}
+@keyframes driftX{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
+@keyframes flyPath{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(14px,-10px) rotate(-4deg)}}
+@keyframes linePulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+@keyframes sceneFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.hero-scene,.anim-blink,.anim-float,.anim-bob,.anim-pulse,.anim-drift,.anim-fly,.anim-line,.card{animation:none !important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>المساعد الشخصي <span>| بوتاتي</span></h1>
+<div class="hero-scene" aria-hidden="true"><svg viewBox="0 0 220 130" fill="none">
+<ellipse cx="110" cy="120" rx="72" ry="6" fill="#22d3ee" opacity=".2" class="anim-pulse"/>
+<line x1="110" y1="26" x2="110" y2="12" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+<circle cx="110" cy="9" r="5" fill="#22d3ee" class="anim-pulse"/>
+<rect x="58" y="26" width="104" height="80" rx="22" fill="#164e63" stroke="#22d3ee" stroke-width="2.5"/>
+<rect x="48" y="52" width="10" height="22" rx="4" fill="#22d3ee"/>
+<rect x="162" y="52" width="10" height="22" rx="4" fill="#22d3ee"/>
+<circle cx="90" cy="58" r="8" fill="#a5f3fc" class="anim-blink"/>
+<circle cx="130" cy="58" r="8" fill="#a5f3fc" class="anim-blink" style="animation-delay:.12s"/>
+<circle cx="76" cy="78" r="5" fill="#fb7185" opacity=".6"/>
+<circle cx="144" cy="78" r="5" fill="#fb7185" opacity=".6"/>
+<path d="M90 80 Q110 94 130 80" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round"/>
+<g class="anim-bob"><rect x="14" y="34" width="34" height="20" rx="9" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/><text x="31" y="48" font-size="13" fill="#5eead4" text-anchor="middle" font-weight="bold">✓</text></g>
+<g class="anim-bob" style="animation-delay:.9s"><rect x="172" y="30" width="34" height="20" rx="9" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/><text x="189" y="44" font-size="13" fill="#5eead4" text-anchor="middle" font-weight="bold">✓</text></g>
+<g class="anim-bob" style="animation-delay:1.6s"><rect x="176" y="84" width="30" height="18" rx="9" fill="#2a2113" stroke="#C9A227" stroke-width="1.5"/><text x="191" y="97" font-size="11" fill="#e9cd6a" text-anchor="middle" font-weight="bold">⏰</text></g>
+</svg></div>
+<h1>المساعد الشخصي <span>| بوتاتي</span></h1>
 <p>إحاطتك اليومية، مهامك، تذكيراتك، ملاحظاتك ومسودات ردودك — كلها في مكان واحد، محفوظة على جهازك.</p>
 </div></header>
 <div class="topbar"><a href="../index.html">← كل البوتات</a></div>

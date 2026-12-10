@@ -24,16 +24,66 @@ button.green{background:#1e7a34}
 small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 .progress{font-weight:700;color:#0B2B4A}
 
-/* light polish (batch 4): hero icon */
-.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #C9A227;border-radius:10px;background:rgba(201,162,39,.12);box-shadow:0 0 14px rgba(201,162,39,.35);vertical-align:middle;margin-inline-end:8px;animation:heroFloat 3.5s ease-in-out infinite}
-.hero-ico svg{width:24px;height:24px}
-.hero-ico.sm{width:26px;height:26px;border-radius:8px}
-.hero-ico.sm svg{width:16px;height:16px}
-@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
+/* rich dark theme (rich-4): visual layer only */
+:root{--acc:#60a5fa}
+body{background:radial-gradient(900px 480px at 85% -10%,rgba(96,165,250,.20),transparent 60%),radial-gradient(700px 420px at 10% 0%,rgba(56,130,246,.20),transparent 60%),#0B1220;color:#e8eef7}
+header{background:rgba(9,14,26,.85);border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+header h1{color:#fff}header h1 span{color:var(--acc)}
+header a{color:var(--acc)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-top:4px solid var(--acc);box-shadow:0 10px 30px rgba(0,0,0,.45);animation:cardIn .5s ease both}
+h2{color:#fff}h3{color:var(--acc)}
+input,select,textarea{background:#0f1a2e;color:#e8eef7;border:1px solid rgba(255,255,255,.16)}
+input::placeholder,textarea::placeholder{color:#7e8ea8}
+button{background:linear-gradient(135deg,var(--acc),#6b5a14);color:#0B1220;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .15s ease,box-shadow .15s ease}
+button:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.55)}
+button.ghost{background:transparent;color:#e8eef7;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+button.green{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff}
+.tabs button{background:rgba(255,255,255,.08);color:#dbe4f0;box-shadow:none}
+.tabs button.on{background:var(--acc);color:#0B1220}
+.note{background:rgba(96,165,250,.10);border:1px solid rgba(96,165,250,.35);color:#f3e9c8}
+.item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)}
+.bar{background:rgba(255,255,255,.12)}.bar i{background:var(--acc)}
+small{color:#9fb0c8}.progress{color:var(--acc)}
+.hero-scene{margin:6px auto 4px;max-width:520px;text-align:center}
+.hero-scene svg{width:100%;max-width:420px;height:auto;filter:drop-shadow(0 0 18px rgba(96,165,250,.35))}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulseO{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes growY{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes riseY{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes scanY{0%{transform:translateY(0)}50%{transform:translateY(76px)}100%{transform:translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes waveBar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@keyframes ringPulse{0%{opacity:.9}50%{opacity:.25}100%{opacity:.9}}
+.a-float{animation:floatY 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.a-pulse{animation:pulseO 2.2s ease-in-out infinite}
+.a-sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.a-grow{animation:growY 1.2s ease both;transform-box:fill-box;transform-origin:bottom}
+.a-rise{animation:riseY .8s ease both;transform-box:fill-box}
+.a-scan{animation:scanY 2.6s ease-in-out infinite}
+.a-twinkle{animation:twinkle 2s ease-in-out infinite}
+.a-swing{animation:swing 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+.a-bar{animation:waveBar 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.a-wave-ring{animation:ringPulse 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
-<body><header><h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M4 7h16"/><path d="M7 7l-2.6 5.4a2.9 2.9 0 0 0 5.2 0L7 7z"/><path d="M17 7l-2.6 5.4a2.9 2.9 0 0 0 5.2 0L17 7z"/></svg></span>بوت الرأي التاني <span>— حبظلم</span></h1><a href="../"><span class="hero-ico sm"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M4 7h16"/><path d="M7 7l-2.6 5.4a2.9 2.9 0 0 0 5.2 0L7 7z"/><path d="M17 7l-2.6 5.4a2.9 2.9 0 0 0 5.2 0L17 7z"/></svg></span>← كل البوتات</a></header>
-<main><p>اكتب أي قرار محيّرك، وخذ رأياً ثانياً صريحاً بالعربي: إيجابيات وسلبيات كل خيار، ونقطة عمياء، وخطوة عملية.</p><div class="tabs"><button class="on" onclick="tab(this,'t1')">قرار جديد</button><button onclick="tab(this,'t2')">قراراتي المحفوظة</button></div>
+<body><header><h1>بوت الرأي التاني <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
+<main><div class="hero-scene"><svg viewBox="0 0 320 120" fill="none" aria-hidden="true">
+<g class="a-swing">
+<path d="M160 22 V96" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+<path d="M96 34 L224 34" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+<path d="M96 34 L70 76 M96 34 L122 76" stroke="#60a5fa" stroke-width="2"/>
+<path d="M70 76 a26 14 0 0 0 52 0 Z" fill="#60a5fa" opacity=".75"/>
+<path d="M224 34 L198 76 M224 34 L250 76" stroke="#60a5fa" stroke-width="2"/>
+<path d="M198 76 a26 14 0 0 0 52 0 Z" fill="#60a5fa" opacity=".75"/>
+</g>
+<circle cx="160" cy="18" r="6" fill="#60a5fa"/>
+<path d="M138 104 H182" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+<path class="a-twinkle" d="M272 18 l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
+<path class="a-twinkle" style="animation-delay:.8s" d="M48 22 l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fff"/>
+</svg></div><p>اكتب أي قرار محيّرك، وخذ رأياً ثانياً صريحاً بالعربي: إيجابيات وسلبيات كل خيار، ونقطة عمياء، وخطوة عملية.</p><div class="tabs"><button class="on" onclick="tab(this,'t1')">قرار جديد</button><button onclick="tab(this,'t2')">قراراتي المحفوظة</button></div>
 <div class="tab on" id="t1"><div class="card"><h2>ما القرار؟</h2>
 <textarea id="dilemma" rows="2" placeholder="اكتب القرار... مثال: أستقيل من شغلي وأفتح مشروعي؟"></textarea>
 <textarea id="opts" rows="3" placeholder="الخيارات، خيار في كل سطر — مثال: أستقيل الآن / أنتظر سنة / أعمل المشروع جنب الشغل"></textarea>
