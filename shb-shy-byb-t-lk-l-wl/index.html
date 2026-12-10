@@ -28,9 +28,17 @@ label{font-weight:700;color:#0B2B4A;font-size:15px}
 .bar>i{display:block;height:100%;background:#0B2B4A}
 .bar.gold>i{background:#C9A227}
 .big{font-size:28px;font-weight:800;color:#0B2B4A}
+
+/* hero-ico polish — light touch only */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#8a6d1d);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.sm{width:28px;height:28px;border-radius:8px;margin-inline-end:6px;animation:none}
+.hero-ico.sm svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head><body>
-<div class="topbar"><a href="../index.html">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<header><h1>💚 صاحب صحي بيبعت لك الأول</h1><p>يراقب نومك وخطواتك وطاقتك — وينبّهك قبل ما تتعب</p></header>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span><span class="hero-ico sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/><path d="M6 12h3l1.5-2.5 2 5L14 12h4"/></svg></span>بوتاتي — حبظلم</span></div>
+<header><h1><span class="hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/><path d="M6 12h3l1.5-2.5 2 5L14 12h4"/></svg></span>صاحب صحي بيبعت لك الأول</h1><p>يراقب نومك وخطواتك وطاقتك — وينبّهك قبل ما تتعب</p></header>
 <main>
 <div class="note">⚠️ <b>ملاحظة صادقة:</b> هذا البوت <b>ليس طبيباً ولا بديلاً عن الطبيب</b>، ولا يشخّص ولا يصف علاجاً. تنبيهاته مبنية فقط على الأرقام التي تسجّلها أنت هنا، وهي إرشادات عامة. عند أي أعراض مقلقة راجع طبيباً فوراً.</div>
 

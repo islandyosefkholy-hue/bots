@@ -40,11 +40,19 @@ ul.tight li{margin:5px 0}
 .drop:hover{background:#e2eaf3}
 footer{text-align:center;color:#7a8a99;font-size:13px;padding:20px}
 .hidden{display:none}
+
+/* لمسة احترافية خفيفة — أيقونة البطل فقط (إضافة دون تغيير التصميم الأصلي) */
+.hero-ico{display:inline-flex;vertical-align:-12px;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;margin-inline-end:10px;color:#C9A227;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.45);box-shadow:0 0 24px rgba(201,162,39,.35);animation:heroFloat 4s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px}
+.brand-ico{display:inline-flex;vertical-align:-3px;width:20px;height:20px;color:#C9A227;margin-inline-end:6px}
+.brand-ico svg{width:20px;height:20px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>🎬 ملخص الفيديو <span>| بوتاتي</span></h1>
+<h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></span>ملخص الفيديو <span>| بوتاتي</span></h1>
 <p>الصق نص الفيديو أو ارفع ملف الترجمة، واحصل على ملخص ونقاط رئيسية وقرارات ومهام — كل ذلك داخل متصفحك.</p>
 </div></header>
 <div class="topbar"><a href="../index.html">← كل البوتات</a></div>

@@ -26,9 +26,17 @@ label{font-weight:700;color:#0B2B4A;font-size:15px}
 .msg{background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;border:1px solid #dbe4ea}
 .msg.me{background:#dcf8c6;border-color:#bfe3a8}
 .big{font-size:26px;font-weight:800;color:#0B2B4A}
+
+/* hero-ico polish — light touch only */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#8a6d1d);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.sm{width:28px;height:28px;border-radius:8px;margin-inline-end:6px;animation:none}
+.hero-ico.sm svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head><body>
-<div class="topbar"><a href="../index.html">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<header><h1>🍔 وكيل يطلب الأكل من الشات</h1><p>قول «أنا جعان» — وهو يقترح ويجهّز الطلب، وأنت تؤكده بنفسك</p></header>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span><span class="hero-ico sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M12 11V9"/><circle cx="12" cy="8" r="1"/><path d="M2 20h20"/></svg></span>بوتاتي — حبظلم</span></div>
+<header><h1><span class="hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M12 11V9"/><circle cx="12" cy="8" r="1"/><path d="M2 20h20"/></svg></span>وكيل يطلب الأكل من الشات</h1><p>قول «أنا جعان» — وهو يقترح ويجهّز الطلب، وأنت تؤكده بنفسك</p></header>
 <main>
 <div class="note">⚠️ <b>ملاحظة صادقة:</b> هذه النسخة صفحة مستقلة — <b>ليست متصلة بأي تطبيق توصيل</b> (لا طلبات ولا غيره)، ولا تطلب فعلياً ولا تدفع. هي تقترح أطباقاً من ذوقك المحفوظ، وتجهّز ملخص طلب جاهز للنسخ وروابط بحث عن المطاعم، وأنت تطلب بنفسك من التطبيق أو المطعم.</div>
 

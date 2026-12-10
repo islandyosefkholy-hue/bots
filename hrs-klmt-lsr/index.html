@@ -31,8 +31,16 @@ small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-widt
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid #e0d6c0;padding:7px;text-align:right}
 .mono{font-family:monospace;direction:ltr;text-align:left;word-break:break-all}
 footer{text-align:center;color:#666;padding:16px;font-size:13px}
+
+/* hero-ico polish — light touch only */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#8a6d1d);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.sm{width:28px;height:28px;border-radius:8px;margin-inline-end:6px;animation:none}
+.hero-ico.sm svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head>
-<body><header><h1>حارس كلمات السر <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — تعلّم مشترك</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
+<body><header><h1><span class="hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg></span>حارس كلمات السر <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — تعلّم مشترك</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
 <main><div class="card" id="ghost-panel"><h2>أرسل للشبح 👻</h2><p>أي تهديد أو درس حقيقي تلاقيه هنا ابعته للشبح، والخبير يتعلم منه قاعدة أمان جديدة. الشبكة مشتركة: اللي تبعته هنا يظهر في بوت الخبير.</p><input id="ghost-detail" placeholder="اكتب التهديد اللي لقيته هنا..."><button onclick="ghostSend()">أرسل التهديد للشبح</button><div id="ghost-sent"></div><div id="ghost-alerts"></div></div><p><span class="tag amber">بوتات الحماية 14 من 18</span> &nbsp; أضف حساباتك أو استورد ملف CSV من متصفحك، مع تنبيهات الضعيف والمكرر والمسرب ونسبة صحة — كلمات السر لا تُحفظ ولا تغادر جهازك أبداً.</p>
 <div class="warn"><b>كلمات السر لا تُحفظ هنا أبداً ولا تغادر جهازك.</b> نحن نحفظ فقط: اسم الحساب، ودرجة قوة كلمة سرك كما تقيّمها أنت، وما إذا كانت مسربة حسب فحصك أنت. عند الاستيراد من CSV نحذف عمود كلمة السر فور قراءته ولا نخزنه.</div>
 <div class="card"><h2>صحة كلمات سرك: <span id="health">—</span></h2><div class="bar"><i id="healthbar" style="width:0%"></i></div><div id="alerts"></div></div>

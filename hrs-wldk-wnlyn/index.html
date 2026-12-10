@@ -23,9 +23,17 @@ button.ghost{background:#fff;color:#7a4a00;border:1px solid #7a4a00}
 .small{font-size:13px;color:#666}
 .tag{display:inline-block;background:#e8e0cf;padding:3px 9px;border-radius:20px;font-size:13px;margin:2px}
 progress{width:100%;height:14px}
+
+/* rich-polish batch 5: hero icon only — original styles untouched */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#0B2B4A,#123f63);border:1px solid #C9A227;box-shadow:0 0 14px rgba(201,162,39,.45);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:30px;height:30px}
+.top-ico{display:inline-flex;vertical-align:-4px;margin-inline-end:6px}
+.top-ico svg{width:18px;height:18px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head><body>
-<div class="topbar"><a href="../">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>👨‍👩‍👧 حارس أولادك أونلاين</h1><p>ملف لكل طفل بحد وقت الشاشة وقواعد، وافحص أي لعبة أو تطبيق أو قناة بدرجة خطر، مع تقرير للأهل دون قراءة رسائلهم.</p>
+<div class="topbar"><a href="../">← كل البوتات</a><span><span class="top-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>بوتاتي — حبظلم</span></div>
+<h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>حارس أولادك أونلاين</h1><p>ملف لكل طفل بحد وقت الشاشة وقواعد، وافحص أي لعبة أو تطبيق أو قناة بدرجة خطر، مع تقرير للأهل دون قراءة رسائلهم.</p>
 <div class="note">ملاحظة صريحة: الحجب الفعلي يتم من إعدادات جهاز الطفل (Screen Time / Family Link)؛ البوت يرشدك للخطوات ولا يحجب بنفسه.</div>
 <div class="tabs"><button class="on" onclick="showTab('tab0',this)">ملف طفل</button><button class="" onclick="showTab('tab1',this)">افحص محتوى</button><button onclick="showTab('tabG',this)">دليل الاستخدام</button><button onclick="showTab('tabH',this)">سجلي</button><button onclick="showTab('tabA',this)">حول البوت</button></div>
 <div class="tab on" id="tab0"><div class="card"><label>اسم الطفل</label><input id="kid" type="text" placeholder="مثال: يوسف"><div class="row"><label>العمر</label><input id="age" type="number" placeholder="مثال: 9"><label>حد الشاشة اليومي (ساعات)</label><input id="limit" type="number" placeholder="مثال: 2"></div>

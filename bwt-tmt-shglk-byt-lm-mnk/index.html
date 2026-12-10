@@ -28,8 +28,16 @@ small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-widt
 .step{display:flex;gap:8px;align-items:flex-start;background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:8px;margin:6px 0}
 .step .n{background:#0B2B4A;color:#fff;border-radius:50%;width:26px;height:26px;flex:0 0 26px;text-align:center;line-height:26px;font-weight:700}
 pre{background:#0B2B4A;color:#eaf2f7;border-radius:10px;padding:14px;white-space:pre-wrap;font-family:inherit;line-height:1.8}
+
+/* hero-ico polish — light touch only */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#8a6d1d);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.sm{width:28px;height:28px;border-radius:8px;margin-inline-end:6px;animation:none}
+.hero-ico.sm svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head><body>
-<header><h1>بوت أتمتة شغلك بيتعلم منك <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
+<header><h1><span class="hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>بوت أتمتة شغلك بيتعلم منك <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
 <main>
 <p>علّمني مهمة متكررة في شغلك مرة واتنين وتلاتة، وبعدها أعملها لك لوحدي كل يوم.</p>
 <div class="note">⚠️ <b>ملاحظة صادقة:</b> البوت نسخة مبسطة تعمل في المتصفح فقط — يتعلّم الخطوات التي تكتبها أنت بنفسك، ولا يتصل ببرامجك أو بريدك أو ملفات جهازك، ولا ينفّذ أي شيء خارج هذه الصفحة. بياناتك محفوظة في متصفحك فقط.</div>

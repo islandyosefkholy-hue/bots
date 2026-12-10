@@ -18,9 +18,16 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc
 .note{background:#fff8d6;border:1px solid #e8d27a;border-radius:10px;padding:12px;margin:10px 0}
 table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;text-align:right}
 .badge{display:inline-block;background:#0B2B4A;color:#fff;border-radius:20px;padding:3px 10px;font-size:13px}
+
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#e8c85a);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.5s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.mini{width:28px;height:28px;border-radius:8px;margin-inline-end:8px;animation:none}
+.hero-ico.mini svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.hero-ico{animation:none}}
 </style></head><body>
-<header><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
-<main><h1>ميكس الفيديو والترجمة</h1><p>يترجم الفيديو ويلخصه ويدبلجه بصوت جهازك. لا يستخرج الصوت من الفيديو نفسه — الصق النص أو ملف الترجمة.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">ترجمة وتلخيص</button><button onclick="tab('t2',this)">دبلجة</button></div>
+<header><span class="hero-ico mini"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="#0B2B4A" stroke="none"/></svg></span><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
+<main><h1><span class="hero-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="#0B2B4A" stroke="none"/></svg></span>ميكس الفيديو والترجمة</h1><p>يترجم الفيديو ويلخصه ويدبلجه بصوت جهازك. لا يستخرج الصوت من الفيديو نفسه — الصق النص أو ملف الترجمة.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">ترجمة وتلخيص</button><button onclick="tab('t2',this)">دبلجة</button></div>
 <div class="tab on" id="t1"><div class="card"><h2>نص الفيديو أو الترجمة</h2>
 <textarea id="txt" rows="5" placeholder="الصق نص الفيديو أو ملف SRT/VTT هنا..."></textarea>
 <select id="lang"><option value="en">إنجليزي ← عربي</option><option value="ar">عربي ← إنجليزي</option></select>

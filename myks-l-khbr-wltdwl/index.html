@@ -18,9 +18,16 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc
 .note{background:#fff8d6;border:1px solid #e8d27a;border-radius:10px;padding:12px;margin:10px 0}
 table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;text-align:right}
 .badge{display:inline-block;background:#0B2B4A;color:#fff;border-radius:20px;padding:3px 10px;font-size:13px}
+
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#e8c85a);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.5s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.mini{width:28px;height:28px;border-radius:8px;margin-inline-end:8px;animation:none}
+.hero-ico.mini svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.hero-ico{animation:none}}
 </style></head><body>
-<header><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
-<main><h1>ميكس الأخبار والتداول</h1><p>أخبار اقتصادية عربية مع تحليل أثرها على التداول. الأسعار المعروضة أسهم صناديق (ETF) وليست توصية.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">أخبار وتأثيرها</button><button onclick="tab('t2',this)">أسعار الصناديق</button><button onclick="tab('t3',this)">تنبيهاتي</button></div>
+<header><span class="hero-ico mini"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 9h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6"/><path d="M7 9h7M7 13h7M7 17h4"/></svg></span><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
+<main><h1><span class="hero-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 9h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6"/><path d="M7 9h7M7 13h7M7 17h4"/></svg></span>ميكس الأخبار والتداول</h1><p>أخبار اقتصادية عربية مع تحليل أثرها على التداول. الأسعار المعروضة أسهم صناديق (ETF) وليست توصية.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">أخبار وتأثيرها</button><button onclick="tab('t2',this)">أسعار الصناديق</button><button onclick="tab('t3',this)">تنبيهاتي</button></div>
 <div class="tab on" id="t1"><div class="card"><h2>حلّل خبراً اقتصادياً</h2>
 <textarea id="news" rows="4" placeholder="الصق الخبر الاقتصادي هنا..."></textarea>
 <button onclick="impact()">حلّل الأثر</button><div id="iout"></div></div></div>

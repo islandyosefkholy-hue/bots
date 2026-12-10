@@ -23,9 +23,17 @@ button.ghost{background:#fff;color:#7a4a00;border:1px solid #7a4a00}
 .small{font-size:13px;color:#666}
 .tag{display:inline-block;background:#e8e0cf;padding:3px 9px;border-radius:20px;font-size:13px;margin:2px}
 progress{width:100%;height:14px}
+
+/* rich-polish batch 5: hero icon only — original styles untouched */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#0B2B4A,#123f63);border:1px solid #C9A227;box-shadow:0 0 14px rgba(201,162,39,.45);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:30px;height:30px}
+.top-ico{display:inline-flex;vertical-align:-4px;margin-inline-end:6px}
+.top-ico svg{width:18px;height:18px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head><body>
-<div class="topbar"><a href="../">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>💰 بوت يدير فلوسك لوحده</h1><p>اكتب دخلك وأولوياتك، فيوزع دخلك تلقائياً على السكن والطعام والادخار والطوارئ، وينبهك قبل تجاوز أي بند.</p>
+<div class="topbar"><a href="../">← كل البوتات</a><span><span class="top-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>بوتاتي — حبظلم</span></div>
+<h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>بوت يدير فلوسك لوحده</h1><p>اكتب دخلك وأولوياتك، فيوزع دخلك تلقائياً على السكن والطعام والادخار والطوارئ، وينبهك قبل تجاوز أي بند.</p>
 <div class="note">ملاحظة صريحة: البوت يخطط ويراقب فقط؛ لا يحوّل أموالاً من حسابك البنكي.</div>
 <div class="tabs"><button class="on" onclick="showTab('tab0',this)">وزّع دخلي</button><button class="" onclick="showTab('tab1',this)">مصروفاتي</button><button onclick="showTab('tabG',this)">دليل الاستخدام</button><button onclick="showTab('tabH',this)">سجلي</button><button onclick="showTab('tabA',this)">حول البوت</button></div>
 <div class="tab on" id="tab0"><div class="card"><label>دخلك الشهري</label><input id="income" type="number" placeholder="مثال: 20000">

@@ -23,9 +23,17 @@ footer{text-align:center;color:#888;font-size:13px;padding:20px}
 .tabpane{display:none}.tabpane.on{display:block}
 label{font-weight:700;color:#0B2B4A;font-size:15px}
 .done{text-decoration:line-through;color:#888}
+
+/* hero-ico polish — light touch only */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#8a6d1d);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.sm{width:28px;height:28px;border-radius:8px;margin-inline-end:6px;animation:none}
+.hero-ico.sm svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head><body>
-<div class="topbar"><a href="../index.html">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<header><h1>📚 ألماناك — ويكي بيجمع نفسه</h1><p>يجمّع إيميلاتك وتقويمك وملاحظاتك في ويكي شخصي وعملي — ويصحّيك وشغلك جاهز</p></header>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span><span class="hero-ico sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2V4z"/><path d="M19 16H6a2 2 0 0 0-2 2"/></svg></span>بوتاتي — حبظلم</span></div>
+<header><h1><span class="hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2V4z"/><path d="M19 16H6a2 2 0 0 0-2 2"/></svg></span>ألماناك — ويكي بيجمع نفسه</h1><p>يجمّع إيميلاتك وتقويمك وملاحظاتك في ويكي شخصي وعملي — ويصحّيك وشغلك جاهز</p></header>
 <main>
 <div class="note">⚠️ <b>ملاحظة صادقة:</b> هذه النسخة صفحة مستقلة — <b>لا يوجد أي حساب متصل</b> (لا بريد ولا تقويم ولا ملاحظات). ألماناك هنا يبني الويكي فقط مما <b>تلصقه أنت</b> بنفسك في تبويب «التجميع». لا يدّعي قراءة أي حساب.</div>
 <div class="tabs">

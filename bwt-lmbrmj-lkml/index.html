@@ -20,9 +20,16 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc
 table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;text-align:right}
 .badge{display:inline-block;background:#0B2B4A;color:#fff;border-radius:20px;padding:3px 10px;font-size:13px}
 .item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
+
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#e8c85a);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.5s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.mini{width:28px;height:28px;border-radius:8px;margin-inline-end:8px;animation:none}
+.hero-ico.mini svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.hero-ico{animation:none}}
 </style></head><body>
-<header><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
-<main><h1>بوت المبرمج الكامل / الخبير</h1><p>يبني تطبيقاً من وصفك، ويفحص الكود أمنياً ويسد ثغراته. هنا يعيش «الشبح» — شبكة الحماية.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">ابنِ تطبيقاً</button><button onclick="tab('t2',this)">مركز الأمان</button><button onclick="tab('t3',this)">الشبح — شبكة الحماية</button></div>
+<header><span class="hero-ico mini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13 4l-2 16"/></svg></span><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
+<main><h1><span class="hero-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13 4l-2 16"/></svg></span>بوت المبرمج الكامل / الخبير</h1><p>يبني تطبيقاً من وصفك، ويفحص الكود أمنياً ويسد ثغراته. هنا يعيش «الشبح» — شبكة الحماية.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">ابنِ تطبيقاً</button><button onclick="tab('t2',this)">مركز الأمان</button><button onclick="tab('t3',this)">الشبح — شبكة الحماية</button></div>
 <div class="tab on" id="t1"><div class="card"><h2>اوصف تطبيقك بالعربي</h2>
 <textarea id="idea" rows="3" placeholder="مثال: تطبيق قائمة مهام يحفظ في الجهاز..."></textarea>
 <button onclick="buildApp()">ابنِ التطبيق</button><div id="appout"></div></div></div>

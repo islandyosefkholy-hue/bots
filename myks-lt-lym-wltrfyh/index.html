@@ -18,9 +18,16 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc
 .note{background:#fff8d6;border:1px solid #e8d27a;border-radius:10px;padding:12px;margin:10px 0}
 table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;text-align:right}
 .badge{display:inline-block;background:#0B2B4A;color:#fff;border-radius:20px;padding:3px 10px;font-size:13px}
+
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#e8c85a);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.5s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.mini{width:28px;height:28px;border-radius:8px;margin-inline-end:8px;animation:none}
+.hero-ico.mini svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.hero-ico{animation:none}}
 </style></head><body>
-<header><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
-<main><h1>ميكس التعليم والترفيه</h1><p>قصص وألعاب واختبارات لأولادك مع شاشة متابعة للأهل.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">الأطفال</button><button onclick="tab('t2',this)">قصة كرتونية</button><button onclick="tab('t3',this)">لعبة واختبار</button><button onclick="tab('t4',this)">شاشة الأهل</button></div>
+<header><span class="hero-ico mini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
+<main><h1><span class="hero-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>ميكس التعليم والترفيه</h1><p>قصص وألعاب واختبارات لأولادك مع شاشة متابعة للأهل.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">الأطفال</button><button onclick="tab('t2',this)">قصة كرتونية</button><button onclick="tab('t3',this)">لعبة واختبار</button><button onclick="tab('t4',this)">شاشة الأهل</button></div>
 <div class="tab on" id="t1"><div class="card"><h2>أضف طفلاً</h2><input id="kid" placeholder="اسم الطفل"><input id="grade" placeholder="الصف الدراسي"><button onclick="addKid()">أضف</button><div id="kids"></div></div></div>
 <div class="tab" id="t2"><div class="card"><h2>قصة جديدة</h2><input id="hero" placeholder="اسم البطل"><input id="place" placeholder="المكان"><button onclick="story()">احكِ القصة</button><div id="story"></div></div></div>
 <div class="tab" id="t3"><div class="card"><h2>اختبار سريع — 3 أسئلة</h2><div id="quiz"></div><button onclick="checkQuiz()">صحّح الاختبار</button><div id="qres"></div>

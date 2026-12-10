@@ -53,12 +53,20 @@ tr:nth-child(even){background:#f6f8fa}
 canvas{width:100%;height:260px;background:#fbfcfe;border:1px solid #dfe6ec;border-radius:10px;margin-top:10px}
 footer{text-align:center;color:#5b6b7a;font-size:13px;padding:18px}
 .links a{display:inline-block;background:#eef3f7;border:1px solid #0B2B4A;color:#0B2B4A;border-radius:8px;padding:9px 14px;margin:5px 5px 5px 0;text-decoration:none;font-weight:700}
+
+/* لمسة احترافية خفيفة — أيقونة البطل فقط (إضافة دون تغيير التصميم الأصلي) */
+.hero-ico{display:inline-flex;vertical-align:-12px;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;margin-inline-end:10px;color:#C9A227;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.45);box-shadow:0 0 24px rgba(201,162,39,.35);animation:heroFloat 4s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px}
+.brand-ico{display:inline-flex;vertical-align:-3px;width:20px;height:20px;color:#C9A227;margin-inline-end:6px}
+.brand-ico svg{width:20px;height:20px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand">📈 محلل الأسواق</span><span>بوت رقم 2</span></div>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand"><span class="brand-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>محلل الأسواق</span><span>بوت رقم 2</span></div>
 <header class="hero">
-<h1>📈 محلل الأسواق</h1>
+<h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>محلل الأسواق</h1>
 <p>أسعار حية للعملات الرقمية والعملات الأجنبية مقابل الجنيه، وحاسبة ذهب مصر، ورسم بياني، وتنبيهات سعرية، وملخص يومي — كل رقم معروض هنا يأتي من مصدر عام مجاني أو يُحسب من رقم تدخله بنفسك.</p>
 </header>
 <div class="note">⚠️ <b>ملاحظة صادقة:</b> الأسعار الحية تُجلب من واجهات مجانية عامة (CoinGecko للعملات الرقمية، وopen.er-api.com للعملات). إن فشل الاتصال بأي مصدر ستظهر رسالة خطأ واضحة ولن يُعرض رقم مخترع. أسعار الذهب في مصر <b>لا تتوفر عبر واجهة مجانية موثوقة بدون مفتاح</b> — لذلك حاسبة الذهب تعمل من سعر عيار 24 الذي تدخله أنت من مصدر موثوق (صائغ أو موقع أسعار ذهب). هذه الأداة للمتابعة والتعليم وليست توصية شراء أو بيع.</div>

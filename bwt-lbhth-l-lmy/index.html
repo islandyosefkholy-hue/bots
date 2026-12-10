@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>🔬 بوت البحث العلمي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>بوت البحث العلمي</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0}
 .topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
@@ -21,9 +21,15 @@ button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 1
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 footer{text-align:center;color:#888;font-size:13px;padding:20px}
 .tabpane{display:none}.tabpane.on{display:block}
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B2B4A;box-shadow:0 0 18px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:34px;height:34px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.top-ico{display:inline-flex;vertical-align:middle;margin-inline-end:6px;color:#C9A227}
+.top-ico svg{width:16px;height:16px}
+@media (prefers-reduced-motion: reduce){.hero-ico{animation:none}}
 </style></head><body>
-<div class="topbar"><a href="../">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<header><h1>🔬 بوت البحث العلمي</h1><p>لخّص بحثاً، هات مصادر حقيقية، واكتب بحثك</p></header><main><div class="tabs"><button class="on" onclick="tab('t1',this)">لخّص بحثاً</button><button class="" onclick="tab('t2',this)">هات مصادر</button><button class="" onclick="tab('t3',this)">اكتب بحثي</button><button class="" onclick="tab('t4',this)">مكتبتي</button></div><div class="tabpane on" id="t1">
+<div class="topbar"><a href="../">← كل البوتات</a><span><span class="top-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5.5L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8.5V3"/><path d="M7.5 15h9"/></svg></span>بوتاتي — حبظلم</span></div>
+<header><h1><span class="hero-ico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5.5L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8.5V3"/><path d="M7.5 15h9"/></svg></span> بوت البحث العلمي</h1><p>لخّص بحثاً، هات مصادر حقيقية، واكتب بحثك</p></header><main><div class="tabs"><button class="on" onclick="tab('t1',this)">لخّص بحثاً</button><button class="" onclick="tab('t2',this)">هات مصادر</button><button class="" onclick="tab('t3',this)">اكتب بحثي</button><button class="" onclick="tab('t4',this)">مكتبتي</button></div><div class="tabpane on" id="t1">
 <div class="card"><h3>📄 لخّص بحثاً</h3><textarea id="paper" rows="6" placeholder="الصق نص البحث أو ملخصه هنا..."></textarea>
 <button class="go" onclick="summ()">لخّص</button><div id="sumOut"></div></div>
 </div><div class="tabpane" id="t2">

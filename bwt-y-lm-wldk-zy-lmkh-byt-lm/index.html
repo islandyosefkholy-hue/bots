@@ -33,8 +33,16 @@ small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-widt
 .stars{color:#C9A227;font-size:20px}
 .opt{display:block;width:100%;text-align:right;background:#f4efe2;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:6px 0;cursor:pointer;color:#222;font-size:16px}
 .opt:hover{border-color:#C9A227}
+
+/* hero-ico polish — light touch only */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#8a6d1d);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.sm{width:28px;height:28px;border-radius:8px;margin-inline-end:6px;animation:none}
+.hero-ico.sm svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head><body>
-<header><h1>بوت يعلم أولادك إزاي المخ بيتعلم <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
+<header><h1><span class="hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 0-4 4c-2 0-3 1.5-3 3s1 3 2 3c-.5 2 1 4 3 4h4a4 4 0 0 0 4-4c1.5-.5 2-2 1.5-3.5C20 10 20 8 18 7.5 17.5 5 15 4 12 4z"/></svg></span>بوت يعلم أولادك إزاي المخ بيتعلم <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
 <main>
 <p>ابنِ مخ الروبوت <b id="robotNameTitle">نونو</b> خلية خلية، وعلّمه يحس ويتعلم — زي مخك بالظبط!</p>
 <div class="note">⚠️ <b>ملاحظة صادقة:</b> نسخة مبسطة تعليمية تعمل في المتصفح فقط — «نونو» روبوت افتراضي للعب والتعلم، وليس روبوتاً حقيقياً، و«تعلّمه» لعبة بقواعد بسيطة (التكرار يقوّي، والنوم يثبّت، واليوم الجديد يُضعف) وليست ذكاءً اصطناعياً حقيقياً. التقدم محفوظ في متصفحك فقط.</div>

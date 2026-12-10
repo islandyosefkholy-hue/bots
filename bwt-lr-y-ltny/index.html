@@ -23,8 +23,16 @@ button.green{background:#1e7a34}
 .bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
 small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 .progress{font-weight:700;color:#0B2B4A}
+
+/* light polish (batch 4): hero icon */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #C9A227;border-radius:10px;background:rgba(201,162,39,.12);box-shadow:0 0 14px rgba(201,162,39,.35);vertical-align:middle;margin-inline-end:8px;animation:heroFloat 3.5s ease-in-out infinite}
+.hero-ico svg{width:24px;height:24px}
+.hero-ico.sm{width:26px;height:26px;border-radius:8px}
+.hero-ico.sm svg{width:16px;height:16px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head>
-<body><header><h1>بوت الرأي التاني <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
+<body><header><h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M4 7h16"/><path d="M7 7l-2.6 5.4a2.9 2.9 0 0 0 5.2 0L7 7z"/><path d="M17 7l-2.6 5.4a2.9 2.9 0 0 0 5.2 0L17 7z"/></svg></span>بوت الرأي التاني <span>— حبظلم</span></h1><a href="../"><span class="hero-ico sm"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M4 7h16"/><path d="M7 7l-2.6 5.4a2.9 2.9 0 0 0 5.2 0L7 7z"/><path d="M17 7l-2.6 5.4a2.9 2.9 0 0 0 5.2 0L17 7z"/></svg></span>← كل البوتات</a></header>
 <main><p>اكتب أي قرار محيّرك، وخذ رأياً ثانياً صريحاً بالعربي: إيجابيات وسلبيات كل خيار، ونقطة عمياء، وخطوة عملية.</p><div class="tabs"><button class="on" onclick="tab(this,'t1')">قرار جديد</button><button onclick="tab(this,'t2')">قراراتي المحفوظة</button></div>
 <div class="tab on" id="t1"><div class="card"><h2>ما القرار؟</h2>
 <textarea id="dilemma" rows="2" placeholder="اكتب القرار... مثال: أستقيل من شغلي وأفتح مشروعي؟"></textarea>

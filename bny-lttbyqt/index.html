@@ -48,12 +48,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid #C9A227;border-color:#
 .steps ol{padding-right:22px}
 .steps li{margin:6px 0}
 footer{text-align:center;color:#5b6b7a;font-size:13px;padding:18px}
+
+/* لمسة احترافية خفيفة — أيقونة البطل فقط (إضافة دون تغيير التصميم الأصلي) */
+.hero-ico{display:inline-flex;vertical-align:-12px;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;margin-inline-end:10px;color:#C9A227;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.45);box-shadow:0 0 24px rgba(201,162,39,.35);animation:heroFloat 4s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px}
+.brand-ico{display:inline-flex;vertical-align:-3px;width:20px;height:20px;color:#C9A227;margin-inline-end:6px}
+.brand-ico svg{width:20px;height:20px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand">🛠️ باني التطبيقات</span><span>بوت رقم 3</span></div>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand"><span class="brand-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>باني التطبيقات</span><span>بوت رقم 3</span></div>
 <header class="hero">
-<h1>🛠️ باني التطبيقات</h1>
+<h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>باني التطبيقات</h1>
 <p>اكتب فكرة تطبيقك، اختر نوعه، واحصل فوراً على ملف HTML كامل يعمل فعلياً — جرّبه في المعاينة الحية، عدّل الكود، ثم انسخه أو نزّله أو احفظه في مكتبتك.</p>
 </header>
 <div class="note">⚠️ <b>ملاحظة صادقة:</b> الكود المولَّد هنا تطبيق ويب بملف واحد يعمل في المتصفح (HTML + CSS + JavaScript) — لا يحتاج خادماً، ويحفظ بياناته في متصفح جهازك. هو نموذج أولي كامل يعمل فعلاً، لكنه ليس تطبيق هاتف أصلياً (Android/iOS) ولا يتصل بأي قاعدة بيانات أو خدمة خارجية.</div>

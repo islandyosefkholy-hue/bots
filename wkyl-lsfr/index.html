@@ -55,12 +55,20 @@ tr:nth-child(even){background:#f6f8fa}
 .progress div{height:100%;background:#C9A227;width:0%}
 .muted{color:#5b6b7a;font-size:14px}
 footer{text-align:center;color:#5b6b7a;font-size:13px;padding:18px}
+
+/* لمسة احترافية خفيفة — أيقونة البطل فقط (إضافة دون تغيير التصميم الأصلي) */
+.hero-ico{display:inline-flex;vertical-align:-12px;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;margin-inline-end:10px;color:#C9A227;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.45);box-shadow:0 0 24px rgba(201,162,39,.35);animation:heroFloat 4s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px}
+.brand-ico{display:inline-flex;vertical-align:-3px;width:20px;height:20px;color:#C9A227;margin-inline-end:6px}
+.brand-ico svg{width:20px;height:20px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand">✈️ وكيل السفر</span><span>بوت رقم 1</span></div>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand"><span class="brand-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>وكيل السفر</span><span>بوت رقم 1</span></div>
 <header class="hero">
-<h1>✈️ وكيل السفر</h1>
+<h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>وكيل السفر</h1>
 <p>خطّط رحلتك كاملة: وجهة وتواريخ وميزانية، واحصل على برنامج يومي وتقدير تكلفة وقائمة حجز — ثم احفظ الرحلة وارجع لها في أي وقت.</p>
 </header>
 <div class="note">⚠️ <b>ملاحظة صادقة:</b> الأسعار والتكاليف هنا <b>تقديرات استرشادية</b> مبنية على ميزانيتك وعدد الأيام والمسافرين، وليست أسعاراً حية. الأسعار الحقيقية للطيران والفنادق تتغير لحظياً — تحقق منها عبر روابط البحث بالأسفل قبل الحجز.</div>

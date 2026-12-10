@@ -31,8 +31,16 @@ small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-widt
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid #e0d6c0;padding:7px;text-align:right}
 .mono{font-family:monospace;direction:ltr;text-align:left;word-break:break-all}
 footer{text-align:center;color:#666;padding:16px;font-size:13px}
+
+/* hero-ico polish — light touch only */
+.hero-ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C9A227,#8a6d1d);box-shadow:0 0 14px rgba(201,162,39,.55);vertical-align:middle;margin-inline-end:10px;animation:heroFloat 3.2s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px;stroke:#0B2B4A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-ico.sm{width:28px;height:28px;border-radius:8px;margin-inline-end:6px;animation:none}
+.hero-ico.sm svg{width:17px;height:17px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style></head>
-<body><header><h1>بوت البلاغات المجهولة <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — تعلّم مشترك</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
+<body><header><h1><span class="hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg></span>بوت البلاغات المجهولة <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — تعلّم مشترك</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
 <main><div class="card" id="ghost-panel"><h2>أرسل للشبح 👻</h2><p>أي تهديد أو درس حقيقي تلاقيه هنا ابعته للشبح، والخبير يتعلم منه قاعدة أمان جديدة. الشبكة مشتركة: اللي تبعته هنا يظهر في بوت الخبير.</p><input id="ghost-detail" placeholder="اكتب التهديد اللي لقيته هنا..."><button onclick="ghostSend()">أرسل التهديد للشبح</button><div id="ghost-sent"></div><div id="ghost-alerts"></div></div><p><span class="tag amber">بوتات الحماية 13 من 18</span> &nbsp; أرسل بلاغاً باسم مستعار وكلمة سر، وصندوق صحفي مقفل بكلمة سر — بلا اسم أو بريد أو رقم، ومع تحذير صريح أنه ليس Tor.</p>
 <div class="warn"><b>تحذير صريح: هذا البوت ليس Tor وليس بديلاً عنه.</b> البلاغات تُحفظ محلياً في متصفحك فقط في هذه النسخة التجريبية، ولا تُرسل لأي جهة. لإرسال بلاغ حقيقي مجهول الهوية استخدم متصفح Tor ومنصة SecureDrop الخاصة بالمؤسسة الصحفية. لا تكتب هنا اسمك أو بريدك أو رقمك أبداً.</div>
 <div class="tabs"><button class="on" onclick="showTab('t-send',this)">أرسل بلاغاً</button>

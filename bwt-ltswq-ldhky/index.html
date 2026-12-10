@@ -69,15 +69,23 @@ td a{color:var(--navy);font-weight:700}
 .status.err{color:var(--red)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}header h1{font-size:24px}th,td{font-size:13px;padding:8px 5px}}
+
+/* لمسة احترافية خفيفة — أيقونة البطل فقط (إضافة دون تغيير التصميم الأصلي) */
+.hero-ico{display:inline-flex;vertical-align:-12px;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;margin-inline-end:10px;color:#C9A227;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.45);box-shadow:0 0 24px rgba(201,162,39,.35);animation:heroFloat 4s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px}
+.brand-ico{display:inline-flex;vertical-align:-3px;width:20px;height:20px;color:#C9A227;margin-inline-end:6px}
+.brand-ico svg{width:20px;height:20px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style>
 </head>
 <body>
 <div class="topbar">
   <a href="../index.html">← كل البوتات</a>
-  <span class="brand">بوت التسوق الذكي</span>
+  <span class="brand"><span class="brand-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>بوت التسوق الذكي</span>
 </div>
 <header>
-  <h1>🛒 بوت التسوق الذكي</h1>
+  <h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>بوت التسوق الذكي</h1>
   <p>ابحث عن أي منتج في المتاجر المصرية، قارن العروض التي تجدها بنفسك، واحفظ مفضلاتك وتنبيهات الأسعار.</p>
   <span class="badge">بوت رقم 8 — تسوق ذكي</span>
 </header>

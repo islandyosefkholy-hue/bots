@@ -61,15 +61,23 @@ textarea:focus,select:focus,input:focus{outline:2px solid var(--gold);border-col
 .empty-msg{color:var(--muted);text-align:center;padding:18px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 @media(max-width:640px){.lang-row{grid-template-columns:1fr;}.swap-btn{transform:rotate(90deg);margin:0 auto}header h1{font-size:24px}}
+
+/* لمسة احترافية خفيفة — أيقونة البطل فقط (إضافة دون تغيير التصميم الأصلي) */
+.hero-ico{display:inline-flex;vertical-align:-12px;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;margin-inline-end:10px;color:#C9A227;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.45);box-shadow:0 0 24px rgba(201,162,39,.35);animation:heroFloat 4s ease-in-out infinite}
+.hero-ico svg{width:26px;height:26px}
+.brand-ico{display:inline-flex;vertical-align:-3px;width:20px;height:20px;color:#C9A227;margin-inline-end:6px}
+.brand-ico svg{width:20px;height:20px}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-ico{animation:none}}
 </style>
 </head>
 <body>
 <div class="topbar">
   <a href="../index.html">← كل البوتات</a>
-  <span class="brand">بوت الترجمة الفورية</span>
+  <span class="brand"><span class="brand-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 6 6"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>بوت الترجمة الفورية</span>
 </div>
 <header>
-  <h1>🌐 بوت الترجمة الفورية</h1>
+  <h1><span class="hero-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 6 6"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>بوت الترجمة الفورية</h1>
   <p>ترجم أي نص بين 20 لغة فورًا، بالكتابة أو بالصوت، مع سجل ترجمات محفوظ على جهازك.</p>
   <span class="badge">بوت رقم 7 — ترجمة فورية</span>
 </header>
