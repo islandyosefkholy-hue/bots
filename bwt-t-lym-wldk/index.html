@@ -1,47 +1,66 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت تعليم أولادك</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>🎓 بوت تعليم أولادك</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
-</style>
-</head>
-<body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت تعليم أولادك</h1>
-<p>أضف كل طفل بصفه، وسجّل دروسه وواجباته وامتحاناته ودرجاته، مع شرح أي درس صعب خطوة بخطوة بمثال من الحياة.</p>
-<div class="note">ملاحظة صريحة: البيانات تُحفظ في متصفحك فقط؛ والشرح تعليمي مبسط وليس بديلاً عن المعلم.</div>
-<textarea id="inp" rows="4" placeholder="مثال: ابنتي في الصف الخامس، درس الكسور صعب عليها"></textarea>
-<button onclick="run()"> سجّل وتابع</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+</style></head><body>
+<div class="topbar"><a href="../">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>🎓 بوت تعليم أولادك</h1><p>دروس وواجبات وامتحانات ودرجات — وشرح مبسط للدروس الصعبة</p></header><main><div class="tabs"><button class="on" onclick="tab('t1',this)">أولادي</button><button class="" onclick="tab('t2',this)">الدروس والواجبات</button><button class="" onclick="tab('t3',this)">الامتحانات والدرجات</button><button class="" onclick="tab('t4',this)">اشرح لي درساً</button></div><div class="tabpane on" id="t1">
+<div class="card"><h3>👧👦 أولادي</h3><div class="row"><input id="kidName" placeholder="اسم الطفل"><input id="kidGrade" placeholder="الصف الدراسي"><button class="go" onclick="addKid()">أضف طفلاً</button></div><div id="kids"></div></div>
+</div><div class="tabpane" id="t2">
+<div class="card"><h3>📚 الدروس والواجبات</h3><div class="row"><select id="hwKid"></select><input id="hwTitle" placeholder="عنوان الدرس/الواجب"><input id="hwDate" type="date"></div>
+<button class="go" onclick="addHw()">أضف واجباً</button><div id="hws"></div></div>
+</div><div class="tabpane" id="t3">
+<div class="card"><h3>📝 الامتحانات والدرجات</h3><div class="row"><select id="exKid"></select><input id="exTitle" placeholder="اسم الامتحان"><input id="exDate" type="date"><input id="exGrade" type="number" placeholder="الدرجة من 100"></div>
+<button class="go" onclick="addEx()">سجّل امتحاناً</button><div id="exs"></div><div id="avg"></div></div>
+</div><div class="tabpane" id="t4">
+<div class="card"><h3>💡 اشرح لي درساً صعباً</h3><textarea id="lesson" rows="3" placeholder="اكتب الدرس الصعب..."></textarea>
+<button class="go" onclick="explain()">اشرح خطوة بخطوة</button><div id="exp"></div></div>
+</div><div class="card"><h3>💡 نصائح للمتابعة اليومية</h3><p>1) راجع الواجبات كل مساء لمدة 15 دقيقة. 2) اسأل طفلك: ما أصعب شيء اليوم؟ 3) احتفل بالتقدم الصغير قبل الدرجات. 4) نظم وقت الشاشات باتفاق مسبق. 5) تواصل مع المدرسة مرة كل أسبوعين على الأقل.</p></div>
+<div class="card"><h3>🎮 أسئلة تدريب سريعة لأولادك</h3>
+<div class="item"><b>الرياضيات:</b> ما ناتج 7 × 8؟ ما نصف 100؟</div>
+<div class="item"><b>اللغة:</b> ما جمع كتاب؟ ما ضد كلمة سعيد؟</div>
+<div class="item"><b>العلوم:</b> ما مصدر طاقة النبات؟ كم عدد كواكب المجموعة الشمسية؟</div>
+<div class="item"><b>التفكير:</b> لو عندك 10 جنيهات واشتريت شيئاً بـ 4، كم يتبقى؟</div>
+</div>
+<div class="card"><h3>❓ أسئلة شائعة</h3><p><b>كيف أتابع أكثر من طفل؟</b> أضف كل طفل في تبويب «أولادي»، ثم اختر الطفل عند إضافة واجب أو امتحان.</p><p><b>ماذا يعني «متأخر»؟</b> واجب تجاوز تاريخه دون إتمامه — يظهر بعلامة حمراء.</p><p><b>كيف يُحسب المتوسط؟</b> متوسط كل الدرجات المسجلة في تبويب الامتحانات.</p></div>
+<div class="card"><h3>💡 روتين مسائي مقترح</h3><p>15 دقيقة مراجعة واجبات • 10 دقائق قراءة • تحضير حقيبة الغد • نوم مبكر قبل الامتحان بيوم.</p></div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط</footer>
 <script>
-const KEY='bot_bwt-t-lym-wldk';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='diary';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
-}
-load();
-</script>
-</body>
-</html>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);alert('تم النسخ')}
+function dl(name,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=name;a.click()}
+
+function kids(){return load('kids',[])}
+function refreshKids(){var k=kids();document.getElementById('kids').innerHTML=k.map((x,i)=>'<div class="item"><b>'+esc(x.n)+'</b> — '+esc(x.g)+'</div>').join('')||'أضف أول طفل.';var o=k.map((x,i)=>'<option value="'+i+'">'+esc(x.n)+'</option>').join('');document.getElementById('hwKid').innerHTML=o;document.getElementById('exKid').innerHTML=o}
+function addKid(){var n=document.getElementById('kidName').value.trim(),g=document.getElementById('kidGrade').value.trim();if(!n)return;var k=kids();k.push({n:n,g:g});save('kids',k);refreshKids()}
+function addHw(){var l=load('hws',[]);l.push({kid:+document.getElementById('hwKid').value,t:document.getElementById('hwTitle').value,d:document.getElementById('hwDate').value,done:false});save('hws',l);renderHw()}
+function renderHw(){var k=kids();document.getElementById('hws').innerHTML=load('hws',[]).map((x,i)=>{var overdue=x.d&&new Date(x.d)<new Date()&&!x.done;return '<div class="item" style="'+(overdue?'border-color:#c00':'')+'">'+(k[x.kid]?esc(k[x.kid].n):'')+': <b>'+esc(x.t)+'</b> — '+x.d+(overdue?' <span class="badge">متأخر!</span>':'')+(x.done?' ✅ تم':' <button class="sec" onclick="doneHw('+i+')">تم</button>')+'</div>'}).join('')||'لا واجبات.'}
+function doneHw(i){var l=load('hws',[]);l[i].done=true;save('hws',l);renderHw()}
+function addEx(){var l=load('exs',[]);l.push({kid:+document.getElementById('exKid').value,t:document.getElementById('exTitle').value,d:document.getElementById('exDate').value,g:+document.getElementById('exGrade').value||0});save('exs',l);renderEx()}
+function renderEx(){var k=kids();var l=load('exs',[]);document.getElementById('exs').innerHTML=l.map(x=>'<div class="item">'+(k[x.kid]?esc(k[x.kid].n):'')+': <b>'+esc(x.t)+'</b> — '+x.d+' — الدرجة: <b>'+x.g+'/100</b></div>').join('')||'لا امتحانات مسجلة.';if(l.length){var a=Math.round(l.reduce((s,x)=>s+x.g,0)/l.length);document.getElementById('avg').innerHTML='<div class="note">متوسط الدرجات: <b>'+a+'/100</b></div>'}}
+function explain(){var t=document.getElementById('lesson').value.trim();if(!t)return;document.getElementById('exp').innerHTML='<div class="card"><h3>شرح "'+esc(t)+'"</h3><p><b>1) الفكرة ببساطة:</b> الدرس يتكون من أجزاء صغيرة، نأخذها جزءاً جزءاً.</p><p><b>2) مثال من الحياة:</b> تخيل أنك تتعلم ركوب الدراجة — أول مرة صعبة، وبالتدريج تصبح سهلة.</p><p><b>3) جرّب بنفسك:</b> اشرح الدرس لشخص آخر بصوتك، فهذا يثبت الفهم.</p><p><b>4) أسئلة للتدريب:</b> ما الفكرة الرئيسية؟ ما مثال آخر؟ ما أصعب جزء ولماذا؟</p></div>'}
+refreshKids();renderHw();renderEx();
+</script></body></html>

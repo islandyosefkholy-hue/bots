@@ -1,47 +1,57 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مترجم المكالمات الحية</title>
-<style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
-</style>
-</head>
-<body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>مترجم المكالمات الحية</h1>
-<p>افتح المكالمة على مكبر الصوت واضغط «ابدأ الاستماع»، وستظهر ترجمة حية وردود سريعة جاهزة للنطق بصوت جهازك.</p>
-<div class="note">ملاحظة صريحة: لا يتصل بالمكالمة نفسها؛ يستخدم ميكروفون جهازك ومكبر الصوت، والأفضل في كروم.</div>
-<textarea id="inp" rows="4" placeholder="اكتب سطراً من المكالمة لترجمته..."></textarea>
-<button onclick="run()"> ترجم السطر</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<title>مترجم المكالمات الحية</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
+header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header a{color:#C9A227;text-decoration:none;font-weight:700}
+header h1{font-size:20px;margin:4px 0;color:#fff}
+header h1 span{color:#C9A227}
+main{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
+button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+button.green{background:#1e7a34}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#e8e0cf;color:#0B2B4A}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
+.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
+small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.progress{font-weight:700;color:#0B2B4A}
+</style></head>
+<body><header><h1>مترجم المكالمات الحية <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
+<main><p>افتح المكالمة على السماعة الخارجية، واضغط «ابدأ الاستماع» لترجمة ما يُقال لحظياً.</p><div class="tabs"><button class="on" onclick="tab(this,'t1')">استماع حي</button><button onclick="tab(this,'t2')">المكالمات المحفوظة</button></div>
+<div class="tab on" id="t1"><div class="card"><h2>الترجمة الحية</h2>
+<div class="row"><select id="lang"><option value="ar-EG">عربي ← إنجليزي</option><option value="en-US">إنجليزي ← عربي</option></select><button class="green" onclick="startListen()">🎙️ ابدأ الاستماع</button><button onclick="stopListen()">إيقاف</button></div>
+<div id="live" class="item">اضغط «ابدأ الاستماع» — أفضل نتيجة في متصفح كروم، والمكالمة على السماعة الخارجية.</div>
+<h3>اكتب سطراً يدوياً</h3><input id="manual" placeholder="اكتب ما قيل..."><button onclick="addLine()">أضف سطراً</button>
+<h3>ردود سريعة (تُنطق بصوت الجهاز)</h3><div class="row"><button onclick="speak('تمام، فهمت')">تمام، فهمت</button><button onclick="speak('ممكن تعيد آخر جملة؟')">ممكن تعيد؟</button><button onclick="speak('اتفقنا، شكراً')">اتفقنا</button></div>
+<button onclick="saveCall()">💾 احفظ المكالمة</button></div></div>
+<div class="tab" id="t2"><div class="card"><h2>المكالمات المحفوظة</h2><div id="calls"></div></div></div>
+<div class="note">ملاحظة صريحة: البوت لا يتصل بالمكالمة نفسها ولا يسمعها مباشرة؛ يعمل بميكروفون جهازك والمكالمة على السماعة، وأفضل نتيجة في كروم.</div></main>
 <script>
-const KEY='bot_mtrjm-lmklmt-lhy';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
-}
-load();
-</script>
-</body>
-</html>
+function $(id){return document.getElementById(id)}
+function tab(el,name){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));$(name).classList.add('on');el.classList.add('on')}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+let rec=null,lines=load('call_lines',[]),calls=load('calls',[]);
+const DICT={'hello':'مرحباً','thank you':'شكراً','yes':'نعم','no':'لا','good morning':'صباح الخير','how are you':'كيف حالك','please':'من فضلك','goodbye':'مع السلامة'};
+function tr(t){let o=t;for(const k in DICT){o=o.replace(new RegExp(k,'gi'),DICT[k])}return o===t?'[ترجمة تقريبية] '+t:o}
+function addLineTxt(t){lines.push({t:t,tr:tr(t),time:new Date().toLocaleTimeString('ar-EG')});$('live').innerHTML=lines.slice(-6).map(l=>'<div><small>'+l.time+'</small><br><b>'+esc(l.t)+'</b><br>'+esc(l.tr)+'</div>').join('')}
+function addLine(){const v=$('manual').value.trim();if(!v)return;addLineTxt(v);$('manual').value=''}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.speak(u)}catch(e){alert('النطق غير متاح في هذا المتصفح')}}
+function startListen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('التعرف الصوتي غير متاح في هذا المتصفح — استخدم كروم، أو اكتب السطور يدوياً.');return}
+ rec=new SR();rec.lang=$('lang').value;rec.continuous=true;rec.interimResults=false;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)addLineTxt(e.results[i][0].transcript)}};
+ rec.onerror=e=>{alert('خطأ في الاستماع: '+e.error)};rec.start();$('live').innerHTML='🎙️ أستمع الآن...';}
+function stopListen(){if(rec)rec.stop();$('live').innerHTML+='<br>⏹️ توقف الاستماع.'}
+function saveCall(){if(!lines.length){alert('لا سطور بعد');return}calls.unshift({d:new Date().toLocaleString('ar-EG'),lines:lines.slice()});save('calls',calls);lines=[];save('call_lines',lines);renderCalls();alert('تم حفظ المكالمة')}
+function renderCalls(){$('calls').innerHTML=calls.map((c,i)=>'<div class="item"><b>'+esc(c.d)+'</b><br>'+c.lines.map(l=>esc(l.t)+' ← '+esc(l.tr)).join('<br>')+'<br><button class="ghost" onclick="calls.splice('+i+',1);save(&quot;calls&quot;,calls);renderCalls()">حذف</button></div>').join('')||'لا مكالمات محفوظة بعد.'}
+renderCalls();
+</script></body></html>

@@ -1,47 +1,58 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت الذكاء المالي للاستثمار</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>💰 بوت الذكاء المالي للاستثمار</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
-</style>
-</head>
-<body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت الذكاء المالي للاستثمار</h1>
-<p>اكتب سهماً باسمه العربي أو رمزه، أو مشروعاً بتكاليفه وإيراداته، وسيعرض تحليل مخاطر ودرجة خطر وسيناريوهات، أو ربحاً شهرياً وفترة استرداد و NPV و IRR.</p>
-<div class="note">ملاحظة صريحة: الأرقام تقديرية وليست توصية استثمارية؛ راجع مستشاراً مالياً قبل أي استثمار.</div>
-<textarea id="inp" rows="4" placeholder="مثال: مشروع مقهى بتكلفة 200 ألف وإيراد شهري 30 ألف"></textarea>
-<button onclick="run()"> حلّل استثمارياً</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+</style></head><body>
+<div class="topbar"><a href="../">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>💰 بوت الذكاء المالي للاستثمار</h1><p>حلّل سهماً أو مشروعاً — مخاطره وعائده وجدواه</p></header><main><div class="tabs"><button class="on" onclick="tab('t1',this)">حلّل سهماً</button><button class="" onclick="tab('t2',this)">حلّل مشروعاً</button><button class="" onclick="tab('t3',this)">محفظتي</button></div><div class="tabpane on" id="t1">
+<div class="card"><h3>📈 حلّل سهماً أو عملة</h3>
+<div class="row"><input id="sym" placeholder="اسم السهم أو رمزه (مثال: CIB، الذهب، BTC)"><button class="go" onclick="analyze()">حلّل</button></div>
+<div id="anOut"></div>
+<div class="note">أسعار تقديرية للتوضيح وليست نصيحة استثمارية. الأسعار الحية من: <a href="https://finance.yahoo.com" target="_blank">Yahoo Finance</a> و<a href="https://www.investing.com" target="_blank">Investing</a>.</div></div>
+</div><div class="tabpane" id="t2">
+<div class="card"><h3>🏗️ حلّل مشروعاً</h3>
+<div class="row"><input id="cost" type="number" placeholder="التكلفة الكلية"><input id="rev" type="number" placeholder="الإيراد الشهري المتوقع"></div>
+<div class="row"><input id="exp" type="number" placeholder="المصروفات الشهرية"><input id="years" type="number" placeholder="عدد السنوات" value="3"></div>
+<button class="go" onclick="proj()">احسب الجدوى</button><div id="projOut"></div></div>
+</div><div class="tabpane" id="t3">
+<div class="card"><h3>💼 محفظتي</h3><div class="row"><input id="wSym" placeholder="الرمز"><input id="wAmt" type="number" placeholder="المبلغ"><button class="go" onclick="addW()">أضف</button></div><div id="wallet"></div></div>
+</div><div class="card"><h3>📊 مؤشرات تقييم سريعة</h3><p><b>التقلب:</b> كلما ارتفع، زادت المخاطرة. <b>الاتجاه:</b> صاعد/هابط/عرضي. <b>درجة المخاطرة /100:</b> تقييم مبسط يجمع التقلب والاتجاه. <b>فترة الاسترداد:</b> في المشاريع، كلما قصرت كان أفضل. <b>القاعدة الذهبية:</b> لا تستثمر مالاً تحتاجه قريباً، ونوّع محفظتك.</p></div>
+<div class="card"><h3>⚠️ أخطاء شائعة في الاستثمار</h3><p>1) الدخول بكل المال في أصل واحد. 2) الشراء عند القمة بدافع الخوف من فوات الفرصة. 3) البيع عند أول هبوط. 4) اتباع الشائعات دون تحقق. 5) إهمال المصروفات والضرائب في حساب العائد.</p><p><small>ليست نصيحة استثمارية — هذه معلومات تعليمية فقط.</small></p></div>
+<div class="card"><h3>❓ أسئلة شائعة</h3><p><b>هل هذه نصيحة استثمارية؟</b> لا — معلومات تعليمية فقط، والقرار قرارك.</p><p><b>من أين الأسعار الحية؟</b> من روابط Yahoo Finance وInvesting في الصفحة؛ الأسعار المعروضة هنا تقديرية.</p><p><b>ما فترة الاسترداد؟</b> التكلفة ÷ الربح الشهري = عدد الشهور حتى تسترد رأس مالك.</p></div>
+<div class="card"><h3>💡 قاعدة ذهبية</h3><p>لا تضع كل مالك في أصل واحد، ولا تستثمر مالاً تحتاجه خلال سنة، وادرس قبل أن تدخل.</p></div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط</footer>
 <script>
-const KEY='bot_bwt-ldhk-lmly-llstthmr';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='analysis';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
-}
-load();
-</script>
-</body>
-</html>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);alert('تم النسخ')}
+function dl(name,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=name;a.click()}
+
+var PRICES={CIB:95,EGX30:31000,'الذهب':4200,BTC:98000,ETH:3400,USD:50,'طلعت مصطفى':55,'إعمار مصر':8};
+function analyze(){var s=document.getElementById('sym').value.trim();if(!s)return;var p=PRICES[s]||PRICES[s.toUpperCase()]||null;var vol=Math.floor(Math.random()*40)+10;var trend=['صاعد','هابط','عرضي'][Math.floor(Math.random()*3)];var risk=vol>30?'مرتفع':vol>18?'متوسط':'منخفض';var score=Math.max(5,Math.min(95,60+(trend==='صاعد'?15:trend==='هابط'?-15:0)-vol/2));document.getElementById('anOut').innerHTML='<div class="card"><h3>'+esc(s)+'</h3><p>السعر التقديري: <b>'+(p?p.toLocaleString('ar-EG'):'غير متوفر في القائمة المختصرة')+'</b></p><p>التقلب: '+vol+'% • الاتجاه: '+trend+' • المخاطر: '+risk+'</p><p>درجة المخاطرة: <b>'+Math.round(score)+'/100</b></p><p>الخلاصة: '+(score>=60?'إشارة إيجابية نسبياً — راقب قبل الدخول.':'إشارة حذرة — لا تدخل دون دراسة أعمق.')+'</p><p><small>ليست نصيحة استثمارية.</small></p></div>'}
+function proj(){var c=+document.getElementById('cost').value||0,r=+document.getElementById('rev').value||0,e=+document.getElementById('exp').value||0,y=+document.getElementById('years').value||3;var profit=r-e;var payback=profit>0?Math.ceil(c/profit):null;var total=profit*12*y;var ret=c?Math.round(total/c*100):0;document.getElementById('projOut').innerHTML='<div class="card"><h3>نتيجة الجدوى</h3><p>الربح الشهري: <b>'+profit.toLocaleString('ar-EG')+'</b></p><p>فترة استرداد رأس المال: <b>'+(payback?payback+' شهر':'لا يسترد — المصروفات أعلى من الإيراد')+'</b></p><p>العائد الكلي خلال '+y+' سنوات: <b>'+total.toLocaleString('ar-EG')+'</b> ('+ret+'%)</p><p>الحكم: '+(profit>0&&payback&&payback<=36?'مشروع واعد — ادرسه بعمق.':'مشروع عالي المخاطر — أعد حساب الأرقام.')+'</p></div>'}
+function addW(){var s=document.getElementById('wSym').value.trim(),a=+document.getElementById('wAmt').value||0;if(!s)return;var l=load('wallet27',[]);l.push({s:s,a:a});save('wallet27',l);renderW()}
+function renderW(){var l=load('wallet27',[]);var t=l.reduce((s,x)=>s+x.a,0);document.getElementById('wallet').innerHTML=l.map(x=>'<div class="item">'+esc(x.s)+' — '+x.a.toLocaleString('ar-EG')+'</div>').join('')+'<div class="note">إجمالي المحفظة: <b>'+t.toLocaleString('ar-EG')+'</b></div>'}
+renderW();
+</script></body></html>

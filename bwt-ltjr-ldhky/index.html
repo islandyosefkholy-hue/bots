@@ -1,47 +1,47 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت التاجر الذكي</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>بوت التاجر الذكي</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
-</style>
-</head>
-<body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت التاجر الذكي</h1>
-<p>اكتب سهماً أو عملة أو ذهباً، وسيعرض تحليل اتجاه ومؤشرات مبسطة (SMA / RSI) وإشارة وتوصية.</p>
-<div class="note">ملاحظة صريحة: هذا تحليل تعليمي وليس توصية استثمارية؛ الأسعار ليست لحظية وراجع مصدراً حياً قبل التداول.</div>
-<textarea id="inp" rows="4" placeholder="مثال: سهم بنك، أو سعر الذهب، أو بيتكوين"></textarea>
-<button onclick="run()"> حلّل التداول</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0}
+header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#C9A227;text-decoration:none;font-weight:bold}
+header .t{font-weight:bold}
+main{max-width:860px;margin:0 auto;padding:18px}
+h1{color:#7a4a00}h2{color:#0B2B4A}
+.card{background:#fff;border:1px solid #e0d6c0;border-top:4px solid #C9A227;border-radius:12px;padding:16px;margin:12px 0}
+button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-size:15px;cursor:pointer;margin:4px 2px}
+button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.note{background:#fff8d6;border:1px solid #e8d27a;border-radius:10px;padding:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;text-align:right}
+.badge{display:inline-block;background:#0B2B4A;color:#fff;border-radius:20px;padding:3px 10px;font-size:13px}
+</style></head><body>
+<header><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
+<main><h1>بوت التاجر الذكي</h1><p>إشارات تداول للذهب والدولار والأسهم والعملات الرقمية مع قائمة متابعة. ليس نصيحة استثمارية.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">قائمة المتابعة</button><button onclick="tab('t2',this)">إشارة سهم</button><button onclick="tab('t3',this)">أسعار حية</button></div>
+<div class="tab on" id="t1"><div class="card"><h2>أضف أصلاً لقائمة المتابعة</h2>
+<input id="sym" placeholder="مثال: ذهب، دولار، BTC، سهم"><input id="price" type="number" placeholder="السعر الحالي">
+<button onclick="addWatch()">أضف</button><div id="watch"></div></div></div>
+<div class="tab" id="t2"><div class="card"><h2>حلّل أسعاراً سابقة</h2>
+<textarea id="prices" rows="3" placeholder="الصق أسعاراً مفصولة بفاصلة، مثال: 100,102,101,105,107"></textarea>
+<button onclick="signal()">احسب الإشارة</button><div id="sig"></div></div></div>
+<div class="tab" id="t3"><div class="card"><h2>أسعار العملات الرقمية (حية)</h2>
+<button onclick="live()">جلب الأسعار الآن</button><div id="live"></div>
+<p class="note">الأسعار الحية من CoinGecko العامة. أسعار الذهب والدولار في مصر تقديرية وتحتاج مصدراً محلياً — راجعها قبل أي قرار.</p></div></div></main>
 <script>
-const KEY='bot_bwt-ltjr-ldhky';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='analysis';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
-}
-load();
-</script>
-</body>
-</html>
+function tab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function addWatch(){const s=document.getElementById('sym').value.trim(),p=document.getElementById('price').value;if(!s||!p){alert('اكتب الاسم والسعر');return;}
+const w=load('tr_watch',[]);w.push({s:s,p:p,d:new Date().toLocaleDateString('ar-EG')});save('tr_watch',w);renderWatch();}
+function renderWatch(){const w=load('tr_watch',[]);document.getElementById('watch').innerHTML=w.length?'<table><tr><th>الأصل</th><th>السعر</th><th>التاريخ</th></tr>'+w.map(x=>'<tr><td>'+x.s+'</td><td>'+x.p+'</td><td>'+x.d+'</td></tr>').join('')+'</table>':'القائمة فارغة بعد.';}
+function signal(){const arr=document.getElementById('prices').value.split(/[,
+ ]+/).map(Number).filter(n=>!isNaN(n));if(arr.length<5){alert('أدخل 5 أسعار على الأقل');return;}
+const sma=arr.reduce((a,b)=>a+b,0)/arr.length;const last=arr[arr.length-1];
+let rsi='محايد';if(last>sma*1.02)rsi='إشارة شراء محتملة (فوق المتوسط)';else if(last<sma*0.98)rsi='إشارة بيع/حذر محتملة (تحت المتوسط)';
+document.getElementById('sig').innerHTML='<div class="card"><p>المتوسط: '+sma.toFixed(2)+' — آخر سعر: '+last+'</p><b>'+rsi+'</b><p>هذه إشارة حسابية بسيطة وليست نصيحة استثمارية.</p></div>';}
+async function live(){document.getElementById('live').innerHTML='جارٍ الجلب...';try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd');const j=await r.json();document.getElementById('live').innerHTML='<p>BTC: $'+j.bitcoin.usd+' — ETH: $'+j.ethereum.usd+'</p>';}catch(e){document.getElementById('live').innerHTML='تعذر جلب الأسعار الحية الآن — تحقق من الاتصال وحاول لاحقاً.';}}
+renderWatch();
+</script></body></html>

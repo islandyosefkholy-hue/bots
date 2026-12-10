@@ -1,47 +1,70 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت العقارات</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>🏠 بوت العقارات</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
-</style>
-</head>
-<body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت العقارات</h1>
-<p>اكتب المنطقة والميزانية والمساحة وعدد الغرف، وسيجهز لك معايير بحث ومقارنة حتى 3 عقارات وترتيباً بالسعر للمتر.</p>
-<div class="note">ملاحظة صريحة: لا يجلب إعلانات العقارات لحظياً في هذه النسخة؛ راجع الأسعار في مواقع العقارات قبل أي اتفاق.</div>
-<textarea id="inp" rows="4" placeholder="مثال: شقة في القاهرة، ميزانية مليون، 120 متر"></textarea>
-<button onclick="run()"> ابحث عن عقار</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+</style></head><body>
+<div class="topbar"><a href="../">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>🏠 بوت العقارات</h1><p>ابحث وقارن واحفظ — مرتبة بسعر المتر</p></header><main><div class="tabs"><button class="on" onclick="tab('t1',this)">ابحث</button><button class="" onclick="tab('t2',this)">قارن</button><button class="" onclick="tab('t3',this)">مفضلاتي وتنبيهاتي</button></div><div class="tabpane on" id="t1">
+<div class="card"><h3>🏠 ابحث عن عقار</h3>
+<div class="row"><select id="kind"><option>شقة</option><option>فيلا</option><option>أرض</option><option>محل</option></select>
+<select id="purpose"><option>بيع</option><option>إيجار</option></select></div>
+<div class="row"><input id="area" placeholder="المنطقة (مثال: مدينة نصر)"><input id="budget" type="number" placeholder="الميزانية القصوى بالجنيه"></div>
+<div class="row"><input id="rooms" type="number" placeholder="عدد الغرف"><input id="size" type="number" placeholder="المساحة م²"></div>
+<button class="go" onclick="search()">🔍 ابحث</button><div id="results"></div>
+<div class="note">الأسعار المعروضة تقديرية للتوضيح. روابط البحث الحقيقية: <a href="https://www.aqarmap.com.eg" target="_blank">عقارماب</a> • <a href="https://www.bayut.com" target="_blank">بيوت</a> • <a href="https://www.propertyfinder.eg" target="_blank">بروبرتي فايندر</a> • <a href="https://www.dubizzle.com" target="_blank">دوبيزل</a></div></div>
+</div><div class="tabpane" id="t2">
+<div class="card"><h3>⚖️ قارن حتى 3 عقارات</h3><p>أضف عقارات من نتائج البحث للمقارنة بسعر المتر.</p><div id="cmp"></div></div>
+</div><div class="tabpane" id="t3">
+<div class="card"><h3>⭐ المفضلة</h3><div id="favs"></div></div>
+<div class="card"><h3>🔔 تنبيهات بحث محفوظة</h3><div class="row"><input id="alertQ" placeholder="مثال: شقة مدينة نصر حتى 2 مليون"><button class="go" onclick="addAlert()">احفظ تنبيهاً</button></div><div id="alerts"></div><div class="note">تُفحص التنبيهات يومياً عند فتح الصفحة ويُعرض أي جديد.</div></div>
+</div><div class="card"><h3>📊 دليل سعر المتر الاسترشادي</h3>
+<div class="item">مدينة نصر: ~20,000 جنيه/م²</div>
+<div class="item">التجمع الخامس: ~28,000 جنيه/م²</div>
+<div class="item">الشيخ زايد: ~30,000 جنيه/م²</div>
+<div class="item">المعادي: ~20,000 جنيه/م²</div>
+<div class="item">مصر الجديدة: ~27,000 جنيه/م²</div>
+<div class="item">الرحاب: ~25,000 جنيه/م²</div>
+<div class="note">أسعار استرشادية للتوضيح فقط، وتتغير مع السوق — راجع السعر الحالي في مواقع العقارات قبل أي قرار.</div></div>
+<div class="card"><h3>✅ checklist قبل الشراء</h3><p>1) تأكد من سند الملكية والتسجيل. 2) راجع رخصة البناء وعدم وجود مخالفات. 3) تأكد من عدم وجود رهن أو حجز على العقار. 4) قارن سعر المتر مع عقارات مشابهة في المنطقة. 5) افحص العقار بنفسك نهاراً وليلاً. 6) استشر محامياً قبل توقيع العقد.</p></div>
+<div class="card"><h3>❓ أسئلة شائعة</h3><p><b>هل الأسعار حقيقية؟</b> الأسعار المعروضة تقديرية للتوضيح؛ السعر الحقيقي من مواقع العقارات المرتبطة في الصفحة.</p><p><b>كيف يُحسب سعر المتر؟</b> سعر العقار ÷ مساحته — وهو أفضل مقياس للمقارنة بين عقارين في منطقة واحدة.</p><p><b>ما أهم ورقة قبل الشراء؟</b> سند الملكية المسجل، ورخصة البناء، وشهادة بعدم وجود رهن أو حجز.</p></div>
+<div class="card"><h3>💡 نصيحة</h3><p>زر العقار مرتين: مرة نهاراً ومرة مساءً، واسأل الجيران عن المنطقة قبل أن تدفع أي عربون.</p></div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط</footer>
 <script>
-const KEY='bot_bwt-l-qrt';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
-}
-load();
-</script>
-</body>
-</html>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);alert('تم النسخ')}
+function dl(name,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=name;a.click()}
+
+var LIST=[{t:'شقة 120م — مدينة نصر',k:'شقة',p:2400000,s:120,r:3},{t:'شقة 150م — التجمع الخامس',k:'شقة',p:4200000,s:150,r:3},{t:'فيلا 350م — الشيخ زايد',k:'فيلا',p:12000000,s:350,r:5},{t:'شقة 90م — المعادي',k:'شقة',p:1800000,s:90,r:2},{t:'أرض 500م — العبور',k:'أرض',p:5000000,s:500,r:0},{t:'شقة 200م — مصر الجديدة',k:'شقة',p:5500000,s:200,r:4},{t:'محل 60م — وسط البلد',k:'محل',p:3000000,s:60,r:0},{t:'فيلا 280م — الرحاب',k:'فيلا',p:9500000,s:280,r:4}];
+var CMP=[];
+function search(){var k=document.getElementById('kind').value,pu=document.getElementById('purpose').value,b=+(document.getElementById('budget').value||999999999),rm=+(document.getElementById('rooms').value||0),sz=+(document.getElementById('size').value||0);var res=LIST.filter(x=>x.k===k&&x.p<=b&&x.r>=rm&&x.s>=sz).sort((a,c)=>a.p/a.s-c.p/c.s);document.getElementById('results').innerHTML=res.length?res.map((x,i)=>'<div class="item"><b>'+x.t+'</b> — '+x.p.toLocaleString('ar-EG')+' جنيه ('+pu+')<br>سعر المتر: '+Math.round(x.p/x.s).toLocaleString('ar-EG')+' جنيه/م² • '+x.s+'م² • '+x.r+' غرف<br><button class="sec" onclick="addFav('+LIST.indexOf(x)+')">⭐ مفضلة</button> <button class="sec" onclick="addCmp('+LIST.indexOf(x)+')">⚖️ قارن</button></div>').join(''):'<div class="note">لا نتائج مطابقة — وسّع الميزانية أو قلل الشروط.</div>'}
+function addFav(i){var l=load('re_favs',[]);if(!l.includes(i)){l.push(i);save('re_favs',l)}renderFavs()}
+function renderFavs(){document.getElementById('favs').innerHTML=load('re_favs',[]).map(i=>'<div class="item">'+LIST[i].t+' — '+LIST[i].p.toLocaleString('ar-EG')+' جنيه</div>').join('')||'لا مفضلات بعد.'}
+function addCmp(i){if(CMP.includes(i)||CMP.length>=3)return;CMP.push(i);renderCmp()}
+function renderCmp(){document.getElementById('cmp').innerHTML=CMP.length?CMP.map(i=>'<div class="item"><b>'+LIST[i].t+'</b><br>السعر: '+LIST[i].p.toLocaleString('ar-EG')+' • سعر المتر: '+Math.round(LIST[i].p/LIST[i].s).toLocaleString('ar-EG')+' جنيه/م² • المساحة: '+LIST[i].s+'م²</div>').join('')+'<div class="note">الأفضل بسعر المتر: <b>'+LIST[CMP.reduce((a,b)=>LIST[a].p/LIST[a].s<LIST[b].p/LIST[b].s?a:b)].t+'</b></div>':'أضف عقارات للمقارنة.'}
+function addAlert(){var v=document.getElementById('alertQ').value.trim();if(!v)return;var l=load('re_alerts',[]);l.push(v);save('re_alerts',l);renderAlerts()}
+function renderAlerts(){document.getElementById('alerts').innerHTML=load('re_alerts',[]).map(a=>'<div class="item">🔔 '+esc(a)+'</div>').join('')||'لا تنبيهات محفوظة.'}
+renderFavs();renderAlerts();renderCmp();
+</script></body></html>

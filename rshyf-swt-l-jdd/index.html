@@ -1,47 +1,54 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أرشيف أصوات الأجداد</title>
-<style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
-</style>
-</head>
-<body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>أرشيف أصوات الأجداد</h1>
-<p>أضف جداً أو جدة، وسجّل صوته من الميكروفون أو ارفع تسجيلاً، وسيحفظ المقاطع مع تفريغ نصي لكل مقطع.</p>
-<div class="note">ملاحظة صريحة: التسجيلات تُحفظ في متصفحك فقط في هذه النسخة؛ والتفريغ تقديري ويحتاج مراجعتك.</div>
-<textarea id="inp" rows="4" placeholder="اكتب اسم الجد أو الجدة..."></textarea>
-<button onclick="run()"> أضف للأرشيف</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<title>أرشيف أصوات الأجداد</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
+header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header a{color:#C9A227;text-decoration:none;font-weight:700}
+header h1{font-size:20px;margin:4px 0;color:#fff}
+header h1 span{color:#C9A227}
+main{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
+button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+button.green{background:#1e7a34}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#e8e0cf;color:#0B2B4A}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
+.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
+small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.progress{font-weight:700;color:#0B2B4A}
+</style></head>
+<body><header><h1>أرشيف أصوات الأجداد <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
+<main><p>سجّل أصوات أجدادك واحفظها، وفرّغها نصاً، واسأل الأرشيف فيسمعك المقطع بصوتهم.</p><div class="tabs"><button class="on" onclick="tab(this,'t1')">الأجداد</button><button onclick="tab(this,'t2')">اسأل الأرشيف</button></div>
+<div class="tab on" id="t1"><div class="card"><h2>أضف جداً أو جدة</h2>
+<div class="row"><input id="pName" placeholder="الاسم — مثال: جدي أحمد"><input id="pRel" placeholder="الصلة — جد / جدة"></div><button onclick="addPerson()">أضف</button><div id="people"></div></div></div>
+<div class="tab" id="t2"><div class="card"><h2>اسأل الأرشيف</h2>
+<input id="q" placeholder="اكتب سؤالك أو كلمة تبحث عنها في التفريغ..."><button onclick="ask()">اسأل</button><div id="ans"></div></div></div>
+<div class="note">ملاحظة صريحة: التسجيل يتم بميكروفون جهازك أو برفع ملف صوتي؛ التفريغ النصي تكتبه أنت لكل مقطع (لا يوجد تفريغ تلقائي دون اتصال بخدمة)، والتشغيل يعيد المقطع بصوت صاحب الأرشيف نفسه.</div></main>
 <script>
-const KEY='bot_rshyf-swt-l-jdd';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='diary';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
-}
-load();
-</script>
-</body>
-</html>
+function $(id){return document.getElementById(id)}
+function tab(el,name){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));$(name).classList.add('on');el.classList.add('on')}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+let people=load('ancestors',[]);
+let mediaRec=null,chunks=[];
+function addPerson(){const n=$('pName').value.trim();if(!n)return;people.push({n:n,rel:$('pRel').value||'',clips:[]});save('ancestors',people);$('pName').value='';$('pRel').value='';render()}
+function addClip(i){const t=prompt('عنوان المقطع:');if(t===null)return;people[i].clips.push({t:t,txt:'',url:''});save('ancestors',people);render()}
+function setTxt(pi,ci){const v=prompt('اكتب تفريغ هذا المقطع نصاً:',people[pi].clips[ci].txt||'');if(v!==null){people[pi].clips[ci].txt=v;save('ancestors',people);render()}}
+function recClip(pi,ci,btn){if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();return}
+ if(!navigator.mediaDevices){alert('الميكروفون غير متاح هنا — ارفع ملفاً صوتياً بدلاً من ذلك.');return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{chunks=[];mediaRec=new MediaRecorder(s);mediaRec.ondataavailable=e=>chunks.push(e.data);mediaRec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));people[pi].clips[ci].url=url;save('ancestors',people);render();s.getTracks().forEach(t=>t.stop())};mediaRec.start();btn.textContent='⏹️ إيقاف التسجيل';alert('يسجل الآن — اضغط إيقاف عند الانتهاء')}).catch(()=>alert('تعذر الوصول للميكروفون'))}
+function upClip(pi,ci,inp){const f=inp.files[0];if(!f)return;people[pi].clips[ci].url=URL.createObjectURL(f);save('ancestors',people);render()}
+function ask(){const q=$('q').value.trim();if(!q){alert('اكتب سؤالك');return}
+ const hits=[];people.forEach(p=>p.clips.forEach(c=>{if((c.txt+c.t).includes(q))hits.push({p:p.n,c:c})}));
+ $('ans').innerHTML=hits.length?hits.map(h=>'<div class="item"><b>'+esc(h.p)+'</b> — '+esc(h.c.t)+'<br>'+esc(h.c.txt)+'<br>'+(h.c.url?'<audio controls src="'+h.c.url+'"></audio>':'<small>لا يوجد تسجيل صوتي لهذا المقطع بعد.</small>')+'</div>').join(''):'لم أجد "'+esc(q)+'" في تفريغات الأرشيف. جرّب كلمة أخرى من التفريغ.'}
+function render(){$('people').innerHTML=people.map((p,i)=>'<div class="item"><b>'+esc(p.n)+'</b> ('+esc(p.rel)+')<br>'+p.clips.map((c,j)=>'<div style="margin:6px 0">🎙️ '+esc(c.t)+(c.url?' <audio controls src="'+c.url+'" style="width:100%"></audio>':'')+'<br><small>'+esc(c.txt||'لا يوجد تفريغ بعد')+'</small><br><button class="ghost" onclick="setTxt('+i+','+j+')">✏️ تفريغ/تعديل</button><button class="ghost" onclick="recClip('+i+','+j+',this)">🎙️ سجل صوتياً</button><label class="ghost" style="cursor:pointer">📁 ارفع ملفاً<input type="file" accept="audio/*" style="display:none" onchange="upClip('+i+','+j+',this)"></label></div>').join('')+'<button onclick="addClip('+i+')">+ أضف مقطعاً</button> <button class="ghost" onclick="people.splice('+i+',1);save(&quot;ancestors&quot;,people);render()">حذف</button></div>').join('')||'لا أجداد بعد — أضف أول جد أو جدة.'}
+render();
+</script></body></html>

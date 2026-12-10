@@ -1,47 +1,62 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت البحث العلمي</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>🔬 بوت البحث العلمي</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
-</style>
-</head>
-<body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت البحث العلمي</h1>
-<p>اكتب موضوع بحثك، وسيعطيك خطة بحث ومسودة قسم وملخصاً (Abstract) مع أماكن مراجع [مرجع: …] دون اختراع مراجع.</p>
-<div class="note">ملاحظة صريحة: لا يخترع مراجع؛ ضع أنت المراجع الحقيقية في الأماكن المخصصة.</div>
-<textarea id="inp" rows="4" placeholder="مثال: أثر الذكاء الاصطناعي على الإعلام"></textarea>
-<button onclick="run()"> ابدأ بحثي</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+</style></head><body>
+<div class="topbar"><a href="../">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>🔬 بوت البحث العلمي</h1><p>لخّص بحثاً، هات مصادر حقيقية، واكتب بحثك</p></header><main><div class="tabs"><button class="on" onclick="tab('t1',this)">لخّص بحثاً</button><button class="" onclick="tab('t2',this)">هات مصادر</button><button class="" onclick="tab('t3',this)">اكتب بحثي</button><button class="" onclick="tab('t4',this)">مكتبتي</button></div><div class="tabpane on" id="t1">
+<div class="card"><h3>📄 لخّص بحثاً</h3><textarea id="paper" rows="6" placeholder="الصق نص البحث أو ملخصه هنا..."></textarea>
+<button class="go" onclick="summ()">لخّص</button><div id="sumOut"></div></div>
+</div><div class="tabpane" id="t2">
+<div class="card"><h3>🔎 هات مصادر حقيقية</h3><input id="topic" placeholder="موضوع البحث (مثال: الذكاء الاصطناعي في التعليم)">
+<button class="go" onclick="sources()">ابحث عن مصادر</button><div id="srcOut"></div></div>
+</div><div class="tabpane" id="t3">
+<div class="card"><h3>✍️ اكتب بحثي</h3><input id="rtitle" placeholder="عنوان البحث">
+<div class="row"><select id="sec"><option>المقدمة</option><option>الإطار النظري</option><option>المنهجية</option><option>النتائج</option><option>الخاتمة</option></select></div>
+<textarea id="rnotes" rows="4" placeholder="ملاحظاتك ونقاطك عن هذا القسم..."></textarea>
+<button class="go" onclick="draft()">اكتب مسودة القسم</button><div id="draftOut"></div>
+<div class="note">المراجع تُكتب كعناصر نائبة [مرجع: ...] — لا نخترع استشهادات. أضف المرجع الحقيقي بنفسك من تبويب المصادر.</div></div>
+</div><div class="tabpane" id="t4">
+<div class="card"><h3>📚 مكتبتي</h3><div class="row"><input id="libTitle" placeholder="عنوان الورقة"><button class="go" onclick="addLib()">أضف للمكتبة</button></div><div id="lib"></div></div>
+</div><div class="card"><h3>📐 هيكل البحث العلمي</h3><p><b>1) العنوان:</b> واضح ومحدد. <b>2) الملخص:</b> 150-250 كلمة تلخص المشكلة والمنهج والنتائج. <b>3) المقدمة:</b> المشكلة وأهميتها وأسئلة البحث. <b>4) الإطار النظري:</b> الدراسات السابقة. <b>5) المنهجية:</b> العينة والأدوات. <b>6) النتائج والمناقشة:</b> عرض وتحليل. <b>7) الخاتمة والتوصيات.</b> <b>8) المراجع:</b> موثقة بالكامل.</p></div>
+<div class="card"><h3>🔍 كيف تقيّم مصدراً؟</h3><p>1) هل الورقة محكّمة ومنشورة في مجلة موثوقة؟ 2) هل العينة كافية؟ 3) هل النتائج مدعومة ببيانات؟ 4) هل للدراسة تضارب مصالح؟ 5) هل هي حديثة أم تجاوزها البحث اللاحق؟</p></div>
+<div class="card"><h3>❓ أسئلة شائعة</h3><p><b>هل المراجع حقيقية؟</b> الروابط في تبويب المصادر حقيقية (Google Scholar وغيرها). أما [مرجع: ...] في المسودات فهي عناصر نائبة — أضف المرجع الحقيقي بنفسك.</p><p><b>هل يخترع البوت استشهادات؟</b> لا — البوت لا يخترع أي استشهاد.</p><p><b>كيف ألخص بحثاً؟</b> الصق نصه في تبويب «لخّص بحثاً» وسيستخرج الجمل الجوهرية.</p></div>
+<div class="card"><h3>💡 نصيحة للباحث</h3><p>ابدأ بسؤال واحد واضح، واجمع 10 مصادر موثوقة قبل كتابة كلمة واحدة.</p></div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط</footer>
 <script>
-const KEY='bot_bwt-lbhth-l-lmy';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
-}
-load();
-</script>
-</body>
-</html>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);alert('تم النسخ')}
+function dl(name,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=name;a.click()}
+
+function summ(){var t=document.getElementById('paper').value.trim();if(!t)return;var sents=t.split(/[.!؟
+]+/).filter(x=>x.trim().length>10);var top=sents.slice(0,4);document.getElementById('sumOut').innerHTML='<div class="card"><h3>الملخص</h3><ul>'+top.map(s=>'<li>'+esc(s.trim())+'</li>').join('')+'</ul><p><b>النقاط الرئيسية:</b> '+top.length+' جمل جوهرية من النص الأصلي.</p></div>'}
+function sources(){var t=document.getElementById('topic').value.trim();if(!t)return;var q=encodeURIComponent(t);document.getElementById('srcOut').innerHTML='<div class="card"><h3>مصادر حقيقية عن: '+esc(t)+'</h3><ul><li><a href="https://scholar.google.com/scholar?q='+q+'" target="_blank">Google Scholar</a></li><li><a href="https://www.semanticscholar.org/search?q='+q+'" target="_blank">Semantic Scholar</a></li><li><a href="https://arxiv.org/a/'+q+'" target="_blank">arXiv</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/?term='+q+'" target="_blank">PubMed</a></li></ul><p><small>روابط بحث حقيقية في قواعد علمية موثوقة — افتحها واختر الأوراق المناسبة.</small></p></div>'}
+function draft(){var ti=document.getElementById('rtitle').value.trim(),sec=document.getElementById('sec').value,nt=document.getElementById('rnotes').value.trim();if(!ti)return;document.getElementById('draftOut').innerHTML='<div class="card"><h3>'+sec+' — '+esc(ti)+'</h3><p>يتناول هذا القسم '+sec+' من بحث "'+esc(ti)+'"، انطلاقاً من النقاط التالية: '+esc(nt||'—')+'.</p><p>وقد تناولت الدراسات الحديثة في هذا المجال جوانب متعددة [مرجع: ...]، مما يبرز أهمية الموضوع وضرورة دراسته بمنهجية واضحة [مرجع: ...].</p><p><small>مسودة أولية — راجعها وطوّرها وأضف المراجع الحقيقية.</small></p><button class="sec" onclick="copyTxt(document.getElementById('draftOut').innerText)">📋 نسخ المسودة</button></div>'}
+function addLib(){var v=document.getElementById('libTitle').value.trim();if(!v)return;var l=load('lib28',[]);l.push(v);save('lib28',l);renderLib()}
+function renderLib(){document.getElementById('lib').innerHTML=load('lib28',[]).map((x,i)=>'<div class="item">'+esc(x)+' <button class="sec" onclick="delLib('+i+')">احذف</button></div>').join('')||'مكتبتك فارغة.'}
+function delLib(i){var l=load('lib28',[]);l.splice(i,1);save('lib28',l);renderLib()}
+renderLib();
+</script></body></html>

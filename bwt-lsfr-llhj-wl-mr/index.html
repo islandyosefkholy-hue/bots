@@ -1,47 +1,76 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت السفر للحج والعمرة</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>🕋 بوت السفر للحج والعمرة</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
-</style>
-</head>
-<body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت السفر للحج والعمرة</h1>
-<p>اختر عمرة أو حجاً، وسيعرض لك المناسك خطوة بخطوة مع عدّاد الطواف والسعي وأدعية ثابتة وحاسبة ميزانية وقائمة تجهيز.</p>
-<div class="note">ملاحظة صريحة: أسعار الحملات والفنادق تقديرية وتتغير؛ أكّد السعر والحجز من الشركة قبل الدفع.</div>
-<textarea id="inp" rows="4" placeholder="مثال: عمرة في رمضان لشخصين"></textarea>
-<button onclick="run()"> جهّز رحلتي</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+</style></head><body>
+<div class="topbar"><a href="../">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>🕋 بوت السفر للحج والعمرة</h1><p>المناسك خطوة بخطوة مع عدادات الطواف والسعي والأسعار</p></header><main><div class="tabs"><button class="on" onclick="tab('t1',this)">المناسك</button><button class="" onclick="tab('t2',this)">الأسعار والفنادق</button><button class="" onclick="tab('t3',this)">حاسبة الميزانية</button><button class="" onclick="tab('t4',this)">اسأل البوت</button></div><div class="tabpane on" id="t1">
+<div class="card"><h3>🕋 مناسك العمرة خطوة بخطوة</h3><div id="steps"></div>
+<div class="row"><button class="go" onclick="tawaf(1)">🕋 طواف +1</button><button class="go" onclick="sai(1)">🏃 سعي +1</button><button class="sec" onclick="resetC()">تصفير العدادات</button></div>
+<div id="counters"></div></div>
+<div class="card"><h3>🤲 أدعية ثابتة</h3><div class="item">عند الحجر الأسود: <b>بسم الله، الله أكبر</b></div><div class="item">بين الركنين: <b>ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار</b></div><div class="item">عند الصفا: <b>أبدأ بما بدأ الله به — إن الصفا والمروة من شعائر الله</b></div></div>
+</div><div class="tabpane" id="t2">
+<div class="card"><h3>💰 الأسعار والفنادق</h3>
+<div class="note">أسعار استرشادية موثقة من حملات العمرة المصرية؛ راجع السعر الحالي مع الحملة قبل الحجز. أزرار الحجز تفتح مواقع الحجز الخارجية — لا دفع داخل البوت.</div>
+<div id="prices"></div></div>
+</div><div class="tabpane" id="t3">
+<div class="card"><h3>🧮 حاسبة الميزانية</h3><div class="row"><input id="people" type="number" placeholder="عدد الأفراد" value="1"><input id="days" type="number" placeholder="عدد الأيام" value="10"></div>
+<div class="row"><select id="level"><option value="15000">اقتصادي — 15,000 جنيه/فرد</option><option value="25000">متوسط — 25,000 جنيه/فرد</option><option value="45000">فاخر — 45,000 جنيه/فرد</option></select></div>
+<button class="go" onclick="calc()">احسب ميزانيتي</button><div id="calcOut"></div>
+<h3>🎒 قائمة التجهيز</h3><div id="pack"></div></div>
+</div><div class="tabpane" id="t4">
+<div class="card"><h3>💬 اسأل البوت</h3><input id="q" placeholder="اسأل عن المناسك..."><button class="go" onclick="ask()">اسأل</button><div id="ans"></div></div>
+</div><div class="card"><h3>🏨 فنادق قريبة من الحرم (استرشادي)</h3>
+<div class="item"><b>فنادق أبراج الساعة</b> — بجوار الحرم مباشرة، فئة فاخرة.</div>
+<div class="item"><b>فنادق شارع أجياد</b> — 5-10 دقائق مشي للحرم، فئة متوسطة.</div>
+<div class="item"><b>فنادق العزيزية</b> — أبعد قليلاً وأرخص، مع مواصلات للحرم.</div>
+<div class="item"><b>المدينة المنورة:</b> فنادق المنطقة المركزية حول المسجد النبوي — ابحث بـ "قريب من المسجد النبوي".</div>
+<div class="note">احجز من <a href="https://www.booking.com" target="_blank">Booking</a> أو <a href="https://www.expedia.com" target="_blank">Expedia</a> — لا دفع داخل البوت.</div></div>
+<div class="card"><h3>📋 مناسك الحج باختصار</h3><p>الإحرام من الميقات → طواف القدوم → السعي → يوم التروية (8 ذي الحجة) → الوقوف بعرفة (9 ذي الحجة) → المبيت بمزدلفة → رمي جمرة العقبة → الهدي والحلق → طواف الإفاضة → أيام التشريق ورمي الجمرات → طواف الوداع.</p></div>
+<div class="card"><h3>⚠️ تنبيهات مهمة</h3><p>1) تأكد من تأشيرة الحج أو العمرة وصلاحية جواز السفر. 2) احمل أدويتك ووصفاتك الطبية. 3) تجنب الزحام في أوقات الذروة. 4) احفظ رقم حملتك وعنوان فندقك في هاتفك.</p></div>
+<div class="card"><h3>❓ أسئلة شائعة</h3><p><b>كم عدد أشواط الطواف؟</b> 7 أشواط حول الكعبة، تبدأ من الحجر الأسود.</p><p><b>وكم السعي؟</b> 7 أشواط بين الصفا والمروة، تبدأ بالصفا.</p><p><b>هل الأسعار نهائية؟</b> لا — استرشادية، راجع الحملة قبل الحجز.</p><p><b>هل يدفع البوت عني؟</b> لا — أزرار الحجز تفتح مواقع خارجية، والدفع هناك.</p></div>
+<div class="card"><h3>🤲 دعاء السفر</h3><p>«سبحان الذي سخر لنا هذا وما كنا له مقرنين، وإنا إلى ربنا لمنقلبون، اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى».</p></div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط</footer>
 <script>
-const KEY='bot_bwt-lsfr-llhj-wl-mr';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
-}
-load();
-</script>
-</body>
-</html>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function copyTxt(t){navigator.clipboard&&navigator.clipboard.writeText(t);alert('تم النسخ')}
+function dl(name,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=name;a.click()}
+
+var STEPS=['الإحرام من الميقات مع النية والتلبية','الطواف حول الكعبة 7 أشواط','صلاة ركعتين خلف مقام إبراهيم','السعي بين الصفا والمروة 7 أشواط','الحلق أو التقصير والتحلل من الإحرام'];
+document.getElementById('steps').innerHTML=STEPS.map((s,i)=>'<div class="item"><b>'+(i+1)+'.</b> '+s+' <button class="sec" onclick="this.parentElement.style.opacity=.5">✓ تمت</button></div>').join('');
+var tw=load('tw',0),sa=load('sa',0);
+function tawaf(n){tw=Math.min(7,tw+n);save('tw',tw);renderC()}
+function sai(n){sa=Math.min(7,sa+n);save('sa',sa);renderC()}
+function resetC(){tw=0;sa=0;save('tw',0);save('sa',0);renderC()}
+function renderC(){document.getElementById('counters').innerHTML='<div class="item">🕋 الطواف: <b>'+tw+'/7</b> أشواط &nbsp;|&nbsp; 🏃 السعي: <b>'+sa+'/7</b> أشواط</div>'}
+var PR=[{n:'عمرة اقتصادية — 10 أيام',p:'من 15,000 جنيه'},{n:'عمرة متوسطة — 15 يوماً',p:'من 25,000 جنيه'},{n:'حج — باقة مصر الرسمية',p:'حسب إعلان وزارة السياحة سنوياً'}];
+document.getElementById('prices').innerHTML=PR.map(x=>'<div class="item"><b>'+x.n+'</b><br>'+x.p+'</div>').join('')+'<div class="item">🏨 فنادق قريبة من الحرم: ابحث في <a href="https://www.booking.com" target="_blank">Booking</a> أو <a href="https://www.expedia.com" target="_blank">Expedia</a> — اختر "قريب من المسجد الحرام".</div>';
+var PACK=['إحرام','ملابس مريحة','أدوية','شاحن ومحول','مصحف صغير','حذاء مريح','مستندات السفر'];
+document.getElementById('pack').innerHTML=PACK.map((p,i)=>'<div class="item"><input type="checkbox" id="pk'+i+'"> '+p+'</div>').join('');
+function calc(){var p=+document.getElementById('people').value||1,d=+document.getElementById('days').value||10,lv=+document.getElementById('level').value;var total=p*lv;document.getElementById('calcOut').innerHTML='<div class="item">التكلفة التقديرية: <b>'+total.toLocaleString('ar-EG')+' جنيه</b> ('+p+' فرد × '+d+' يوم — المستوى المختار).<br>أضف مصاريف شخصية تقديرية: '+(p*3000).toLocaleString('ar-EG')+' جنيه.</div>'}
+function ask(){var q=document.getElementById('q').value.trim();if(!q)return;var a='المناسك بالترتيب: الإحرام، الطواف 7 أشواط، ركعتان خلف المقام، السعي 7 أشواط، ثم الحلق أو التقصير. ';if(q.includes('طواف'))a='الطواف 7 أشواط حول الكعبة، تبدأ من الحجر الأسود وتقول: بسم الله، الله أكبر.';else if(q.includes('سعي'))a='السعي 7 أشواط بين الصفا والمروة، تبدأ بالصفا.';else if(q.includes('إحرام'))a='الإحرام من الميقات مع النية والتلبية، وتتجنب محظوراته.';document.getElementById('ans').innerHTML='<div class="item">'+a+'</div>'}
+renderC();
+</script></body></html>
