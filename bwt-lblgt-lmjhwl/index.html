@@ -32,8 +32,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid 
 .mono{font-family:monospace;direction:ltr;text-align:left;word-break:break-all}
 footer{text-align:center;color:#666;padding:16px;font-size:13px}
 </style></head>
-<body><header><h1>بوت البلاغات المجهولة <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — رابط فقط</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
-<main><p><span class="tag amber">بوتات الحماية 13 من 18</span> &nbsp; أرسل بلاغاً باسم مستعار وكلمة سر، وصندوق صحفي مقفل بكلمة سر — بلا اسم أو بريد أو رقم، ومع تحذير صريح أنه ليس Tor.</p>
+<body><header><h1>بوت البلاغات المجهولة <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — تعلّم مشترك</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
+<main><div class="card" id="ghost-panel"><h2>أرسل للشبح 👻</h2><p>أي تهديد أو درس حقيقي تلاقيه هنا ابعته للشبح، والخبير يتعلم منه قاعدة أمان جديدة. الشبكة مشتركة: اللي تبعته هنا يظهر في بوت الخبير.</p><input id="ghost-detail" placeholder="اكتب التهديد اللي لقيته هنا..."><button onclick="ghostSend()">أرسل التهديد للشبح</button><div id="ghost-sent"></div><div id="ghost-alerts"></div></div><p><span class="tag amber">بوتات الحماية 13 من 18</span> &nbsp; أرسل بلاغاً باسم مستعار وكلمة سر، وصندوق صحفي مقفل بكلمة سر — بلا اسم أو بريد أو رقم، ومع تحذير صريح أنه ليس Tor.</p>
 <div class="warn"><b>تحذير صريح: هذا البوت ليس Tor وليس بديلاً عنه.</b> البلاغات تُحفظ محلياً في متصفحك فقط في هذه النسخة التجريبية، ولا تُرسل لأي جهة. لإرسال بلاغ حقيقي مجهول الهوية استخدم متصفح Tor ومنصة SecureDrop الخاصة بالمؤسسة الصحفية. لا تكتب هنا اسمك أو بريدك أو رقمك أبداً.</div>
 <div class="tabs"><button class="on" onclick="showTab('t-send',this)">أرسل بلاغاً</button>
 <button onclick="showTab('t-inbox',this)">صندوق الصحفي</button></div>
@@ -83,4 +83,23 @@ function changePw(){
  var v=$('newPw').value;if(v.length<6){alert('كلمة السر 6 أحرف على الأقل');return}
  st.pwHash=hash(v);save(K,st);$('newPw').value='';alert('تم تغيير كلمة سر الصندوق');
 }
+</script><script>
+var GHOST_SLUG="bwt-lblgt-lmjhwl"; var GHOST_BOT="بوت البلاغات المجهولة";
+function ghostEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ghostLoad(){try{var g=JSON.parse(localStorage.getItem('ghost_network'));if(g&&g.threats)return g;}catch(e){}return {threats:[],rules:[],alerts:[],log:[],expert_level:1,learned_count:0};}
+function ghostSave(g){try{localStorage.setItem('ghost_network',JSON.stringify(g));}catch(e){}}
+function ghostSend(){
+ var d=document.getElementById('ghost-detail');var detail=d?d.value.trim():'';
+ if(!detail){alert('اكتب التهديد أو الدرس الأول');return;}
+ var g=ghostLoad();
+ g.threats.push({bot:GHOST_BOT,slug:GHOST_SLUG,kind:"threat",detail:detail,date:new Date().toISOString().slice(0,10),status:'pending'});
+ ghostSave(g);if(d)d.value='';
+ var c=document.getElementById('ghost-sent');if(c)c.innerHTML='<div class="note">✓ اترسل للشبح — هيظهر في بوت الخبير عشان يتدرب عليه ويتحول لقاعدة أمان.</div>';
+}
+function ghostShowAlerts(){
+ var g=ghostLoad();var mine=g.alerts.filter(function(a){return !a.to||a.to===GHOST_SLUG||a.to==='all';});
+ var el=document.getElementById('ghost-alerts');if(!el)return;
+ el.innerHTML=mine.length?'<div class="warn"><b>تنبيهات وصلتك من الشبح:</b><ul>'+mine.map(function(a){return '<li>'+ghostEsc(a.text)+' — '+ghostEsc(a.date)+'</li>';}).join('')+'</ul></div>':'<small>لا توجد تنبيهات من الشبح بعد.</small>';
+}
+ghostShowAlerts();
 </script></body></html>

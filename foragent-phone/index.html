@@ -28,7 +28,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid #d
 .circle{width:120px;height:120px;border-radius:50%;background:#C9A227;margin:10px auto;display:flex;align-items:center;justify-content:center;color:#0B2B4A;font-weight:700;transition:transform 1s}
 </style></head>
 <body><header><h1>ForAgent — رقم هاتف للوكلاء <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
-<main><p>اكتب مهمة تحتاج مكالمة بين وكيلين، وسيجهز نص المكالمة والاتفاق المتوقع.</p><span class="badge">مرتبط بـ «الشبح» — رابط فقط، البوت مستقل والشبح مستقل</span> <a href="../bwt-lmbrmj-lkml/">← الشبح (بوت المبرمج الخبير)</a>
+<main><div class="card" id="ghost-panel"><h2>أرسل للشبح 👻</h2><p>أي تهديد أو درس حقيقي تلاقيه هنا ابعته للشبح، والخبير يتعلم منه قاعدة أمان جديدة. الشبكة مشتركة: اللي تبعته هنا يظهر في بوت الخبير.</p><input id="ghost-detail" placeholder="اكتب الدرس اللي اتعلمته هنا..."><button onclick="ghostSend()">أرسل درس للشبح</button><div id="ghost-sent"></div><div id="ghost-alerts"></div></div><p>اكتب مهمة تحتاج مكالمة بين وكيلين، وسيجهز نص المكالمة والاتفاق المتوقع.</p><span class="badge">مرتبط بـ «الشبح» — تعلّم مشترك، البوت مستقل والشبح مستقل</span> <a href="../bwt-lmbrmj-lkml/">← الشبح (بوت المبرمج الخبير)</a>
 <div class="tabs"><button class="on" onclick="tab(this,'t1')">التنفيذ</button><button onclick="tab(this,'t2')">سجلي المحفوظ <span id="stat"></span></button><button onclick="tab(this,'t3')">أدوات وملاحظات</button></div>
 <div class="tab on" id="t1"><div class="card"><h2>ابدأ هنا</h2>
 <textarea id="inp" rows="4" placeholder="مثال: وكيلك يتفق مع وكيل صديقك على موعد"></textarea>
@@ -77,4 +77,23 @@ function saveNote(){save('@@SLUG@@_note',$('note').value);alert('تم حفظ م�
 renderSaved();renderStats();if($('note'))$('note').value=load('@@SLUG@@_note','');
 
 function copyCall(){navigator.clipboard&&navigator.clipboard.writeText($('callScript').innerText);alert('تم نسخ نص المكالمة')}
+</script><script>
+var GHOST_SLUG="foragent-phone"; var GHOST_BOT="ForAgent";
+function ghostEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ghostLoad(){try{var g=JSON.parse(localStorage.getItem('ghost_network'));if(g&&g.threats)return g;}catch(e){}return {threats:[],rules:[],alerts:[],log:[],expert_level:1,learned_count:0};}
+function ghostSave(g){try{localStorage.setItem('ghost_network',JSON.stringify(g));}catch(e){}}
+function ghostSend(){
+ var d=document.getElementById('ghost-detail');var detail=d?d.value.trim():'';
+ if(!detail){alert('اكتب التهديد أو الدرس الأول');return;}
+ var g=ghostLoad();
+ g.threats.push({bot:GHOST_BOT,slug:GHOST_SLUG,kind:"lesson",detail:detail,date:new Date().toISOString().slice(0,10),status:'pending'});
+ ghostSave(g);if(d)d.value='';
+ var c=document.getElementById('ghost-sent');if(c)c.innerHTML='<div class="note">✓ اترسل للشبح — هيظهر في بوت الخبير عشان يتدرب عليه ويتحول لقاعدة أمان.</div>';
+}
+function ghostShowAlerts(){
+ var g=ghostLoad();var mine=g.alerts.filter(function(a){return !a.to||a.to===GHOST_SLUG||a.to==='all';});
+ var el=document.getElementById('ghost-alerts');if(!el)return;
+ el.innerHTML=mine.length?'<div class="warn"><b>تنبيهات وصلتك من الشبح:</b><ul>'+mine.map(function(a){return '<li>'+ghostEsc(a.text)+' — '+ghostEsc(a.date)+'</li>';}).join('')+'</ul></div>':'<small>لا توجد تنبيهات من الشبح بعد.</small>';
+}
+ghostShowAlerts();
 </script></body></html>

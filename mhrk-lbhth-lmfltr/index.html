@@ -32,8 +32,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid 
 .mono{font-family:monospace;direction:ltr;text-align:left;word-break:break-all}
 footer{text-align:center;color:#666;padding:16px;font-size:13px}
 </style></head>
-<body><header><h1>محرك البحث المفلتر <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — رابط فقط</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
-<main><p><span class="tag amber">بوتات الحماية 12 من 18</span> &nbsp; دليل موثّق لخدمات أونيون العامة المشروعة حسب الفئة، مع حظر عمليات البحث الضارة — دون اتصال بشبكة أونيون.</p>
+<body><header><h1>محرك البحث المفلتر <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — تعلّم مشترك</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
+<main><div class="card" id="ghost-panel"><h2>أرسل للشبح 👻</h2><p>أي تهديد أو درس حقيقي تلاقيه هنا ابعته للشبح، والخبير يتعلم منه قاعدة أمان جديدة. الشبكة مشتركة: اللي تبعته هنا يظهر في بوت الخبير.</p><input id="ghost-detail" placeholder="اكتب التهديد اللي لقيته هنا..."><button onclick="ghostSend()">أرسل التهديد للشبح</button><div id="ghost-sent"></div><div id="ghost-alerts"></div></div><p><span class="tag amber">بوتات الحماية 12 من 18</span> &nbsp; دليل موثّق لخدمات أونيون العامة المشروعة حسب الفئة، مع حظر عمليات البحث الضارة — دون اتصال بشبكة أونيون.</p>
 <div class="warn"><b>هذا البوت لا يتصل بشبكة أونيون ولا يبحث فيها.</b> هو دليل ثابت لخدمات عامة مشروعة نشرت عناوينها بنفسها. أي بحث عن محتوى ضار أو غير قانوني محظور هنا ولن تظهر له نتائج.</div>
 <div class="card"><h2>ابحث في الدليل</h2>
 <input id="q" placeholder="ابحث — مثال: أخبار، بحث، تواصل" oninput="render()">
@@ -77,4 +77,23 @@ function render(){
   return '<div class="item"><b>'+esc(x.n)+'</b> <span class="tag green">'+esc(x.c)+'</span><br>'+esc(x.d)+'<br><span class="mono">'+esc(x.o)+'</span></div>'}).join(''):'<small>لا نتائج في الدليل لهذا البحث.</small>';
 }
 render();
+</script><script>
+var GHOST_SLUG="mhrk-lbhth-lmfltr"; var GHOST_BOT="محرك البحث المفلتر";
+function ghostEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ghostLoad(){try{var g=JSON.parse(localStorage.getItem('ghost_network'));if(g&&g.threats)return g;}catch(e){}return {threats:[],rules:[],alerts:[],log:[],expert_level:1,learned_count:0};}
+function ghostSave(g){try{localStorage.setItem('ghost_network',JSON.stringify(g));}catch(e){}}
+function ghostSend(){
+ var d=document.getElementById('ghost-detail');var detail=d?d.value.trim():'';
+ if(!detail){alert('اكتب التهديد أو الدرس الأول');return;}
+ var g=ghostLoad();
+ g.threats.push({bot:GHOST_BOT,slug:GHOST_SLUG,kind:"threat",detail:detail,date:new Date().toISOString().slice(0,10),status:'pending'});
+ ghostSave(g);if(d)d.value='';
+ var c=document.getElementById('ghost-sent');if(c)c.innerHTML='<div class="note">✓ اترسل للشبح — هيظهر في بوت الخبير عشان يتدرب عليه ويتحول لقاعدة أمان.</div>';
+}
+function ghostShowAlerts(){
+ var g=ghostLoad();var mine=g.alerts.filter(function(a){return !a.to||a.to===GHOST_SLUG||a.to==='all';});
+ var el=document.getElementById('ghost-alerts');if(!el)return;
+ el.innerHTML=mine.length?'<div class="warn"><b>تنبيهات وصلتك من الشبح:</b><ul>'+mine.map(function(a){return '<li>'+ghostEsc(a.text)+' — '+ghostEsc(a.date)+'</li>';}).join('')+'</ul></div>':'<small>لا توجد تنبيهات من الشبح بعد.</small>';
+}
+ghostShowAlerts();
 </script></body></html>

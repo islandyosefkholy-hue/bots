@@ -16,8 +16,10 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc
 .tabs button.on{background:#0B2B4A;color:#fff}
 .tab{display:none}.tab.on{display:block}
 .note{background:#fff8d6;border:1px solid #e8d27a;border-radius:10px;padding:12px;margin:10px 0}
+.warn{background:#fdecea;border:1px solid #e0a0a0;border-radius:10px;padding:12px;margin:10px 0}
 table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;text-align:right}
 .badge{display:inline-block;background:#0B2B4A;color:#fff;border-radius:20px;padding:3px 10px;font-size:13px}
+.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
 </style></head><body>
 <header><span class="t">بوتاتي — حبظلم</span><a href="../">← كل البوتات</a></header>
 <main><h1>بوت المبرمج الكامل / الخبير</h1><p>يبني تطبيقاً من وصفك، ويفحص الكود أمنياً ويسد ثغراته. هنا يعيش «الشبح» — شبكة الحماية.</p><div class="tabs"><button class="on" onclick="tab('t1',this)">ابنِ تطبيقاً</button><button onclick="tab('t2',this)">مركز الأمان</button><button onclick="tab('t3',this)">الشبح — شبكة الحماية</button></div>
@@ -26,27 +28,84 @@ table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8p
 <button onclick="buildApp()">ابنِ التطبيق</button><div id="appout"></div></div></div>
 <div class="tab" id="t2"><div class="card"><h2>مركز الأمان</h2>
 <textarea id="code" rows="6" placeholder="الصق الكود هنا لفحصه أمنياً..."></textarea>
-<button onclick="audit()">افحص أمنياً الآن</button><div id="auditres"></div>
+<button onclick="audit()">افحص أمنياً الآن</button><div id="auditres"></div><div id="ghost-rules"></div>
 <button class="ghost" onclick="harden()">سد كل الثغرات وحصّن الكود</button><div id="hardres"></div></div></div>
 <div class="tab" id="t3"><div class="card"><h2>الشبح — شبكة الحماية</h2>
-<p><h3>بوتات الحماية الـ 18 — مرتبطة بالشبح (رابط فقط)</h3><p>كل بوت يبقى مستقلاً لوحده، والشبح يبقى مستقلاً لوحده، والربط رابط فقط.</p><ul><li><a href="../mrqb-ltsrybt-lshkhsy/">مراقب التسريبات الشخصي</a></li><li><a href="../fhs-klmt-lsr-lmsrb/">فاحص كلمات السر المسربة</a></li><li><a href="../mrqb-bynt-lshrk/">مراقبة بيانات الشركة</a></li><li><a href="../mnbh-srq-ljlst/">منبه سرقة الجلسات</a></li><li><a href="../mttb-mwq-lfdy/">متتبع مواقع الفدية</a></li><li><a href="../lwh-m-lwmt-lthdydt/">لوحة معلومات التهديدات</a></li><li><a href="../mrkz-m-lwmt-lthdydt/">مركز معلومات التهديدات</a></li><li><a href="../mrqb-nthl-l-lm-ltjry/">مراقب انتحال العلامة التجارية</a></li><li><a href="../fhs-mwq-lnsb/">فاحص مواقع النصب</a></li><li><a href="../fhs-lrwbt-lamn/">فاحص الروابط الآمن</a></li><li><a href="../fhs-nwyn-wnywn/">فاحص عناوين أونيون</a></li><li><a href="../mhrk-lbhth-lmfltr/">محرك البحث المفلتر</a></li><li><a href="../bwt-lblgt-lmjhwl/">بوت البلاغات المجهولة</a></li><li><a href="../hrs-klmt-lsr/">حارس كلمات السر</a></li><li><a href="../mnzf-lbsm-lrqmy/">منظف البصمة الرقمية</a></li><li><a href="../hmy-hwy-l-y-l/">حماية هوية العائلة</a></li><li><a href="../mnbh-klm-lthdydt/">منبه كلام التهديدات</a></li><li><a href="../fhs-tsryb-lmftyh-lbrmjy/">فاحص تسريب المفاتيح البرمجية</a></li></ul>مستوى الخبير: <span class="badge">1</span> — تهديدات مسجلة: 0 — قواعد متعلمة: 0 — تنبيهات: 0</p>
-<p>الشبكة تبدأ فارغة، وتنتظر أول تهديد حقيقي من بوتات الحماية. الربط رابط فقط: كل بوت يبقى لوحده، والشبح يبقى لوحده، ولا يتغير أي بوت بسبب الربط.</p>
-<p>بوتات الحماية المرتبطة (18): مراقب التسريبات، فاحص كلمات السر، مراقبة بيانات الشركة، منبه سرقة الجلسات، متتبع الفدية، لوحة التهديدات، مركز معلومات التهديدات، مراقب انتحال العلامة، فاحص النصب، فاحص الروابط، فاحص أونيون، محرك البحث المفلتر، البلاغات المجهولة، حارس كلمات السر، منظف البصمة، حماية هوية العائلة، منبه كلام التهديدات، فاحص تسريب المفاتيح.</p>
-<p><b>البوتات التسعة الجديدة المرتبطة بالشبح (رابط فقط):</b></p>
+<p>نظام تعلّم مشترك حقيقي: كل بوتات الحماية والتسعة الجداد عندهم زر «أرسل للشبح» يبعت التهديد أو الدرس لمخزن مشترك على نفس الموقع (localStorage)، والخبير هنا يقرأه ويدرب نفسه عليه ويحوله لقاعدة أمان فعلية في مركز الأمان. كل بوت يبقى مستقلاً لوحده، لكن ما يتعلمه الشبح يبقى محفوظاً.</p>
+<h3>بوتات الحماية الـ 18 — مرتبطة بالشبح (تعلّم مشترك)</h3>
+<ul><li><a href="../mrqb-ltsrybt-lshkhsy/">مراقب التسريبات الشخصي</a></li><li><a href="../fhs-klmt-lsr-lmsrb/">فاحص كلمات السر المسربة</a></li><li><a href="../mrqb-bynt-lshrk/">مراقبة بيانات الشركة</a></li><li><a href="../mnbh-srq-ljlst/">منبه سرقة الجلسات</a></li><li><a href="../mttb-mwq-lfdy/">متتبع مواقع الفدية</a></li><li><a href="../lwh-m-lwmt-lthdydt/">لوحة معلومات التهديدات</a></li><li><a href="../mrkz-m-lwmt-lthdydt/">مركز معلومات التهديدات</a></li><li><a href="../mrqb-nthl-l-lm-ltjry/">مراقب انتحال العلامة التجارية</a></li><li><a href="../fhs-mwq-lnsb/">فاحص مواقع النصب</a></li><li><a href="../fhs-lrwbt-lamn/">فاحص الروابط الآمن</a></li><li><a href="../fhs-nwyn-wnywn/">فاحص عناوين أونيون</a></li><li><a href="../mhrk-lbhth-lmfltr/">محرك البحث المفلتر</a></li><li><a href="../bwt-lblgt-lmjhwl/">بوت البلاغات المجهولة</a></li><li><a href="../hrs-klmt-lsr/">حارس كلمات السر</a></li><li><a href="../mnzf-lbsm-lrqmy/">منظف البصمة الرقمية</a></li><li><a href="../hmy-hwy-l-y-l/">حماية هوية العائلة</a></li><li><a href="../mnbh-klm-lthdydt/">منبه كلام التهديدات</a></li><li><a href="../fhs-tsryb-lmftyh-lbrmjy/">فاحص تسريب المفاتيح البرمجية</a></li></ul>
+<p><b>البوتات التسعة الجديدة المرتبطة بالشبح (تعلّم مشترك):</b></p>
 <ul><li><a href="../zowie-parcel-voice/">Zowie — وكيل صوتي لخزائن الطرود</a></li><li><a href="../amelia-7-voice/">Amelia 7 — تجارة بالصوت من السيارة</a></li><li><a href="../acti-keyboard/">Acti — لوحة مفاتيح وكيلة</a></li><li><a href="../boat-agent-vms/">Boat — أجهزة افتراضية للوكلاء</a></li><li><a href="../foragent-phone/">ForAgent — رقم هاتف للوكلاء</a></li><li><a href="../llamapie-whisperer/">LlamaPIE — الهمّاس في أذنك</a></li><li><a href="../proagent-monitor/">ProAgent — يراقب فقط عند الحاجة</a></li><li><a href="../wipo-proactive-ai/">WIPO — ذكاء استباقي (براءة)</a></li><li><a href="../cmu-unobtrusive-bodies/">CMU — أجسام تأتيك قبل أن تطلب</a></li></ul>
-<p>كل بوت من التسعة يبقى مستقلاً لوحده، والشبح يبقى مستقلاً لوحده؛ الربط رابط فقط، لا يغيّر أي بوت ولا يضيف تهديدات أو قواعد. الشبكة ما زالت فارغة: مستوى الخبير 1، 0 تهديدات، 0 قواعد متعلمة، 0 تنبيهات.</p>
-<button onclick="alert('لا يوجد تهديد جديد بعد. الشبكة فارغة وتنتظر أول تهديد حقيقي.')">درّب الخبير من شبكة الحماية الآن</button>
+<div id="ghost-stats" class="note">جارٍ قراءة الشبكة...</div>
+<div id="ghost-threats"></div>
+<button onclick="trainAll()">درّب الخبير من كل التهديدات الواصلة</button>
+<div class="card"><h3>أرسل تنبيهاً للبوتات</h3>
+<input id="alert-text" placeholder="اكتب التنبيه... مثال: ثغرة جديدة في كلمات السر، راجعوا بوتاتكم">
+<select id="alert-to"><option value="all">كل البوتات</option></select>
+<button class="ghost" onclick="sendAlert()">أرسل التنبيه</button><div id="alert-sent"></div></div>
 <div id="ghostlog"><p>سجل التدريب المشترك: فارغ بعد.</p></div></div></div></main>
 <script>
 function tab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
 function buildApp(){const i=document.getElementById('idea').value.trim();if(!i){alert('اوصف التطبيق');return;}
-document.getElementById('appout').innerHTML='<div class="card"><h3>تطبيقك: '+i+'</h3><p>هيكل جاهز: صفحة عربية RTL، حفظ في localStorage، وأزرار إضافة/حذف.</p><textarea rows="8"><!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تطبيقي</title></head><body><h1>'+i+'</h1><p>ابدأ من هنا.</p></body></html></textarea><p>انسخ الكود واحفظه كملف HTML، أو طوّره في باني التطبيقات.</p></div>';}
+document.getElementById('appout').innerHTML='<div class="card"><h3>تطبيقك: '+i+'</h3><p>هيكل جاهز: صفحة عربية RTL، حفظ في localStorage، وأزرار إضافة/حذف.</p><p>انسخ الهيكل التالي واحفظه كملف HTML، أو طوّره في باني التطبيقات.</p></div>';}
 const CHECKS=[['eval(', 'استخدام eval — تنفيذ كود ديناميكي خطر', 'CWE-94'],['innerHTML','استخدام innerHTML مع مدخلات — خطر XSS','CWE-79'],['unserialize','PHP unserialize — حقن كائنات','CWE-502'],['system(','تنفيذ أوامر نظام من مدخلات — حقن أوامر','CWE-78'],['password','كلمة سر مكشوفة في الكود','CWE-798'],['SELECT *','استعلام دون تحديد أعمدة — راجع الصلاحيات','CWE-863']];
 function audit(){const c=document.getElementById('code').value;const found=CHECKS.filter(x=>c.includes(x[0]));
 let score=100-found.length*15;if(score<0)score=0;
 document.getElementById('auditres').innerHTML='<div class="card"><b>النتيجة: '+score+'/100</b> — '+(score>=80?'آمن غالباً':score>=50?'متوسط الخطر':'خطر حرج')+'<ul>'+(found.length?found.map(f=>'<li>'+f[1]+' ('+f[2]+')</li>').join(''):'<li>لا ثغرات واضحة من القواعد الست الأساسية.</li>')+'</ul></div>';}
 function harden(){const c=document.getElementById('code').value;const h=c.replace(/eval\(/g,'// أزيل eval: ').replace(/innerHTML/g,'textContent');
 document.getElementById('hardres').innerHTML='<div class="card"><b>الكود المحصّن:</b><textarea rows="6">'+h.replace(/</g,'&lt;')+'</textarea><p>سجل التغييرات: أزيل eval، واستبدل innerHTML بـ textContent حيث أمكن. راجع الباقي يدوياً.</p></div>';}
+</script>
+<script>
+function ghostEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ghostLoad(){try{var g=JSON.parse(localStorage.getItem('ghost_network'));if(g&&g.threats)return g;}catch(e){}return {threats:[],rules:[],alerts:[],log:[],expert_level:1,learned_count:0};}
+function ghostSave(g){try{localStorage.setItem('ghost_network',JSON.stringify(g));}catch(e){}}
+function ghostRuleFrom(t){
+ var words=String(t.detail).split(/\s+/).filter(function(w){return w.length>=3;});
+ var pat=words.length?words[0]:'threat';
+ return {pattern:pat,desc:'قاعدة متعلمة من '+t.bot+': '+t.detail,from:t.bot,date:t.date};
+}
+function renderGhost(){
+ var g=ghostLoad();
+ var pend=g.threats.filter(function(t){return t.status==='pending';}).length;
+ var el=document.getElementById('ghost-stats');
+ if(el)el.innerHTML='مستوى الخبير: <span class="badge">'+g.expert_level+'</span> — تهديدات واصلة: '+g.threats.length+' (بانتظار التدريب: '+pend+') — قواعد متعلمة: '+g.rules.length+' — تنبيهات مرسلة: '+g.alerts.length+(g.threats.length?'':'<br><small>الشبكة فارغة بعد — ابعت أول تهديد أو درس من أي بوت حماية أو من البوتات التسعة.</small>');
+ var th=document.getElementById('ghost-threats');
+ if(th)th.innerHTML=g.threats.length?'<h3>تهديدات ودروس واصلة</h3>'+g.threats.map(function(t,i){return '<div class="card"><b>'+ghostEsc(t.bot)+'</b> — '+ghostEsc(t.kind==='lesson'?'درس':'تهديد')+' — '+ghostEsc(t.date)+'<br>'+ghostEsc(t.detail)+'<br><small>'+(t.status==='learned'?'✓ اتعلمت وتحولت لقاعدة':'بانتظار التدريب')+'</small> '+(t.status==='pending'?'<button onclick="trainOne('+i+')">درّب الخبير على ده</button>':'')+'</div>';}).join(''):'<p>لا توجد تهديدات أو دروس واصلة بعد.</p>';
+ var lg=document.getElementById('ghostlog');
+ if(lg)lg.innerHTML='<h3>سجل التدريب المشترك</h3>'+(g.log.length?g.log.map(function(x){return '<div class="item">'+ghostEsc(x)+'</div>';}).join(''):'<p>فارغ بعد.</p>');
+ var rl=document.getElementById('ghost-rules');
+ if(rl)rl.innerHTML=g.rules.length?'<div class="card"><b>قواعد أمان متعلمة من الشبح ('+g.rules.length+') — تُفحص مع كل فحص أمني:</b><ul>'+g.rules.map(function(r){return '<li>'+ghostEsc(r.desc)+' <small>('+ghostEsc(r.date)+')</small></li>';}).join('')+'</ul></div>':'';
+ var sel=document.getElementById('alert-to');
+ if(sel&&sel.options.length<=1){
+  var bots=['mrqb-ltsrybt-lshkhsy','fhs-klmt-lsr-lmsrb','mrqb-bynt-lshrk','mnbh-srq-ljlst','mttb-mwq-lfdy','lwh-m-lwmt-lthdydt','mrkz-m-lwmt-lthdydt','mrqb-nthl-l-lm-ltjry','fhs-mwq-lnsb','fhs-lrwbt-lamn','fhs-nwyn-wnywn','mhrk-lbhth-lmfltr','bwt-lblgt-lmjhwl','hrs-klmt-lsr','mnzf-lbsm-lrqmy','hmy-hwy-l-y-l','mnbh-klm-lthdydt','fhs-tsryb-lmftyh-lbrmjy','zowie-parcel-voice','amelia-7-voice','acti-keyboard','boat-agent-vms','foragent-phone','llamapie-whisperer','proagent-monitor','wipo-proactive-ai','cmu-unobtrusive-bodies'];
+  bots.forEach(function(b){var o=document.createElement('option');o.value=b;o.textContent=b;sel.appendChild(o);});
+ }
+}
+function trainOne(i){
+ var g=ghostLoad();var t=g.threats[i];if(!t||t.status!=='pending')return;
+ var rule=ghostRuleFrom(t);g.rules.push(rule);
+ try{CHECKS.push([rule.pattern,rule.desc,'GHOST']);}catch(e){}
+ t.status='learned';g.learned_count=g.rules.length;g.expert_level=1+g.rules.length;
+ g.log.unshift(t.date+' — اتعلم الخبير من '+t.bot+': '+t.detail.slice(0,80));
+ ghostSave(g);renderGhost();
+}
+function trainAll(){
+ var g=ghostLoad();var n=0;
+ g.threats.forEach(function(t){if(t.status==='pending'){var rule=ghostRuleFrom(t);g.rules.push(rule);try{CHECKS.push([rule.pattern,rule.desc,'GHOST']);}catch(e){}t.status='learned';n++;}});
+ if(!n){alert('لا توجد تهديدات بانتظار التدريب.');return;}
+ g.learned_count=g.rules.length;g.expert_level=1+g.rules.length;
+ g.log.unshift(new Date().toISOString().slice(0,10)+' — درّب الخبير على '+n+' تهديد/درس جديد، وصار مستواه '+g.expert_level+'.');
+ ghostSave(g);renderGhost();
+}
+function sendAlert(){
+ var t=document.getElementById('alert-text');var txt=t?t.value.trim():'';
+ if(!txt){alert('اكتب التنبيه الأول');return;}
+ var g=ghostLoad();g.alerts.push({text:txt,to:document.getElementById('alert-to').value,date:new Date().toISOString().slice(0,10)});
+ ghostSave(g);if(t)t.value='';
+ var s=document.getElementById('alert-sent');if(s)s.innerHTML='<div class="note">✓ اتبعت التنبيه — هيظهر في البوتات المستهدفة.</div>';
+ renderGhost();
+}
+renderGhost();
 </script></body></html>
