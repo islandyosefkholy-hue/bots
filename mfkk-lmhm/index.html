@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفكك المهام</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:720px;margin:0 auto;padding:20px}
+h1{color:#7a4a00}
+textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer}
+.step{display:flex;gap:10px;align-items:center;background:#fff;padding:12px;border-radius:10px;margin:8px 0}
+.step.done{text-decoration:line-through;opacity:.6}
+.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2e7d32}
+</style>
+</head>
+<body>
+<h1>🧩 مفكك المهام</h1>
+<p>اكتب مهمة كبيرة، وأنا أفككها لخطوات صغيرة واضحة بالعربي.</p>
+<textarea id="task" rows="3" placeholder="مثال: أجهز عرض تقديمي للمؤتمر"></textarea>
+<label>مستوى التفكيك (البهارات):</label>
+<select id="level"><option value="1">خفيف - خطوات كبيرة</option><option value="2" selected>متوسط</option><option value="3">ناعم جداً - خطوات صغيرة</option></select>
+<button onclick="breakTask()">فككها</button>
+<div id="out"></div>
+<script>
+function breakTask(){
+ const t=document.getElementById('task').value.trim();
+ if(!t){alert('اكتب المهمة الأول');return;}
+ const l=+document.getElementById('level').value;
+ let steps;
+ if(l===1) steps=['حدد هدف '+t,'جهز الأدوات والمصادر','نفذ الجزء الأساسي','راجع وعدل','سلم أو اعرض النتيجة'];
+ else if(l===2) steps=['افهم المطلوب من '+t+' واكتب الهدف في سطر','قسم العمل لأجزاء رئيسية','جهز المصادر والأدوات','ابدأ بأسهل جزء','كمل باقي الأجزاء','راجع كل جزء لوحده','جمع كل حاجة في نسخة واحدة','راجع النسخة النهائية','سلم النتيجة'];
+ else steps=['اكتب هدف '+t+' في سطر واحد','قسم الهدف لثلاثة أجزاء','حدد أول خطوة صغيرة تقدر تعملها في 10 دقائق','جهز مكان الشغل والأدوات','اعمل أول خطوة','خد استراحة قصيرة','اعمل الخطوة اللي بعدها','سجل أي مشكلة واجهتك','حل المشكلة أو اسأل عنها','كمل باقي الخطوات واحدة واحدة','راجع كل خطوة','جمع النتيجة','راجعها مرة أخيرة','سلمها'];
+ const out=document.getElementById('out');
+ out.innerHTML='<h3>خطوات: '+t+'</h3><div class="bar"><i id="fill" style="width:0%"></i></div><p id="pct">0%</p>'+steps.map((s,i)=>'<div class="step"><input type="checkbox" onchange="upd(this)"><span>'+s+'</span> <button onclick="this.parentElement.remove();upd()">✕</button></div>').join('')+'<button onclick="location.reload()">مهمة جديدة</button>';
+}
+function upd(){const c=[...document.querySelectorAll('#out input[type=checkbox]')];const d=c.filter(x=>x.checked);c.forEach(x=>x.parentElement.classList.toggle('done',x.checked));const p=c.length?Math.round(d.length/c.length*100):0;document.getElementById('fill').style.width=p+'%';document.getElementById('pct').textContent=p+'% مكتمل - '+d.length+' من '+c.length;}
+</script>
+</body>
+</html>

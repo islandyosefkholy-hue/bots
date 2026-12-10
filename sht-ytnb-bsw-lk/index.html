@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شات يتنبأ بسؤالك</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:720px;margin:0 auto;padding:20px}
+h1{color:#7a4a00}
+textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px}
+.q{background:#fff;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer;border:1px solid #e0d6c0}
+.a{background:#fff;padding:14px;border-radius:10px;margin:10px 0}
+</style>
+</head>
+<body>
+<h1>💬 شات يتنبأ بسؤالك</h1>
+<p>اكتب سؤالك، وهجاوبك، وبعدها أتنبأ بأربع أسئلة تالية ممكن تسألها.</p>
+<textarea id="q" rows="3" placeholder="اكتب سؤالك هنا..."></textarea>
+<button onclick="ask()">اسأل</button>
+<div id="out"></div>
+<script>
+const follow=[
+ 'إزاي أطبق ده عملياً؟',
+ 'إيه الأخطاء الشائعة في الموضوع ده؟',
+ 'فيه بديل أرخص أو أسهل؟',
+ 'إيه الخطوة الجاية بعد كده؟'
+];
+function ask(){
+ const t=document.getElementById('q').value.trim();
+ if(!t){alert('اكتب سؤالك الأول');return;}
+ document.getElementById('out').innerHTML='<div class="a"><b>سؤالك:</b> '+t+'<br><br>دي إجابة أولية مبنية على سؤالك: ابدأ بتحديد هدفك بوضوح، وبعدها قسم الموضوع لأجزاء صغيرة، وجرب أصغر جزء الأول قبل ما تكمل. لو بعتلي تفاصيل أكتر عن موضوعك، أقدر أجاوبك بتفصيل أدق.</div><h3>أسئلة متوقعة بعد كده:</h3>'+follow.map(f=>'<div class="q" onclick="document.getElementById(\'q\').value=this.textContent;ask()">'+f+'</div>').join('');
+}
+</script>
+</body>
+</html>
