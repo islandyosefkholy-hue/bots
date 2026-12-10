@@ -37,11 +37,12 @@ function addTask(){const t=document.getElementById('task').value.trim();if(!t)re
 function addMoney(){const a=+document.getElementById('amount').value;if(!a)return;const m=load('co_money',[]);m.push({k:document.getElementById('kind').value,a:a,i:document.getElementById('item').value});save('co_money',m);renderAll();}
 function renderAll(){const e=load('co_emp',[]),k=load('co_task',[]),m=load('co_money',[]);
 document.getElementById('emps').innerHTML=e.map(x=>'<li>'+x.n+' — '+x.r+'</li>').join('')||'لا موظفين بعد.';
-document.getElementById('tasks').innerHTML=k.map((x,i)=>'<div class="card"><input type="checkbox" '+(x.done?'checked':'')+' onchange="const kk=load('co_task',[]);kk['+i+'].done=this.checked;save('co_task',kk);renderAll();"> '+x.t+' — '+x.w+' — '+x.d+'</div>').join('')||'لا مهام بعد.';
+document.getElementById('tasks').innerHTML=k.map((x,i)=>'<div class="card"><input type="checkbox" data-task="'+i+'" '+(x.done?'checked':'')+'> '+x.t+' — '+x.w+' — '+x.d+'</div>').join('')||'لا مهام بعد.';
 document.getElementById('money').innerHTML=m.map(x=>'<li>'+(x.k=='sale'?'مبيعة':'مصروف')+': '+x.a+' — '+x.i+'</li>').join('')||'لا قيود بعد.';
 const sales=m.filter(x=>x.k=='sale').reduce((a,x)=>a+x.a,0),exp=m.filter(x=>x.k=='exp').reduce((a,x)=>a+x.a,0);
 document.getElementById('dash').innerHTML='<p>الموظفون: '+e.length+' | المهام: '+k.length+' ('+k.filter(x=>x.done).length+' منجزة) | المبيعات: '+sales+' | المصروفات: '+exp+' | الصافي: '+(sales-exp)+'</p>';}
 function report(){const m=load('co_money',[]);const sales=m.filter(x=>x.k=='sale').reduce((a,x)=>a+x.a,0),exp=m.filter(x=>x.k=='exp').reduce((a,x)=>a+x.a,0);
 document.getElementById('rep').innerHTML='<div class="card"><h3>تقرير الشهر</h3><p>المبيعات: '+sales+'</p><p>المصروفات: '+exp+'</p><p>صافي الربح: '+(sales-exp)+'</p><p>عدد المهام: '+load('co_task',[]).length+' — عدد الموظفين: '+load('co_emp',[]).length+'</p></div>';}
+document.getElementById('tasks').addEventListener('change',e=>{const cb=e.target.closest('input[data-task]');if(!cb)return;const kk=load('co_task',[]);kk[+cb.dataset.task].done=cb.checked;save('co_task',kk);renderAll();});
 renderAll();
 </script></body></html>

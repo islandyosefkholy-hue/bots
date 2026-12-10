@@ -37,8 +37,7 @@ function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){r
 function addWatch(){const s=document.getElementById('sym').value.trim(),p=document.getElementById('price').value;if(!s||!p){alert('اكتب الاسم والسعر');return;}
 const w=load('tr_watch',[]);w.push({s:s,p:p,d:new Date().toLocaleDateString('ar-EG')});save('tr_watch',w);renderWatch();}
 function renderWatch(){const w=load('tr_watch',[]);document.getElementById('watch').innerHTML=w.length?'<table><tr><th>الأصل</th><th>السعر</th><th>التاريخ</th></tr>'+w.map(x=>'<tr><td>'+x.s+'</td><td>'+x.p+'</td><td>'+x.d+'</td></tr>').join('')+'</table>':'القائمة فارغة بعد.';}
-function signal(){const arr=document.getElementById('prices').value.split(/[,
- ]+/).map(Number).filter(n=>!isNaN(n));if(arr.length<5){alert('أدخل 5 أسعار على الأقل');return;}
+function signal(){const arr=document.getElementById('prices').value.split(/[,\s]+/).map(Number).filter(n=>!isNaN(n));if(arr.length<5){alert('أدخل 5 أسعار على الأقل');return;}
 const sma=arr.reduce((a,b)=>a+b,0)/arr.length;const last=arr[arr.length-1];
 let rsi='محايد';if(last>sma*1.02)rsi='إشارة شراء محتملة (فوق المتوسط)';else if(last<sma*0.98)rsi='إشارة بيع/حذر محتملة (تحت المتوسط)';
 document.getElementById('sig').innerHTML='<div class="card"><p>المتوسط: '+sma.toFixed(2)+' — آخر سعر: '+last+'</p><b>'+rsi+'</b><p>هذه إشارة حسابية بسيطة وليست نصيحة استثمارية.</p></div>';}

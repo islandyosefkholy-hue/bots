@@ -39,10 +39,11 @@ let clips=load('ve_clips',[]);
 function addClips(){const f=document.getElementById('clip').files;if(!f.length){alert('اختر مقطعاً');return;}
 for(const file of f){if(file.size>60*1024*1024){alert(file.name+' أكبر من 60 ميجا');continue;}clips.push({name:file.name,size:(file.size/1048576).toFixed(1)+' MB'});}
 save('ve_clips',clips);renderClips();}
-function renderClips(){document.getElementById('cliplist').innerHTML=clips.length?clips.map((c,i)=>'<div class="card">'+(i+1)+'. '+c.name+' — '+c.size+' <button class="ghost" onclick="clips.splice('+i+',1);save('ve_clips',clips);renderClips();renderTl();">حذف</button></div>').join(''):'لا مقاطع بعد.';renderTl();}
+function renderClips(){document.getElementById('cliplist').innerHTML=clips.length?clips.map((c,i)=>'<div class="card">'+(i+1)+'. '+c.name+' — '+c.size+' <button class="ghost" data-del="'+i+'">حذف</button></div>').join(''):'لا مقاطع بعد.';renderTl();}
 function renderTl(){document.getElementById('timeline').innerHTML=clips.length?clips.map((c,i)=>'<div class="card">المقطع '+(i+1)+': '+c.name+'</div>').join(''):'الخط الزمني فارغ.';}
 function saveTrans(){alert('تم حفظ الانتقال: '+(document.getElementById('trans').value||'قطع'));}
 function suggest(){const t=document.getElementById('vtitle').value||'فيديوي';document.getElementById('titles').innerHTML='<ul><li>'+t+' — اللحظات الأجمل</li><li>شاهد '+t+' حتى النهاية</li><li>'+t+' | ملخص سريع</li></ul>';}
 function exportVid(){document.getElementById('exp').innerHTML='التصدير الكامل يحتاج تجميع المقاطع الفعلية في المتصفح؛ احفظ ترتيبك هنا ثم استخدم زر المعاينة. المقاطع المحفوظة: '+clips.length;}
+document.getElementById('cliplist').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;clips.splice(+b.dataset.del,1);save('ve_clips',clips);renderClips();renderTl();});
 renderClips();
 </script></body></html>
