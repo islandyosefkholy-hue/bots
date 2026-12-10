@@ -2,46 +2,290 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>باني التطبيقات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>باني التطبيقات — ابنِ تطبيقك بنفسك</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f2f4f7;color:#1c2b3a;line-height:1.7}
+.topbar{background:#0B2B4A;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:700}
+.topbar .brand{font-weight:800;font-size:18px}
+header.hero{background:linear-gradient(135deg,#0B2B4A,#123f63);color:#fff;padding:28px 20px;text-align:center;border-bottom:4px solid #C9A227}
+header.hero h1{font-size:28px;margin-bottom:6px}
+header.hero p{opacity:.9;max-width:760px;margin:0 auto}
+.note{background:#fff8e1;border:1px solid #e6c65c;color:#6d5700;border-radius:10px;padding:12px 14px;margin:16px auto;max-width:980px;font-size:14px}
+.container{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tabs button{border:2px solid #0B2B4A;background:#fff;color:#0B2B4A;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:700;font-size:15px}
+.tabs button.active{background:#0B2B4A;color:#fff}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.07);padding:20px;margin-bottom:18px}
+.card h2{color:#0B2B4A;font-size:20px;margin-bottom:4px;border-bottom:2px solid #C9A227;padding-bottom:8px}
+.card h3{color:#0B2B4A;margin:14px 0 6px}
+label{display:block;font-weight:700;margin:12px 0 4px;color:#0B2B4A}
+input[type=text],input[type=number],select,textarea{width:100%;padding:11px;border:1.5px solid #c8d2dc;border-radius:9px;font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A227;border-color:#C9A227}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:inline-flex;align-items:center;gap:6px;background:#eef3f7;border:1px solid #c8d2dc;border-radius:20px;padding:6px 12px;font-weight:600;cursor:pointer;margin:0}
+.btn{background:#0B2B4A;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+.btn:hover{background:#123f63}
+.btn.gold{background:#C9A227;color:#0B2B4A}
+.btn.ghost{background:#fff;color:#0B2B4A;border:2px solid #0B2B4A}
+.btn.small{padding:7px 14px;font-size:14px;margin:4px 0 4px 6px}
+.btn.danger{background:#b3261e}
+.hidden{display:none}
+.muted{color:#5b6b7a;font-size:14px}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:10px}
+.type-card{border:2px solid #c8d2dc;border-radius:12px;padding:14px;cursor:pointer;background:#fff}
+.type-card.sel{border-color:#C9A227;background:#fffaf0;box-shadow:0 0 0 2px #C9A22733}
+.type-card b{color:#0B2B4A;font-size:17px}
+.type-card p{font-size:14px;color:#5b6b7a;margin-top:4px}
+#preview{width:100%;height:480px;border:2px solid #0B2B4A;border-radius:12px;background:#fff;margin-top:10px}
+#codeOut{width:100%;height:340px;font-family:Consolas,'Courier New',monospace;font-size:13px;direction:ltr;text-align:left;padding:12px;border:1.5px solid #c8d2dc;border-radius:10px;white-space:pre;overflow:auto}
+.lib-item{border:1px solid #dfe6ec;border-radius:10px;padding:12px 14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lib-item b{color:#0B2B4A}
+.steps ol{padding-right:22px}
+.steps li{margin:6px 0}
+footer{text-align:center;color:#5b6b7a;font-size:13px;padding:18px}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>باني التطبيقات</h1>
-<p>اكتب فكرة تطبيقك بالعربي، وسيبني لك خطة التطبيق وهيكله وملف HTML كامل جاهز للنسخ والتجربة.</p>
-<div class="note">ملاحظة صريحة: الكود المولد هنا نموذج أولي مبسط؛ جرّبه بنفسك وعدّله قبل الاعتماد عليه.</div>
-<textarea id="inp" rows="4" placeholder="مثال: تطبيق لتتبع مصروفي اليومية"></textarea>
-<button onclick="run()"> ابنِ التطبيق</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand">🛠️ باني التطبيقات</span><span>بوت رقم 3</span></div>
+<header class="hero">
+<h1>🛠️ باني التطبيقات</h1>
+<p>اكتب فكرة تطبيقك، اختر نوعه، واحصل فوراً على ملف HTML كامل يعمل فعلياً — جرّبه في المعاينة الحية، عدّل الكود، ثم انسخه أو نزّله أو احفظه في مكتبتك.</p>
+</header>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> الكود المولَّد هنا تطبيق ويب بملف واحد يعمل في المتصفح (HTML + CSS + JavaScript) — لا يحتاج خادماً، ويحفظ بياناته في متصفح جهازك. هو نموذج أولي كامل يعمل فعلاً، لكنه ليس تطبيق هاتف أصلياً (Android/iOS) ولا يتصل بأي قاعدة بيانات أو خدمة خارجية.</div>
+
+<div class="container">
+<div class="tabs">
+<button class="active" onclick="showTab('build',this)">🧱 ابنِ تطبيقاً</button>
+<button onclick="showTab('preview',this)">👁️ المعاينة والكود</button>
+<button onclick="showTab('library',this)">📚 مكتبة تطبيقاتي <span id="libCount"></span></button>
+</div>
+
+<div id="tab-build" class="tab">
+<div class="card">
+<h2>فكرة تطبيقك</h2>
+<label>اسم التطبيق</label>
+<input type="text" id="appName" placeholder="مثال: مهامي اليومية" value="تطبيقي الجديد">
+<label>وصف الفكرة (اختياري — يظهر داخل التطبيق)</label>
+<input type="text" id="appDesc" placeholder="مثال: تطبيق بسيط لتنظيم مهام البيت">
+<label>نوع التطبيق — اختر قالباً يعمل فعلياً</label>
+<div class="type-grid" id="typeGrid">
+<div class="type-card sel" data-type="todo" onclick="pickType('todo',this)"><b>✅ قائمة مهام</b><p>أضف مهاماً، علّم المنجز، احذف، وصفِّ بالكل/المتبقي/المنجز — مع حفظ تلقائي.</p></div>
+<div class="type-card" data-type="calc" onclick="pickType('calc',this)"><b>🧮 آلة حاسبة</b><p>أزرار أرقام وعمليات، وحساب فوري، وسجل آخر العمليات.</p></div>
+<div class="type-card" data-type="notes" onclick="pickType('notes',this)"><b>📝 مفكرة ملاحظات</b><p>اكتب ملاحظات بعناوين، وابحث فيها، وعدّلها أو احذفها — محفوظة على جهازك.</p></div>
+<div class="type-card" data-type="quiz" onclick="pickType('quiz',this)"><b>❓ اختبار قصير</b><p>5 أسئلة اختيار من متعدد، ونتيجة فورية في النهاية مع زر إعادة.</p></div>
+</div>
+<div class="row">
+<div><label>لون التطبيق</label>
+<select id="theme">
+<option value="#0B2B4A">كحلي وذهبي (الافتراضي)</option>
+<option value="#14532d">أخضر داكن</option>
+<option value="#7c2d12">بني محروق</option>
+<option value="#4c1d95">بنفسجي</option>
+<option value="#0f766e">تركوازي</option>
+</select></div>
+<div><label>لغة واجهة التطبيق</label>
+<select id="appLang"><option value="ar">العربية (RTL)</option><option value="en">English (LTR)</option></select></div>
+</div>
+<label>مزايا إضافية</label>
+<div class="chips">
+<label><input type="checkbox" id="fDark" checked> زر الوضع الليلي</label>
+<label><input type="checkbox" id="fSave" checked> حفظ البيانات في المتصفح</label>
+<label><input type="checkbox" id="fDate"> إظهار التاريخ والوقت</label>
+</div>
+<button class="btn gold" onclick="buildApp()">🚀 ابنِ التطبيق واعرض المعاينة</button>
+<button class="btn ghost" onclick="buildApp(true)">💾 ابنِ واحفظ في مكتبتي</button>
+</div>
+<div class="card steps">
+<h2>كيف تستخدم التطبيق المولَّد؟</h2>
+<ol>
+<li>بعد التوليد، جرّب التطبيق في المعاينة الحية بالتبويب التالي.</li>
+<li>عدّل الكود إن أردت من صندوق الكود (أي تعديل ينعكس في المعاينة بزر «تحديث المعاينة»).</li>
+<li>انسخ الكود أو نزّله كملف <b>.html</b> — افتح الملف بأي متصفح وسيعمل مباشرة دون إنترنت.</li>
+<li>احفظه في مكتبتك لتعود إليه لاحقاً من هذا البوت.</li>
+</ol>
+</div>
+</div>
+
+<div id="tab-preview" class="tab hidden">
+<div class="card">
+<h2>👁️ المعاينة الحية</h2>
+<p class="muted" id="previewLabel">لم يُبْنَ تطبيق بعد — ابنِ واحداً من تبويب «ابنِ تطبيقاً».</p>
+<iframe id="preview" title="معاينة التطبيق" sandbox="allow-scripts"></iframe>
+<div style="margin-top:10px">
+<button class="btn gold" onclick="refreshPreview()">↻ تحديث المعاينة من الكود المعدّل</button>
+<button class="btn" onclick="copyCode()">📋 نسخ الكود</button>
+<button class="btn" onclick="downloadCode()">⬇️ تنزيل ملف HTML</button>
+<button class="btn ghost" onclick="saveCurrent()">💾 حفظ في مكتبتي</button>
+</div>
+</div>
+<div class="card">
+<h2>📄 الكود الكامل — قابل للتعديل</h2>
+<p class="muted">عدّل أي سطر هنا ثم اضغط «تحديث المعاينة» لترى أثر تعديلك فوراً.</p>
+<textarea id="codeOut" spellcheck="false" placeholder="سيظهر الكود المولَّد هنا..."></textarea>
+</div>
+</div>
+
+<div id="tab-library" class="tab hidden">
+<div class="card">
+<h2>📚 مكتبة تطبيقاتي</h2>
+<p class="muted">تطبيقاتك محفوظة في متصفح هذا الجهاز فقط (localStorage) — لا تُرسل لأي خادم. افتح أي تطبيق لعرضه وتعديله، أو نزّله كملف.</p>
+<div id="libList"></div>
+</div>
+</div>
+</div>
+
+<footer>باني التطبيقات — بوت رقم 3 • الكود المولَّد ملف HTML واحد يعمل دون خادم.</footer>
+
 <script>
-const KEY='bot_bny-lttbyqt';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+const LS_LIB='bny_ttbyqt_lib_v1';
+let curType='todo', currentCode='', currentMeta=null;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function showTab(name,btn){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));
+ $('tab-'+name).classList.remove('hidden');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ if(name==='library') renderLib();
 }
-load();
+function pickType(t,el){curType=t;document.querySelectorAll('.type-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+function typeLabel(t){return {todo:'قائمة مهام',calc:'آلة حاسبة',notes:'مفكرة ملاحظات',quiz:'اختبار قصير'}[t]||t}
+
+/* ---------- generated app templates (real working JS) ---------- */
+function headFor(name,desc,theme,lang){
+ const dir=lang==='ar'?'rtl':'ltr';
+ return '<!DOCTYPE html>\n<html lang="'+lang+'" dir="'+dir+'">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+name+'</title>\n<style>\n*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;background:#f2f4f7;color:#222;max-width:640px;margin:0 auto;padding:20px;line-height:1.7}h1{color:'+theme+'}button{background:'+theme+';color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:15px;margin:4px 2px}input,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px} .card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}body.dark{background:#111827;color:#f3f4f6}body.dark .card{background:#1f2937;color:#f3f4f6}body.dark input,body.dark textarea{background:#374151;color:#fff;border-color:#555}\n</style>\n</head>\n<body>\n<h1>'+name+'</h1>\n'+(desc?'<p>'+desc+'</p>\n':'');
+}
+function footFor(dark,save,date){
+ let s='';
+ if(dark) s+='<button onclick="document.body.classList.toggle(\'dark\')">🌙 الوضع الليلي</button>\n';
+ if(date) s+='<p id="now"></p>\n<script>document.getElementById("now").textContent=new Date().toLocaleString("ar-EG");<\/script>\n';
+ s+='\n</body>\n</html>';
+ return s;
+}
+function tplTodo(name,desc,theme,lang,opts){
+ const L=lang==='ar';
+ const t={add:L?'أضف مهمة':'+ Add task',ph:L?'اكتب مهمة جديدة...':'Write a new task...',all:L?'الكل':'All',open:L?'المتبقية':'Remaining',done:L?'المنجزة':'Done',del:L?'حذف':'Delete',empty:L?'لا مهام بعد — أضف أول مهمة!':'No tasks yet.'};
+ return headFor(name,desc,theme,lang)
+ +'<div class="card"><input id="inp" placeholder="'+t.ph+'"> <button onclick="add()">'+t.add+'</button></div>\n'
+ +'<div><button onclick="setF(\'all\')">'+t.all+'</button><button onclick="setF(\'open\')">'+t.open+'</button><button onclick="setF(\'done\')">'+t.done+'</button></div>\n'
+ +'<div id="list"></div>\n'
+ +'<script>\nvar KEY="app_todo_"+location.pathname;\nvar items=[]; try{items=JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){items=[];}\nvar filter="all";\nfunction save(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){}}\nfunction add(){var v=document.getElementById("inp").value.trim(); if(!v) return; items.unshift({id:Date.now(),text:v,done:false}); document.getElementById("inp").value=""; save(); render();}\nfunction toggle(id){var it=items.find(function(x){return x.id===id}); if(it){it.done=!it.done; save(); render();}}\nfunction del(id){items=items.filter(function(x){return x.id!==id}); save(); render();}\nfunction setF(f){filter=f; render();}\nfunction render(){var list=items.filter(function(x){return filter==="all"||(filter==="open"?!x.done:x.done)}); document.getElementById("list").innerHTML=list.length?list.map(function(x){return \'<div class="card"><input type="checkbox" \'+(x.done?"checked":"")+\' onchange="toggle(\'+x.id+\')"> <span style="\'+(x.done?"text-decoration:line-through;opacity:.6":"")+\'">\'+x.text.replace(/</g,"&lt;")+\'</span> <button onclick="del(\'+x.id+\')">'+t.del+'</button></div>\'}).join(""):\'<p>'+t.empty+'</p>\';}\nrender();\n<\/script>\n'
+ +footFor(opts.dark,opts.save,opts.date);
+}
+function tplCalc(name,desc,theme,lang,opts){
+ const L=lang==='ar';
+ return headFor(name,desc,theme,lang)
+ +'<div class="card"><input id="scr" readonly style="font-size:24px;text-align:left;direction:ltr" value="0"><div id="pad"></div><p id="hist" style="font-size:13px;color:#666"></p></div>\n'
+ +'<script>\nvar expr="";\nvar keys=["7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+","C"];\nvar pad=document.getElementById("pad");\nkeys.forEach(function(k){var b=document.createElement("button"); b.textContent=k; b.style.cssText="width:23%;padding:14px;margin:3px;font-size:18px"; b.onclick=function(){press(k)}; pad.appendChild(b);});\nfunction press(k){if(k==="C"){expr="";}else if(k==="="){try{if(!/^[0-9+\\-*/.() ]+$/.test(expr)) throw 0; var v=Function("return ("+expr+")")(); document.getElementById("hist").textContent=expr+" = "+v; expr=String(v);}catch(e){document.getElementById("hist").textContent="خطأ في العملية"; expr="";}}else{expr+=k;} document.getElementById("scr").value=expr||"0";}\n<\/script>\n'
+ +footFor(opts.dark,opts.save,opts.date);
+}
+function tplNotes(name,desc,theme,lang,opts){
+ const L=lang==='ar';
+ const t={title:L?'عنوان الملاحظة':'Note title',body:L?'اكتب ملاحظتك هنا...':'Write your note...',add:L?'➕ أضف ملاحظة':'+ Add note',search:L?'ابحث في ملاحظاتك...':'Search notes...',del:L?'حذف':'Delete',empty:L?'لا ملاحظات بعد.':'No notes yet.'};
+ return headFor(name,desc,theme,lang)
+ +'<div class="card"><input id="nt" placeholder="'+t.title+'"><textarea id="nb" rows="3" placeholder="'+t.body+'"></textarea><button onclick="addN()">'+t.add+'</button></div>\n'
+ +'<input id="q" placeholder="'+t.search+'" oninput="renderN()">\n<div id="list"></div>\n'
+ +'<script>\nvar KEY="app_notes_"+location.pathname;\nvar notes=[]; try{notes=JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){notes=[];}\nfunction save(){try{localStorage.setItem(KEY,JSON.stringify(notes));}catch(e){}}\nfunction esc2(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}\nfunction addN(){var t=document.getElementById("nt").value.trim(); var b=document.getElementById("nb").value.trim(); if(!t&&!b) return; notes.unshift({id:Date.now(),t:t||"ملاحظة",b:b,d:new Date().toLocaleString("ar-EG")}); document.getElementById("nt").value=""; document.getElementById("nb").value=""; save(); renderN();}\nfunction delN(id){notes=notes.filter(function(x){return x.id!==id}); save(); renderN();}\nfunction renderN(){var q=(document.getElementById("q").value||"").toLowerCase(); var list=notes.filter(function(x){return (x.t+x.b).toLowerCase().indexOf(q)>-1}); document.getElementById("list").innerHTML=list.length?list.map(function(x){return \'<div class="card"><b>\'+esc2(x.t)+\'</b> <span style="font-size:12px;color:#888">\'+x.d+\'</span><p>\'+esc2(x.b)+\'</p><button onclick="delN(\'+x.id+\')">'+t.del+'</button></div>\'}).join(""):\'<p>'+t.empty+'</p>\';}\nrenderN();\n<\/script>\n'
+ +footFor(opts.dark,opts.save,opts.date);
+}
+function tplQuiz(name,desc,theme,lang,opts){
+ const L=lang==='ar';
+ const qs=L?[
+  {q:'ما عاصمة مصر؟',o:['القاهرة','الجيزة','الإسكندرية','أسوان'],a:0},
+  {q:'كم عدد أيام الأسبوع؟',o:['5','6','7','8'],a:2},
+  {q:'ما ناتج 7 × 8؟',o:['54','56','48','64'],a:1},
+  {q:'ما أكبر كواكب المجموعة الشمسية؟',o:['المريخ','زحل','المشتري','الأرض'],a:2},
+  {q:'ما لغة هذه الصفحة؟',o:['الإنجليزية','الفرنسية','العربية','الإسبانية'],a:2}
+ ]:[
+  {q:'What is the capital of Egypt?',o:['Cairo','Giza','Alexandria','Aswan'],a:0},
+  {q:'How many days are in a week?',o:['5','6','7','8'],a:2},
+  {q:'What is 7 x 8?',o:['54','56','48','64'],a:1},
+  {q:'What is the largest planet?',o:['Mars','Saturn','Jupiter','Earth'],a:2},
+  {q:'Which language is this page?',o:['English','French','Arabic','Spanish'],a:2}
+ ];
+ const again=L?'↺ إعادة الاختبار':'Restart quiz';
+ const qsJson=JSON.stringify(qs);
+ return headFor(name,desc,theme,lang)
+ +'<div class="card" id="box"></div>\n'
+ +'<script>\nvar QS='+qsJson+';\nvar i=0,score=0;\nfunction show(){var q=QS[i]; document.getElementById("box").innerHTML="<h3>سؤال "+(i+1)+" من "+QS.length+"</h3><p><b>"+q.q+"</b></p>"+q.o.map(function(o,j){return \'<button style="display:block;width:100%;margin:6px 0" onclick="ans(\'+j+\')">\'+o+\'</button>\'}).join("");}\nfunction ans(j){if(j===QS[i].a) score++; i++; if(i<QS.length) show(); else document.getElementById("box").innerHTML="<h3>النتيجة: "+score+" من "+QS.length+"</h3><p>"+(score===QS.length?"ممتاز! علامة كاملة":score>=3?"أحسنت! نتيجة جيدة":"لا بأس — حاول مرة أخرى")+"</p><button onclick=\\"i=0;score=0;show()\\"> '+again+' </button>";}\nshow();\n<\/script>\n'
+ +footFor(opts.dark,opts.save,opts.date);
+}
+function generateCode(){
+ const name=($('appName').value||'تطبيقي الجديد').trim();
+ const desc=$('appDesc').value.trim();
+ const theme=$('theme').value, lang=$('appLang').value;
+ const opts={dark:$('fDark').checked,save:$('fSave').checked,date:$('fDate').checked};
+ let code='';
+ if(curType==='todo') code=tplTodo(name,desc,theme,lang,opts);
+ else if(curType==='calc') code=tplCalc(name,desc,theme,lang,opts);
+ else if(curType==='notes') code=tplNotes(name,desc,theme,lang,opts);
+ else code=tplQuiz(name,desc,theme,lang,opts);
+ currentMeta={name,desc,type:curType,theme,lang,created:new Date().toISOString()};
+ return code;
+}
+function buildApp(saveToo){
+ currentCode=generateCode();
+ $('codeOut').value=currentCode;
+ $('previewLabel').textContent='التطبيق: '+currentMeta.name+' — نوعه: '+typeLabel(currentMeta.type)+' — جرّبه بالأسفل، فهو يعمل فعلياً داخل المعاينة.';
+ $('preview').srcdoc=currentCode;
+ showTab('preview',document.querySelectorAll('.tabs button')[1]);
+ if(saveToo) saveCurrent(true);
+}
+function refreshPreview(){
+ currentCode=$('codeOut').value;
+ $('preview').srcdoc=currentCode;
+}
+function copyCode(){
+ const c=$('codeOut').value; if(!c){alert('لا يوجد كود بعد — ابنِ تطبيقاً أولاً');return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(()=>alert('✅ تم نسخ الكود كاملاً.'),()=>fallbackCopy(c));}
+ else fallbackCopy(c);
+}
+function fallbackCopy(c){$('codeOut').select(); try{document.execCommand('copy'); alert('✅ تم نسخ الكود.');}catch(e){alert('انسخ الكود يدوياً من صندوق الكود.');}}
+function downloadCode(){
+ const c=$('codeOut').value||currentCode; if(!c){alert('لا يوجد كود بعد — ابنِ تطبيقاً أولاً');return;}
+ const name=(currentMeta?currentMeta.name:'my-app').replace(/[\\/:*?"<>|]/g,'')||'my-app';
+ const blob=new Blob([c],{type:'text/html;charset=utf-8'});
+ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name+'.html'; a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function getLib(){try{return JSON.parse(localStorage.getItem(LS_LIB)||'[]')}catch(e){return[]}}
+function setLib(l){try{localStorage.setItem(LS_LIB,JSON.stringify(l))}catch(e){} renderLib();}
+function saveCurrent(silent){
+ if(!currentCode){alert('لا يوجد تطبيق مبني بعد — ابنِ واحداً أولاً');return;}
+ const lib=getLib();
+ lib.unshift(Object.assign({},currentMeta,{id:Date.now(),code:currentCode}));
+ setLib(lib);
+ if(!silent) alert('✅ تم حفظ «'+currentMeta.name+'» في مكتبتك.');
+}
+function openLib(id){
+ const app=getLib().find(x=>x.id===id); if(!app)return;
+ currentCode=app.code; currentMeta={name:app.name,desc:app.desc,type:app.type,theme:app.theme,lang:app.lang,created:app.created};
+ $('appName').value=app.name; $('appDesc').value=app.desc||''; $('theme').value=app.theme||'#0B2B4A'; $('appLang').value=app.lang||'ar';
+ curType=app.type; document.querySelectorAll('.type-card').forEach(c=>c.classList.toggle('sel',c.dataset.type===app.type));
+ $('codeOut').value=app.code;
+ $('previewLabel').textContent='التطبيق: '+app.name+' — نوعه: '+typeLabel(app.type);
+ $('preview').srcdoc=app.code;
+ showTab('preview',document.querySelectorAll('.tabs button')[1]);
+}
+function downloadLib(id){
+ const app=getLib().find(x=>x.id===id); if(!app)return;
+ const blob=new Blob([app.code],{type:'text/html;charset=utf-8'});
+ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(app.name||'my-app').replace(/[\\/:*?"<>|]/g,'')+'.html'; a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function deleteLib(id){if(!confirm('حذف هذا التطبيق من مكتبتك؟'))return; setLib(getLib().filter(x=>x.id!==id));}
+function renderLib(){
+ const lib=getLib();
+ $('libCount').textContent=lib.length?'('+lib.length+')':'';
+ $('libList').innerHTML=lib.length?lib.map(a=>'<div class="lib-item"><div><b>'+esc(a.name)+'</b> — '+esc(typeLabel(a.type))+'<br><span class="muted">'+esc(a.desc||'')+' • '+new Date(a.created).toLocaleDateString('ar-EG')+'</span></div><div><button class="btn small" onclick="openLib('+a.id+')">فتح</button> <button class="btn small" onclick="downloadLib('+a.id+')">تنزيل</button> <button class="btn small danger" onclick="deleteLib('+a.id+')">حذف</button></div></div>').join(''):'<p class="muted">مكتبتك فارغة بعد. ابنِ تطبيقاً واحفظه وسيظهر هنا.</p>';
+}
+renderLib();
 </script>
 </body>
 </html>

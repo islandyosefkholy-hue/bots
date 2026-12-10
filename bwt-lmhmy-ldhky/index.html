@@ -2,46 +2,473 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بوت المحامي الذكي</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f2f4f7;color:#1a2433;line-height:1.8}
+header{background:linear-gradient(135deg,#0B2B4A,#123f66);color:#fff;padding:22px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{font-size:26px;margin-bottom:4px}
+header p{color:#d8e2ec;font-size:14px}
+.topbar{background:#0B2B4A;padding:8px 14px}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:700;font-size:14px}
+.topbar a:hover{text-decoration:underline}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(11,43,74,.08);padding:20px;margin-bottom:18px;border-top:3px solid #C9A227}
+.card h2{color:#0B2B4A;font-size:19px;margin-bottom:10px}
+.card h3{color:#0B2B4A;font-size:16px;margin:14px 0 8px}
+.hint{color:#5a6b7d;font-size:13px;margin-bottom:10px}
+.disclaimer{background:#fdecea;border:2px solid #c0392b;border-radius:12px;padding:14px 16px;font-size:14px;color:#7b1f16;margin-bottom:18px}
+.disclaimer b{color:#c0392b}
+textarea{width:100%;min-height:180px;border:2px solid #cbd5e0;border-radius:12px;padding:14px;font-size:15px;font-family:inherit;line-height:1.8;resize:vertical}
+textarea:focus{outline:none;border-color:#C9A227}
+input[type=text]{width:100%;border:2px solid #cbd5e0;border-radius:10px;padding:11px 14px;font-size:15px;font-family:inherit}
+select{border:2px solid #cbd5e0;border-radius:10px;padding:10px;font-size:14px;font-family:inherit;background:#fff}
+.btn{background:#0B2B4A;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:hover{background:#123f66}
+.btn.gold{background:#C9A227;color:#0B2B4A}
+.btn.gold:hover{background:#d9b73a}
+.btn.ghost{background:#fff;color:#0B2B4A;border:2px solid #0B2B4A;padding:8px 16px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{border:2px solid #0B2B4A;background:#fff;color:#0B2B4A;border-radius:10px;padding:8px 18px;cursor:pointer;font-weight:700;font-family:inherit;font-size:14px}
+.tab.on{background:#0B2B4A;color:#fff}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.type-card{border:2px solid #cbd5e0;border-radius:12px;padding:14px;cursor:pointer;background:#fff}
+.type-card.on{border-color:#C9A227;background:#fdf8e7}
+.type-card b{color:#0B2B4A;display:block;font-size:15px;margin-bottom:4px}
+.type-card span{font-size:13px;color:#5a6b7d}
+.score-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0}
+.score-circle{width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0}
+.score-circle .num{font-size:32px;line-height:1}
+.score-circle .lbl{font-size:12px}
+.bar{flex:1;min-width:200px;height:16px;background:#e2e8f0;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%}
+.verdict{font-size:16px;font-weight:700;color:#0B2B4A}
+.flag{border:1px solid #e2e8f0;border-inline-start:4px solid #c0392b;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.flag.med{border-inline-start-color:#e67e22}
+.flag.low{border-inline-start-color:#C9A227}
+.flag .kw{display:inline-block;background:#fdecea;color:#c0392b;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;margin-inline-end:6px}
+.flag.med .kw{background:#fef3e2;color:#b45309}
+.flag.low .kw{background:#fdf3d0;color:#7a5c00}
+.flag blockquote{background:#f8fafc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px;color:#33475c;border-inline-start:3px solid #cbd5e0}
+.flag p{font-size:14px;color:#33475c}
+.strength{background:#eef7ee;border:1px solid #b7d8b7;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+.strength b{color:#1e6b2e}
+.weakness{background:#fff8e1;border:1px solid #e6c65a;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+.draft-box{background:#f8fafc;border:1px solid #cbd5e0;border-radius:12px;padding:16px;margin-top:10px;white-space:pre-wrap;font-size:14px;line-height:1.9}
+.tone-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tone{border:2px solid #0B2B4A;background:#fff;color:#0B2B4A;border-radius:30px;padding:7px 18px;cursor:pointer;font-weight:700;font-family:inherit;font-size:14px}
+.tone.on{background:#0B2B4A;color:#fff}
+.qa-box{margin-top:12px}
+.qa-answer{background:#eef3f7;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:10px}
+.qa-answer.no{background:#fdecea}
+.saved-item{border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.saved-item b{color:#0B2B4A}
+.saved-item .meta{font-size:12px;color:#7a8a9c}
+.small-btn{background:#eef3f7;border:1px solid #cbd5e0;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;font-family:inherit;color:#0B2B4A;font-weight:700}
+.small-btn:hover{border-color:#C9A227}
+.small-btn.danger{color:#c0392b}
+.note{background:#fff8e1;border:1px solid #e6c65a;border-radius:10px;padding:12px 14px;font-size:13px;color:#5d4a00;margin-top:12px}
+.note b{color:#0B2B4A}
+.empty{text-align:center;color:#7a8a9c;padding:24px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip2{background:#eef3f7;border-radius:20px;padding:3px 12px;font-size:12px;color:#0B2B4A;font-weight:700}
+footer{text-align:center;color:#7a8a9c;font-size:12px;padding:20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0B2B4A;color:#fff;padding:10px 20px;border-radius:30px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none;z-index:99}
+.sample-links{font-size:13px;color:#5a6b7d;margin-top:8px}
+.sample-links button{background:none;border:none;color:#0B2B4A;text-decoration:underline;cursor:pointer;font-size:13px;font-family:inherit;padding:0}
+@media(max-width:600px){header h1{font-size:21px}.card{padding:15px}}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت المحامي الذكي</h1>
-<p>الصق عقداً أو قضية، وسيعرض حقوقك ونقاط قوتك والبنود الخطرة ومسودة رد رسمي بثلاث نبرات.</p>
-<div class="note">ملاحظة صريحة: هذا تحليل إرشادي وليس استشارة محامٍ مرخّص؛ راجع محامياً قبل توقيع أي عقد.</div>
-<textarea id="inp" rows="4" placeholder="الصق نص العقد أو القضية هنا..."></textarea>
-<button onclick="run()"> حلّل قانونياً</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<div class="topbar"><a href="../index.html">← كل البوتات</a></div>
+<header>
+  <h1>⚖️ بوت المحامي الذكي</h1>
+  <p>الصق عقداً أو نص قضية — وسيحلّله داخل متصفحك: البنود الخطرة، حقوقك، درجة الخطر، ومسودة رد رسمي</p>
+</header>
+<main>
+
+  <div class="disclaimer">
+    ⚠️ <b>إخلاء مسؤولية واضح:</b> هذا البوت <b>ليس محامياً مرخّصاً</b> ولا يقدّم استشارة قانونية ملزمة. التحليل يتم بالكامل داخل متصفحك بقائمة كلمات ومؤشرات عامة، وهو إرشادي فقط لمساعدتك على فهم النص قبل عرضه على محامٍ. <b>لا توقّع أي عقد ولا تتخذ قراراً قانونياً بناءً على هذا التحليل وحده</b> — راجع محامياً مرخّصاً في بلدك.
+  </div>
+
+  <div class="card">
+    <h2>📄 نص العقد / القضية</h2>
+    <p class="hint">الصق النص كاملاً هنا. لا يُرسل النص إلى أي خادم — التحليل يتم على جهازك فقط، والنص يُحفظ في متصفحك فقط إذا ضغطت «حفظ التحليل».</p>
+    <textarea id="docInput" placeholder="الصق هنا نص العقد أو تفاصيل القضية… مثال: البند الأول: يلتزم الطرف الثاني بدفع مبلغ… وفي حال التأخير تُفرض غرامة… ويحق للطرف الأول فسخ العقد دون إنذار…"></textarea>
+    <div class="sample-links">
+      جرّب بنص تجريبي:
+      <button onclick="loadSample('contract')">عقد إيجار تجريبي</button> •
+      <button onclick="loadSample('work')">عقد عمل تجريبي</button> •
+      <button onclick="loadSample('case')">نزاع تجاري تجريبي</button>
+      <span id="charCount" style="float:left"></span>
+    </div>
+
+    <h3>🔍 نوع التحليل</h3>
+    <div class="type-grid" id="typeGrid">
+      <div class="type-card on" data-type="contract" onclick="pickType('contract',this)">
+        <b>📝 مراجعة عقد</b><span>فحص البنود الخطرة والغرامات وشروط الفسخ والتحكيم</span>
+      </div>
+      <div class="type-card" data-type="case" onclick="pickType('case',this)">
+        <b>⚖️ تقييم قضية</b><span>نقاط القوة والضعف والأدلة المطلوبة وفرص النجاح التقديرية</span>
+      </div>
+      <div class="type-card" data-type="reply" onclick="pickType('reply',this)">
+        <b>✉️ صياغة رد رسمي</b><span>مسودة رد على العقد أو على خصم، بثلاث نبرات جاهزة للنسخ</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" onclick="analyze()">🔍 حلّل النص الآن</button>
+      <button class="btn gold" onclick="saveAnalysis()">💾 حفظ التحليل</button>
+      <button class="btn ghost" onclick="clearAll()">🗑️ مسح النص</button>
+    </div>
+  </div>
+
+  <div id="resultArea"></div>
+
+  <div class="card" id="qaCard" style="display:none">
+    <h2>❓ اسأل عن النص الذي الصقته</h2>
+    <p class="hint">الإجابة تكون <b>من النص الذي الصقته فقط</b> — إذا لم ترد الإجابة في النص، سيقول البوت ذلك صراحة ولن يختلق إجابة. مثال: «ما هي الغرامة؟» أو «هل يحق فسخ العقد؟»</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="text" id="qaInput" placeholder="اكتب سؤالك عن النص…" onkeydown="if(event.key==='Enter')askQA()">
+      <button class="btn" onclick="askQA()">اسأل</button>
+    </div>
+    <div class="chips">
+      <button class="small-btn" onclick="quickQA('ما هي الغرامة أو التعويض المذكور؟')">ما هي الغرامة؟</button>
+      <button class="small-btn" onclick="quickQA('هل يحق لأي طرف فسخ العقد؟')">هل يجوز الفسخ؟</button>
+      <button class="small-btn" onclick="quickQA('ما هي مدة العقد؟')">ما مدة العقد؟</button>
+      <button class="small-btn" onclick="quickQA('هل يوجد شرط تحكيم؟')">هل يوجد تحكيم؟</button>
+      <button class="small-btn" onclick="quickQA('ما هي التزامات الطرف الثاني؟')">التزامات الطرف الثاني؟</button>
+    </div>
+    <div id="qaOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>💾 تحليلاتي المحفوظة (<span id="savedCount">0</span>)</h2>
+    <p class="hint">تحليلاتك محفوظة على جهازك فقط (localStorage) — افتح أي تحليل لعرضه من جديد أو احذفه.</p>
+    <div id="savedList"><div class="empty">لا توجد تحليلات محفوظة بعد.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>📌 قبل أن توقّع — قائمة فحص سريعة</h2>
+    <p class="hint">أسئلة اسألها لنفسك (أو لمحاميك) عن أي عقد قبل التوقيع:</p>
+    <ul style="padding-inline-start:20px;font-size:14px">
+      <li>هل مبلغ الغرامة أو التعويض محدد برقم واضح أم مفتوح؟</li>
+      <li>هل يحق للطرف الآخر فسخ العقد منفرداً دون إنذار أو تعويض لك؟</li>
+      <li>هل تنازلت عن أي حق (مثل حق اللجوء للمحكمة) لصالح التحكيم؟</li>
+      <li>هل توجد بنود حصرية تمنعك من التعامل مع آخرين؟</li>
+      <li>هل مدة العقد والتجديد التلقائي واضحة؟ وهل توجد رسوم خفية؟</li>
+      <li>هل الجهة القضائية المختصة في بلدك أم في بلد آخر؟</li>
+      <li>هل قرأت كل الملاحق والشروط الصغيرة (الخط الصغير)؟</li>
+    </ul>
+    <div class="note">⚠️ <b>تذكير:</b> هذا البوت أداة مساعدة للفهم الأولي فقط. القوانين تختلف من بلد لآخر، والنص الكامل للعقد والقانون المعمول به هما المرجع — وليس هذا التحليل.</div>
+  </div>
+
+</main>
+<footer>بوت المحامي الذكي • تحليل إرشادي داخل متصفحك • ليس محامياً مرخّصاً • راجع محامياً قبل أي توقيع</footer>
+<div class="toast" id="toast"></div>
+
 <script>
-const KEY='bot_bwt-lmhmy-ldhky';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='analysis';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+/* ===== قائمة الكلمات الخطرة ===== */
+const RISKY = [
+  {kw:'غرامة', level:'high', w:18, why:'غرامة مالية — تأكد من قيمتها ومتى تُفرض وهل لها سقف.'},
+  {kw:'فسخ', level:'high', w:16, why:'فسخ العقد — راجع من يحق له الفسخ وهل يحتاج إنذاراً أو تعويضاً.'},
+  {kw:'تنازل', level:'high', w:16, why:'تنازل عن حق — أي تنازل عن حق قضائي أو تعاقدي خطير، راجعه مع محامٍ.'},
+  {kw:'حصري', level:'med', w:10, why:'شرط حصري — قد يمنعك من التعامل مع أطراف أخرى طوال مدة العقد.'},
+  {kw:'تعويض', level:'high', w:14, why:'تعويض — تأكد من مبلغه وحدوده، وهل يشمل الأضرار غير المباشرة.'},
+  {kw:'تحكيم', level:'med', w:12, why:'تحكيم — قد يعني التنازل عن اللجوء للمحكمة العادية؛ راجع جهة التحكيم ومكانها وتكاليفها.'},
+  {kw:'دون إنذار', level:'high', w:15, why:'إجراء دون إنذار — يفقدك فرصة التدارك قبل الفسخ أو الغرامة.'},
+  {kw:'دون الرجوع', level:'high', w:14, why:'تصرف دون الرجوع إليك — يمنح الطرف الآخر صلاحية منفردة.'},
+  {kw:'غير قابل', level:'med', w:10, why:'شرط غير قابل (للإلغاء/للاسترداد/للطعن) — يقيّد حقوقك بشدة.'},
+  {kw:'يتحمل الطرف الثاني', level:'med', w:9, why:'تحميل طرف واحد المسؤولية — راجع توزيع المسؤولية بين الطرفين.'},
+  {kw:'تجديد تلقائي', level:'med', w:10, why:'تجديد تلقائي — قد يلزمك بمدة جديدة دون موافقة صريحة؛ راجع مهلة الإلغاء.'},
+  {kw:'رسوم', level:'low', w:5, why:'رسوم — تأكد من كل الرسوم وقيمتها ومواعيدها.'},
+  {kw:'مصادرة', level:'high', w:16, why:'مصادرة (تأمين/مبلغ) — راجع شروط المصادرة ومتى تُطبق.'},
+  {kw:'إنهاء', level:'med', w:8, why:'إنهاء العقد — راجع شروط الإنهاء والمهلة والتعويض.'},
+  {kw:'سرية', level:'low', w:5, why:'التزام سرية — راجع مدته وعقوبة مخالفته.'},
+  {kw:'عدم منافسة', level:'med', w:11, why:'عدم منافسة — قد يقيّد عملك بعد انتهاء العقد؛ راجع مدته ونطاقه.'},
+  {kw:'مسؤولية كاملة', level:'high', w:13, why:'مسؤولية كاملة على طرف واحد — توزيع غير متوازن للمسؤولية.'},
+  {kw:'حجز', level:'med', w:8, why:'حجز (مبلغ/ضمان) — راجع شروط الحجز والإفراج عنه.'},
+  {kw:'تأخير', level:'low', w:4, why:'تأخير — راجع مهلة السماح والعقوبة المترتبة.'},
+  {kw:'قوة قاهرة', level:'low', w:4, why:'قوة قاهرة — راجع تعريفها وهل تشمل ظروفك المتوقعة.'}
+];
+
+const PROTECTIVE = [
+  {kw:'يحق للطرف الثاني', note:'نص يمنح الطرف الثاني حقاً صريحاً — نقطة قوة إن كنت أنت الطرف الثاني.'},
+  {kw:'يلتزم الطرف الأول', note:'التزام صريح على الطرف الأول — نقطة قوة لصالحك إن كنت الطرف الثاني.'},
+  {kw:'بموافقة الطرفين', note:'شرط يتطلب موافقة الطرفين — يحميك من القرارات المنفردة.'},
+  {kw:'إنذار كتابي', note:'اشتراط إنذار كتابي قبل أي إجراء — يمنحك فرصة للتدارك.'},
+  {kw:'مهلة', note:'وجود مهلة محددة — راجع مدتها وهل تكفي.'},
+  {kw:'تعويض عادل', note:'إشارة لتعويض عادل — صياغة متوازنة نسبياً.'},
+  {kw:'وفقاً للقانون', note:'الإحالة للقانون — نقطة إيجابية لأنها تقيّد الطرفين بالقانون المعمول به.'},
+  {kw:'يحق الاعتراض', note:'حق الاعتراض مذكور — نقطة قوة لصالحك.'}
+];
+
+const SAMPLES = {
+  contract: 'عقد إيجار\nالبند الأول: يلتزم الطرف الثاني (المستأجر) بدفع إيجار شهري قدره 5000 جنيه في أول كل شهر.\nالبند الثاني: في حال تأخير الدفع أكثر من 7 أيام تُفرض غرامة قدرها 10% من قيمة الإيجار عن كل يوم تأخير.\nالبند الثالث: يحق للطرف الأول فسخ العقد دون إنذار في حال تأخر المستأجر عن الدفع لمدة شهر كامل، مع مصادرة مبلغ التأمين بالكامل.\nالبند الرابع: يتنازل الطرف الثاني عن حقه في اللجوء إلى المحكمة، ويتم حل أي نزاع عن طريق التحكيم.\nالبند الخامس: مدة العقد سنة واحدة قابلة للتجديد التلقائي لمدة مماثلة ما لم يُخطر أحد الطرفين الآخر قبل 30 يوماً.\nالبند السادس: يتحمل الطرف الثاني جميع رسوم الصيانة والإصلاحات دون الرجوع إلى الطرف الأول.',
+  work: 'عقد عمل\nالبند الأول: مدة العقد سنتان، براتب شهري 12000 جنيه.\nالبند الثاني: يلتزم الموظف بعدم منافسة الشركة لمدة سنتين بعد انتهاء العقد في نفس المجال داخل المحافظة.\nالبند الثالث: يحق للشركة إنهاء العقد دون إنذار في حال مخالفة الموظف لأي بند من بنود لائحة العمل الداخلية.\nالبند الرابع: يلتزم الموظف بالسرية التامة حول بيانات الشركة، وأي إفشاء يعرّضه لتعويض لا يقل عن 100000 جنيه.\nالبند الخامس: أي نزاع ينشأ عن هذا العقد يُحال إلى التحكيم وفقاً لقواعد مركز التحكيم.\nالبند السادس: يحق للموظف الاعتراض كتابياً على أي قرار خلال 15 يوماً، وتلتزم الشركة بالرد خلال مهلة 30 يوماً.',
+  case: 'نزاع تجاري\nقام الطرف الأول (المورّد) بتوريد بضاعة بقيمة 200000 جنيه إلى الطرف الثاني (المشتري) بموجب عقد توريد.\nيدّعي المشتري أن البضاعة وصلت متأخرة 20 يوماً عن الموعد المتفق عليه، وأن جزءاً منها تالف.\nينص العقد على غرامة تأخير قدرها 1% عن كل يوم تأخير، وعلى حق المشتري في فسخ العقد واسترداد المبلغ المدفوع.\nالمورّد يرد بأن التأخير كان بسبب قوة قاهرة (إغلاق الميناء)، وأن المشتري وقّع على استلام البضاعة دون اعتراض.\nالمشتري يطالب بتعويض قدره 50000 جنيه عن الأضرار، والمورّد يرفض ويطالب بباقي المبلغ.'
+};
+
+/* ===== الحالة ===== */
+let analysisType = 'contract';
+let currentAnalysis = null;
+let currentTone = 'firm';
+let saved = JSON.parse(localStorage.getItem('lawyerbot_saved') || '[]');
+
+function pickType(t, el){
+  analysisType = t;
+  document.querySelectorAll('.type-card').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
 }
-load();
+function loadSample(k){
+  document.getElementById('docInput').value = SAMPLES[k];
+  updateCount();
+  toast('تم تحميل نص تجريبي — عدّله كما تشاء ثم حلّل');
+}
+function clearAll(){
+  document.getElementById('docInput').value = '';
+  document.getElementById('resultArea').innerHTML = '';
+  document.getElementById('qaCard').style.display = 'none';
+  document.getElementById('qaOut').innerHTML = '';
+  currentAnalysis = null; updateCount();
+}
+function updateCount(){
+  const v = document.getElementById('docInput').value;
+  document.getElementById('charCount').textContent = v.length ? v.length + ' حرف • ' + v.split(/\s+/).filter(Boolean).length + ' كلمة' : '';
+}
+document.getElementById('docInput').addEventListener('input', updateCount);
+
+/* ===== التحليل ===== */
+function sentenceWith(text, idx){
+  // استخراج الجملة المحيطة بموضع الكلمة
+  const start = Math.max(text.lastIndexOf('۔', idx), text.lastIndexOf('.', idx), text.lastIndexOf('\n', idx)) + 1;
+  let end = text.length;
+  for(const ch of ['۔','.','\n']){ const i = text.indexOf(ch, idx); if(i!==-1 && i<end) end = i; }
+  return text.slice(start, end).trim().slice(0, 260);
+}
+
+function analyze(){
+  const text = document.getElementById('docInput').value.trim();
+  if(text.length < 30){ toast('الصق نصاً أطول (30 حرفاً على الأقل) للتحليل'); return; }
+  const flags = [];
+  let riskPoints = 0;
+  RISKY.forEach(r=>{
+    let idx = text.indexOf(r.kw);
+    if(idx !== -1){
+      let count = 0, pos = 0;
+      while((pos = text.indexOf(r.kw, pos)) !== -1){ count++; pos += r.kw.length; }
+      riskPoints += r.w * Math.min(count, 2);
+      flags.push({...r, count, quote: sentenceWith(text, idx)});
+    }
+  });
+  const strengths = PROTECTIVE.filter(p=>text.includes(p.kw));
+  // مؤشرات إضافية
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const hasAmount = /[\d٠-٩]+/.test(text);
+  const hasDate = /(سنة|شهر|يوم|تاريخ|مدة)/.test(text);
+  const oneSided = (text.match(/دون/g)||[]).length;
+  let score = Math.min(100, riskPoints + (oneSided>=2?8:0) + (flags.filter(f=>f.level==='high').length>=3?10:0));
+  let verdict, color;
+  if(score >= 60){ verdict = '🔴 خطر مرتفع — لا توقّع قبل مراجعة محامٍ'; color = '#c0392b'; }
+  else if(score >= 30){ verdict = '🟠 خطر متوسط — راجع البنود المحددة أدناه وناقش تعديلها'; color = '#e67e22'; }
+  else { verdict = '🟢 خطر منخفض نسبياً — مع ذلك راجع النص كاملاً مع محامٍ قبل التوقيع'; color = '#1e7d32'; }
+
+  const typeLabel = {contract:'مراجعة عقد', case:'تقييم قضية', reply:'صياغة رد رسمي'}[analysisType];
+  currentAnalysis = {type: analysisType, typeLabel, text, score, verdict, flags, strengths, words, hasAmount, hasDate, ts: Date.now()};
+
+  let html = '<div class="card"><h2>📊 نتيجة التحليل — ' + typeLabel + '</h2>';
+  html += '<div class="score-wrap"><div class="score-circle" style="background:'+color+'"><span class="num">'+score+'</span><span class="lbl">من 100</span></div>';
+  html += '<div style="flex:1;min-width:220px"><div class="verdict">'+verdict+'</div><div class="bar" style="margin-top:10px"><i style="width:'+score+'%;background:'+color+'"></i></div>';
+  html += '<p class="hint" style="margin-top:8px">النص: '+words+' كلمة • '+(hasAmount?'مبالغ رقمية مذكورة ✓':'لا توجد مبالغ رقمية واضحة')+' • '+(hasDate?'مدة/تواريخ مذكورة ✓':'لا توجد مدة أو تواريخ واضحة')+'</p></div></div>';
+  html += '<p class="hint">درجة الخطر تقديرية من قائمة كلمات ومؤشرات عامة داخل متصفحك، وليست تقييماً قانونياً ملزماً.</p>';
+
+  // البنود الخطرة
+  html += '<h3>🚩 البنود والكلمات الخطرة ('+flags.length+')</h3>';
+  if(!flags.length){
+    html += '<div class="strength">✅ لم تُرصد كلمات خطرة من القائمة في هذا النص. هذا لا يعني أن النص آمن تماماً — قد توجد مخاطر بصياغات أخرى لم ترد في القائمة.</div>';
+  } else {
+    flags.sort((a,b)=>b.w-a.w).forEach(f=>{
+      html += '<div class="flag '+f.level+'"><span class="kw">'+f.kw+'</span><span style="font-size:12px;color:#7a8a9c">تكررت '+f.count+' مرة • '+(f.level==='high'?'خطر مرتفع':f.level==='med'?'خطر متوسط':'انتباه')+'</span>';
+      html += '<blockquote>«'+escapeHtml(f.quote)+'»</blockquote><p>'+f.why+'</p></div>';
+    });
+  }
+
+  // الحقوق ونقاط القوة
+  html += '<h3>✅ الحقوق ونقاط القوة في النص ('+strengths.length+')</h3>';
+  if(!strengths.length){
+    html += '<p class="hint">لم تُرصد صياغات حماية صريحة (مثل موافقة الطرفين أو إنذار كتابي أو مهلة). غيابها لا يعني غياب حقوقك القانونية العامة، لكنه يعني أن النص لا يمنحك حماية إضافية صريحة.</p>';
+  } else {
+    strengths.forEach(s=>{ html += '<div class="strength"><b>✓ '+s.kw+':</b> '+s.note+'</div>'; });
+  }
+
+  // تقييم القضية
+  if(analysisType === 'case'){
+    const strong = [];
+    if(text.includes('غرامة')||text.includes('تعويض')) strong.push('النص يذكر غرامة أو تعويضاً — أساس مطالبة واضح إن ثبت الإخلال.');
+    if(text.includes('قوة قاهرة')) strong.push('وجود دفع بـ«قوة قاهرة» من الطرف الآخر — يحتاج إثباتاً (مستندات رسمية عن الإغلاق مثلاً).');
+    if(text.includes('وقّع')||text.includes('استلام')) strong.push('توقيع على الاستلام دون اعتراض قد يُستخدم ضد المطالِب — راجع ما وقّعته بالضبط.');
+    if(text.includes('تالف')||text.includes('متأخر')) strong.push('تأخير أو تلف مذكور بالأرقام — احتفظ بالمستندات والصور والمراسلات كأدلة.');
+    html += '<h3>⚖️ قراءة القضية</h3>';
+    if(strong.length) strong.forEach(s=>{ html += '<div class="weakness">• '+s+'</div>'; });
+    html += '<div class="note"><b>أدلة يُنصح بجمعها:</b> نسخة العقد كاملة، إيصالات الدفع، محاضر الاستلام، المراسلات (واتساب/بريد) التي تثبت التأخير أو التلف، صور البضاعة، وأي مستند رسمي عن القوة القاهرة. اعرضها على محامٍ لتقدير فرص النجاح بدقة — لا يمكن تقديرها من النص وحده.</div>';
+  }
+
+  // مسودة الرد
+  html += '<h3>✉️ مسودة الرد الرسمي</h3>';
+  html += '<p class="hint">اختر النبرة، ثم انسخ المسودة وعدّل الأسماء والأرقام قبل إرسالها. المسودة تُبنى من محتوى نصك فقط.</p>';
+  html += '<div class="tone-tabs">'
+    + '<button class="tone on" data-tone="firm" onclick="pickTone(\'firm\',this)">💪 حازمة</button>'
+    + '<button class="tone" data-tone="polite" onclick="pickTone(\'polite\',this)">🤝 مهذبة</button>'
+    + '<button class="tone" data-tone="neutral" onclick="pickTone(\'neutral\',this)">📋 محايدة</button></div>';
+  html += '<div class="draft-box" id="draftBox"></div>';
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn gold" onclick="copyDraft()">📋 نسخ المسودة</button><button class="btn ghost" onclick="downloadAnalysis()">⬇️ تنزيل التحليل (TXT)</button></div>';
+  html += '</div>';
+
+  document.getElementById('resultArea').innerHTML = html;
+  document.getElementById('qaCard').style.display = 'block';
+  renderDraft();
+  document.getElementById('resultArea').scrollIntoView({behavior:'smooth'});
+  toast('اكتمل التحليل ✅ — راجع النتيجة وتذكّر: إرشادي فقط');
+}
+
+function pickTone(t, el){
+  currentTone = t;
+  document.querySelectorAll('.tone').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  renderDraft();
+}
+
+function renderDraft(){
+  if(!currentAnalysis) return;
+  const a = currentAnalysis;
+  const date = new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+  const riskyList = a.flags.length ? a.flags.map(f=>'«'+f.kw+'»').join('، ') : 'لا توجد بنود خطرة ظاهرة من القائمة';
+  const open = {firm:'تحية طيبة وبعد،\n\nبالإشارة إلى النص المرسل إلينا، نودّ أن نلفت انتباهكم إلى عدد من البنود التي نرى أنها تحتاج إلى مراجعة وتعديل قبل المضي قدماً.',
+    polite:'تحية طيبة وبعد،\n\nنشكركم على إرسال النص، ونودّ بكل احترام أن نناقش معكم بعض النقاط الواردة فيه، حرصاً على وضوح الحقوق والالتزامات للطرفين.',
+    neutral:'تحية طيبة وبعد،\n\nبالإشارة إلى النص المرسل، نورد أدناه ملاحظاتنا على بعض البنود، وذلك لتوضيحها قبل اتخاذ أي خطوة تالية.'}[currentTone];
+  const body = {firm:'أولاً: البنود التي تتضمن '+riskyList+' تضع علينا التزامات جسيمة دون ضمانات مقابلة، ونطلب تعديلها أو حذفها.\nثانياً: نطلب تحديد المبالغ والمدد والمهل بأرقام واضحة، واشتراط إنذار كتابي قبل أي فسخ أو غرامة.\nثالثاً: لا نوافق على أي تنازل عن حق اللجوء إلى القضاء أو التحكيم إلا بعد مراجعة قانونية مستقلة.',
+    polite:'نرجو التكرم بمراجعة البنود التي تتضمن '+riskyList+'، والنظر في تعديلها بما يحقق التوازن بين الطرفين.\nكما نرجو توضيح المبالغ والمدد والمهل بأرقام محددة، وإضافة شرط الإنذار الكتابي قبل أي إجراء.\nونحن على استعداد لمناقشة أي صياغة بديلة ترونها مناسبة.',
+    neutral:'الملاحظات على البنود التالية: '+riskyList+'.\nيُقترح: تحديد المبالغ والمدد بأرقام واضحة، واشتراط إنذار كتابي قبل الفسخ أو فرض غرامة، وتوضيح جهة فض النزاع المختصة.\nننتظر ردكم على هذه الملاحظات قبل اتخاذ الخطوة التالية.'}[currentTone];
+  const close = {firm:'نأمل الرد خلال سبعة أيام، وفي حال عدم الرد سنضطر لعرض الأمر على مستشارنا القانوني.\n\nوتفضلوا بقبول فائق الاحترام،',
+    polite:'نشكركم على تفهمكم، ونتطلع إلى ردكم الكريم في أقرب وقت ممكن.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،',
+    neutral:'يرجى الرد على هذه الملاحظات في أقرب وقت.\n\nوتفضلوا بقبول الاحترام،'}[currentTone];
+  const draft = 'التاريخ: ' + date + '\nالموضوع: ملاحظات على النص المرسل\n\n' + open + '\n\n' + body + '\n\n' + close + '\n[الاسم]\n[رقم الهاتف / البريد الإلكتروني]';
+  const box = document.getElementById('draftBox');
+  if(box) box.textContent = draft;
+  currentAnalysis.draft = draft;
+}
+
+function copyDraft(){
+  if(!currentAnalysis || !currentAnalysis.draft){ toast('حلّل النص أولاً'); return; }
+  navigator.clipboard.writeText(currentAnalysis.draft).then(()=>toast('نُسخت المسودة ✅ — عدّل الاسم والأرقام قبل الإرسال')).catch(()=>toast('تعذّر النسخ — حدّد النص وانسخه يدوياً'));
+}
+
+function downloadAnalysis(){
+  if(!currentAnalysis){ toast('حلّل النص أولاً'); return; }
+  const a = currentAnalysis;
+  const txt = 'بوت المحامي الذكي — تحليل إرشادي (ليس استشارة محامٍ مرخّص)\n'
+    + 'النوع: ' + a.typeLabel + ' — التاريخ: ' + new Date(a.ts).toLocaleString('ar-EG') + '\n'
+    + 'درجة الخطر: ' + a.score + '/100 — ' + a.verdict + '\n\n'
+    + 'البنود الخطرة:\n' + (a.flags.map(f=>'• '+f.kw+' — '+f.why+'\n  نص: «'+f.quote+'»').join('\n') || 'لا يوجد') + '\n\n'
+    + 'نقاط القوة:\n' + (a.strengths.map(s=>'• '+s.kw+': '+s.note).join('\n') || 'لا يوجد') + '\n\n'
+    + 'مسودة الرد:\n' + (a.draft||'') + '\n\nالنص الأصلي:\n' + a.text;
+  const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url; link.download = 'lawyer-analysis.txt'; link.click();
+  URL.revokeObjectURL(url);
+  toast('تم تنزيل التحليل ✅');
+}
+
+/* ===== الأسئلة عن النص ===== */
+function askQA(){
+  const q = document.getElementById('qaInput').value.trim();
+  if(!q){ toast('اكتب سؤالك أولاً'); return; }
+  answerQA(q);
+}
+function quickQA(q){ document.getElementById('qaInput').value = q; answerQA(q); }
+
+function answerQA(q){
+  const out = document.getElementById('qaOut');
+  if(!currentAnalysis){ out.innerHTML = '<div class="qa-answer no">⚠️ الصق نصاً وحلّله أولاً — الإجابات تكون من النص فقط.</div>'; return; }
+  const text = currentAnalysis.text;
+  // مطابقة كلمات مفتاحية من السؤال مع جمل النص
+  const qWords = (q.match(/[\u0600-\u06FF]{3,}/g)||[]).filter(w=>!['ما','هي','هل','يوجد','توجد','التي','الذي','كيف','متى','أين','من','في','عن','إلى'].includes(w));
+  const sentences = text.split(/(?<=[.۔\n])/).map(s=>s.trim()).filter(s=>s.length>5);
+  const scored = sentences.map(s=>{
+    let sc = 0;
+    qWords.forEach(w=>{ if(s.includes(w)) sc += w.length; if(s.includes(w.slice(0,4))) sc += 2; });
+    return {s, sc};
+  }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,3);
+  if(!scored.length){
+    out.innerHTML = '<div class="qa-answer no">❌ <b>لا توجد إجابة في النص الذي الصقته.</b><br>السؤال: «'+escapeHtml(q)+'» — لم أجد في النص أي جملة تتعلق به. لا أريد أن أختلق إجابة؛ راجع النص الأصلي أو اسأل محاميك.</div>';
+    return;
+  }
+  out.innerHTML = '<div class="qa-answer">✅ <b>من النص الذي الصقته:</b><br><br>' +
+    scored.map(x=>'«'+escapeHtml(x.s)+'»').join('<br><br>') +
+    '<br><br><span style="font-size:12px;color:#5a6b7d">هذه الجمل مقتبسة حرفياً من نصك، وليست رأياً قانونياً جديداً.</span></div>';
+}
+
+/* ===== الحفظ ===== */
+function saveAnalysis(){
+  if(!currentAnalysis){ toast('حلّل النص أولاً ثم احفظ'); return; }
+  const item = {ts: currentAnalysis.ts, typeLabel: currentAnalysis.typeLabel, score: currentAnalysis.score, verdict: currentAnalysis.verdict, flags: currentAnalysis.flags.map(f=>f.kw), text: currentAnalysis.text.slice(0,500), fullText: currentAnalysis.text, draft: currentAnalysis.draft||''};
+  saved.unshift(item);
+  saved = saved.slice(0, 30);
+  localStorage.setItem('lawyerbot_saved', JSON.stringify(saved));
+  renderSaved();
+  toast('💾 حُفظ التحليل على جهازك');
+}
+function renderSaved(){
+  document.getElementById('savedCount').textContent = saved.length;
+  const box = document.getElementById('savedList');
+  if(!saved.length){ box.innerHTML = '<div class="empty">لا توجد تحليلات محفوظة بعد.</div>'; return; }
+  box.innerHTML = saved.map((s,i)=>`
+    <div class="saved-item">
+      <b>${escapeHtml(s.typeLabel)}</b> — درجة الخطر ${s.score}/100
+      <div class="meta">${new Date(s.ts).toLocaleString('ar-EG')} • البنود الخطرة: ${s.flags.length? escapeHtml(s.flags.join('، ')) : 'لا يوجد'}</div>
+      <div style="font-size:13px;color:#33475c;margin-top:6px">${escapeHtml(s.text.slice(0,140))}…</div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+        <button class="small-btn" onclick="viewSaved(${i})">👁️ عرض</button>
+        <button class="small-btn" onclick="copySavedDraft(${i})">📋 نسخ المسودة</button>
+        <button class="small-btn danger" onclick="delSaved(${i})">🗑️ حذف</button>
+      </div>
+    </div>`).join('');
+}
+function viewSaved(i){
+  const s = saved[i];
+  document.getElementById('docInput').value = s.fullText || s.text;
+  updateCount();
+  if(s.typeLabel === 'تقييم قضية') pickType('case', document.querySelector('[data-type="case"]'));
+  else if(s.typeLabel === 'صياغة رد رسمي') pickType('reply', document.querySelector('[data-type="reply"]'));
+  else pickType('contract', document.querySelector('[data-type="contract"]'));
+  analyze();
+  toast('تم فتح التحليل المحفوظ — أُعيد تحليله من النص');
+}
+function copySavedDraft(i){
+  const d = saved[i].draft;
+  if(!d){ toast('لا توجد مسودة محفوظة لهذا التحليل'); return; }
+  navigator.clipboard.writeText(d).then(()=>toast('نُسخت المسودة ✅')).catch(()=>toast('تعذّر النسخ'));
+}
+function delSaved(i){
+  saved.splice(i,1);
+  localStorage.setItem('lawyerbot_saved', JSON.stringify(saved));
+  renderSaved();
+  toast('حُذف التحليل');
+}
+
+/* ===== أدوات ===== */
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._h); t._h = setTimeout(()=>t.style.display='none', 2800);
+}
+
+/* ===== تهيئة ===== */
+(function init(){ renderSaved(); updateCount(); })();
 </script>
 </body>
 </html>

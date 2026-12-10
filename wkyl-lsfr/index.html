@@ -2,46 +2,312 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وكيل السفر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وكيل السفر — مخطط الرحلات</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f2f4f7;color:#1c2b3a;line-height:1.7}
+.topbar{background:#0B2B4A;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:700}
+.topbar a:hover{text-decoration:underline}
+.topbar .brand{font-weight:800;font-size:18px}
+header.hero{background:linear-gradient(135deg,#0B2B4A,#123f63);color:#fff;padding:28px 20px;text-align:center;border-bottom:4px solid #C9A227}
+header.hero h1{font-size:28px;margin-bottom:6px}
+header.hero p{opacity:.9;max-width:720px;margin:0 auto}
+.note{background:#fff8e1;border:1px solid #e6c65c;color:#6d5700;border-radius:10px;padding:12px 14px;margin:16px auto;max-width:980px;font-size:14px}
+.container{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tabs button{border:2px solid #0B2B4A;background:#fff;color:#0B2B4A;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:700;font-size:15px}
+.tabs button.active{background:#0B2B4A;color:#fff}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.07);padding:20px;margin-bottom:18px}
+.card h2{color:#0B2B4A;font-size:20px;margin-bottom:4px;border-bottom:2px solid #C9A227;padding-bottom:8px}
+.card h3{color:#0B2B4A;margin:14px 0 6px}
+label{display:block;font-weight:700;margin:12px 0 4px;color:#0B2B4A}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:11px;border:1.5px solid #c8d2dc;border-radius:9px;font-size:15px;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A227;border-color:#C9A227}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:inline-flex;align-items:center;gap:6px;background:#eef3f7;border:1px solid #c8d2dc;border-radius:20px;padding:6px 12px;font-weight:600;cursor:pointer;margin:0}
+.btn{background:#0B2B4A;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+.btn:hover{background:#123f63}
+.btn.gold{background:#C9A227;color:#0B2B4A}
+.btn.ghost{background:#fff;color:#0B2B4A;border:2px solid #0B2B4A}
+.btn.small{padding:7px 14px;font-size:14px;margin:4px 0 4px 6px}
+.btn.danger{background:#b3261e}
+.plan-section{margin-top:14px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{border:1px solid #dfe6ec;padding:9px 10px;text-align:right}
+th{background:#0B2B4A;color:#fff}
+tr:nth-child(even){background:#f6f8fa}
+.total-row td{font-weight:800;background:#fff8e1}
+.day{border-right:4px solid #C9A227;background:#fbf9f1;border-radius:8px;padding:12px 14px;margin:10px 0}
+.day b{color:#0B2B4A}
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:#f6f8fa;border:1px solid #dfe6ec;border-radius:10px;padding:12px;margin:8px 0;font-weight:600;cursor:pointer}
+.checklist input{width:20px;height:20px;margin-top:2px;accent-color:#0B2B4A}
+.checklist label.done{opacity:.65;text-decoration:line-through}
+.saved-trip{border:1px solid #dfe6ec;border-radius:10px;padding:12px 14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.saved-trip b{color:#0B2B4A}
+.links a{display:inline-block;background:#eef3f7;border:1px solid #0B2B4A;color:#0B2B4A;border-radius:8px;padding:9px 14px;margin:5px 5px 5px 0;text-decoration:none;font-weight:700}
+.links a:hover{background:#0B2B4A;color:#fff}
+.hidden{display:none}
+.progress{height:10px;background:#e3e9ee;border-radius:6px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;background:#C9A227;width:0%}
+.muted{color:#5b6b7a;font-size:14px}
+footer{text-align:center;color:#5b6b7a;font-size:13px;padding:18px}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>وكيل السفر</h1>
-<p>اكتب وجهتك وتواريخك وميزانيتك، وسيجهز لك خطة رحلة كاملة: رحلات وفنادق ومواصلات وقائمة تحضير من 5 خطوات.</p>
-<div class="note">ملاحظة صريحة: الأسعار الحية تحتاج اتصالاً بخدمات الحجز؛ هذه النسخة خطة وتقديرات، وراجع الأسعار الحية قبل الحجز.</div>
-<textarea id="inp" rows="4" placeholder="مثال: جدة من 7 إلى 11 ديسمبر، ميزانية 20 ألف جنيه"></textarea>
-<button onclick="run()"> جهّز رحلتي</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand">✈️ وكيل السفر</span><span>بوت رقم 1</span></div>
+<header class="hero">
+<h1>✈️ وكيل السفر</h1>
+<p>خطّط رحلتك كاملة: وجهة وتواريخ وميزانية، واحصل على برنامج يومي وتقدير تكلفة وقائمة حجز — ثم احفظ الرحلة وارجع لها في أي وقت.</p>
+</header>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> الأسعار والتكاليف هنا <b>تقديرات استرشادية</b> مبنية على ميزانيتك وعدد الأيام والمسافرين، وليست أسعاراً حية. الأسعار الحقيقية للطيران والفنادق تتغير لحظياً — تحقق منها عبر روابط البحث بالأسفل قبل الحجز.</div>
+
+<div class="container">
+<div class="tabs">
+<button class="active" onclick="showTab('plan',this)">🧭 مخطط الرحلة</button>
+<button onclick="showTab('check',this)">✅ قائمة الحجز <span id="checkCount"></span></button>
+<button onclick="showTab('saved',this)">💾 رحلاتي المحفوظة <span id="savedCount"></span></button>
+</div>
+
+<div id="tab-plan" class="tab">
+<div class="card">
+<h2>بيانات الرحلة</h2>
+<div class="row">
+<div><label>الوجهة</label>
+<select id="dest">
+<option value="السعودية — مكة والمدينة">السعودية — مكة والمدينة</option>
+<option value="السعودية — جدة">السعودية — جدة</option>
+<option value="الإمارات — دبي">الإمارات — دبي</option>
+<option value="تركيا — إسطنبول">تركيا — إسطنبول</option>
+<option value="ماليزيا — كوالالمبور">ماليزيا — كوالالمبور</option>
+<option value="تايلاند — بانكوك">تايلاند — بانكوك</option>
+<option value="مصر — شرم الشيخ">مصر — شرم الشيخ</option>
+<option value="مصر — الغردقة">مصر — الغردقة</option>
+<option value="أوروبا — باريس">أوروبا — باريس</option>
+<option value="أوروبا — لندن">أوروبا — لندن</option>
+<option value="أخرى">أخرى (اكتبها في الملاحظات)</option>
+</select></div>
+<div><label>مدينة المغادرة</label><input type="text" id="from" value="القاهرة" placeholder="مثال: القاهرة"></div>
+</div>
+<div class="row">
+<div><label>تاريخ المغادرة</label><input type="date" id="dStart"></div>
+<div><label>تاريخ العودة</label><input type="date" id="dEnd"></div>
+</div>
+<div class="row">
+<div><label>عدد المسافرين</label><input type="number" id="travellers" min="1" max="20" value="1"></div>
+<div><label>الميزانية الإجمالية (بالجنيه المصري)</label><input type="number" id="budget" min="0" step="500" value="50000" placeholder="مثال: 50000"></div>
+</div>
+<div class="row">
+<div><label>نمط الرحلة</label>
+<select id="style">
+<option value="اقتصادية">اقتصادية — توفير قدر الإمكان</option>
+<option value="متوسطة" selected>متوسطة — راحة بسعر معقول</option>
+<option value="فاخرة">فاخرة — أفضل الفنادق والخدمات</option>
+<option value="عائلية">عائلية — مناسبة للأطفال</option>
+<option value="دينية">دينية — عمرة / زيارة</option>
+</select></div>
+<div><label>الغرض من الرحلة</label><input type="text" id="purpose" placeholder="مثال: عمرة، سياحة، عمل، شهر عسل"></div>
+</div>
+<label>اهتماماتك في الرحلة</label>
+<div class="chips" id="interests">
+<label><input type="checkbox" value="معالم سياحية"> معالم سياحية</label>
+<label><input type="checkbox" value="شواطئ وبحر"> شواطئ وبحر</label>
+<label><input type="checkbox" value="تسوق"> تسوق</label>
+<label><input type="checkbox" value="طعام محلي"> طعام محلي</label>
+<label><input type="checkbox" value="طبيعة ومغامرات"> طبيعة ومغامرات</label>
+<label><input type="checkbox" value="متاحف وثقافة"> متاحف وثقافة</label>
+<label><input type="checkbox" value="أماكن دينية"> أماكن دينية</label>
+<label><input type="checkbox" value="ترفيه عائلي"> ترفيه عائلي</label>
+</div>
+<label>ملاحظات إضافية</label>
+<textarea id="notes" rows="2" placeholder="أي تفاصيل أخرى: فنادق قريبة من الحرم، رحلة مباشرة فقط، وغيرها..."></textarea>
+<button class="btn gold" onclick="generatePlan()">🧭 أنشئ خطة الرحلة</button>
+<button class="btn ghost" onclick="saveTrip()">💾 احفظ هذه الرحلة</button>
+</div>
+
+<div id="planOut"></div>
+
+<div class="card">
+<h2>🔗 تحقق من الأسعار الحية واحجز</h2>
+<p class="muted">هذه الروابط تفتح بحثاً حقيقياً على مواقع الطيران والفنادق — الأسعار النهائية تظهر هناك فقط.</p>
+<div class="links" id="bookLinks">
+<a href="https://www.skyscanner.net/" target="_blank" rel="noopener">✈️ Skyscanner — طيران</a>
+<a href="https://www.google.com/travel/flights" target="_blank" rel="noopener">✈️ Google Flights — طيران</a>
+<a href="https://www.booking.com/" target="_blank" rel="noopener">🏨 Booking.com — فنادق</a>
+<a href="https://www.expedia.com/" target="_blank" rel="noopener">🏨 Expedia — طيران وفنادق</a>
+<a href="https://www.tripadvisor.com/" target="_blank" rel="noopener">🗺️ TripAdvisor — أنشطة وتقييمات</a>
+</div>
+<p class="muted" id="deepLinks"></p>
+</div>
+</div>
+
+<div id="tab-check" class="tab hidden">
+<div class="card">
+<h2>✅ قائمة الحجز — 5 خطوات قبل السفر</h2>
+<p class="muted">علّم كل خطوة بعد إنجازها. تُحفظ حالتك على جهازك تلقائياً.</p>
+<div class="progress"><div id="progBar"></div></div>
+<p id="progText" class="muted"></p>
+<div class="checklist" id="checklist"></div>
+<button class="btn ghost" onclick="resetChecklist()">↺ إعادة تعيين القائمة</button>
+</div>
+<div class="card">
+<h2>📋 قبل السفر بـ 24 ساعة</h2>
+<ul style="padding-right:20px">
+<li>تأكد من جواز السفر (صلاحية 6 أشهر على الأقل) والتأشيرة إن لزم.</li>
+<li>أكّد الحجوزات (طيران + فندق) واحتفظ بنسخة ورقية وإلكترونية.</li>
+<li>جهّز حقيبة اليد: أدوية، شاحن، مستندات، مبلغ نقدي للطوارئ.</li>
+<li>أخبر شخصاً من العائلة بمواعيد رحلتك وعنوان الفندق.</li>
+<li>فعّل باقة التجوال أو اشترِ شريحة محلية عند الوصول.</li>
+</ul>
+</div>
+</div>
+
+<div id="tab-saved" class="tab hidden">
+<div class="card">
+<h2>💾 رحلاتي المحفوظة</h2>
+<p class="muted">الرحلات محفوظة في متصفح هذا الجهاز فقط (localStorage) — لا تُرسل لأي خادم.</p>
+<div id="savedList"></div>
+</div>
+</div>
+</div>
+
+<footer>وكيل السفر — بوت رقم 1 • التكاليف تقديرية، والأسعار الحية على مواقع الحجز.</footer>
+
 <script>
-const KEY='bot_wkyl-lsfr';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+const LS_TRIPS='wkyl_lsfr_trips_v1', LS_CHECK='wkyl_lsfr_check_v1', LS_FORM='wkyl_lsfr_form_v1';
+const CHECK_STEPS=[
+ {t:'حجز تذاكر الطيران',d:'قارن الأسعار على Skyscanner وGoogle Flights، واحجز بعد التأكد من مواعيد الذهاب والعودة وحقائب السفر.'},
+ {t:'حجز الفندق / الإقامة',d:'اختر فندقاً قريباً من الأماكن التي ستزورها، وراجع سياسة الإلغاء قبل الدفع.'},
+ {t:'التأشيرة وجواز السفر',d:'تحقق من الحاجة لتأشيرة، ومن صلاحية الجواز (6 أشهر على الأقل).'},
+ {t:'المواصلات والتأمين',d:'رتّب الانتقال من المطار، وفكّر في تأمين سفر يغطي الإلغاء والعلاج.'},
+ {t:'تجهيز الحقيبة والمراجعة النهائية',d:'قائمة أغراض، أدوية، شواحن، نسخ من المستندات، وتأكيد كل الحجوزات قبل 24 ساعة.'}
+];
+function $(id){return document.getElementById(id)}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function showTab(name,btn){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));
+ $('tab-'+name).classList.remove('hidden');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ if(name==='saved') renderSaved();
 }
-load();
+function daysBetween(a,b){if(!a||!b) return 0; const d=Math.round((new Date(b)-new Date(a))/86400000); return d>0?d:0;}
+function getInterests(){return [...document.querySelectorAll('#interests input:checked')].map(c=>c.value)}
+function readForm(){
+ return {dest:$('dest').value,from:$('from').value||'القاهرة',dStart:$('dStart').value,dEnd:$('dEnd').value,
+ travellers:Math.max(1,parseInt($('travellers').value)||1),budget:parseFloat($('budget').value)||0,
+ style:$('style').value,purpose:$('purpose').value.trim(),interests:getInterests(),notes:$('notes').value.trim(),
+ created:new Date().toISOString()};
+}
+function saveFormDraft(){try{localStorage.setItem(LS_FORM,JSON.stringify(readForm()))}catch(e){}}
+function loadFormDraft(){try{const f=JSON.parse(localStorage.getItem(LS_FORM)||'null');if(!f)return;
+ $('dest').value=f.dest||$('dest').value;$('from').value=f.from||'القاهرة';$('dStart').value=f.dStart||'';$('dEnd').value=f.dEnd||'';
+ $('travellers').value=f.travellers||1;$('budget').value=f.budget||'';$('style').value=f.style||'متوسطة';$('purpose').value=f.purpose||'';$('notes').value=f.notes||'';
+ (f.interests||[]).forEach(v=>{const c=[...document.querySelectorAll('#interests input')].find(x=>x.value===v);if(c)c.checked=true;});}catch(e){}}
+['dest','from','dStart','dEnd','travellers','budget','style','purpose','notes'].forEach(id=>{$(id).addEventListener('input',saveFormDraft);$(id).addEventListener('change',saveFormDraft);});
+document.querySelectorAll('#interests input').forEach(c=>c.addEventListener('change',saveFormDraft));
+
+function itineraryFor(f,nights){
+ const ints=f.interests.length?f.interests:['معالم سياحية','طعام محلي'];
+ const days=[];const total=Math.max(1,nights+1);
+ for(let i=1;i<=total;i++){
+  let txt='';
+  if(i===1) txt='الوصول والاستقرار في الفندق، جولة خفيفة قريبة، وعشاء تعريفي بأشهر أكلات '+f.dest+'.';
+  else if(i===total) txt='تسوق للهدايا، مراجعة الحقائب، وتسليم الغرفة ثم التوجه للمطار قبل الرحلة بثلاث ساعات.';
+  else{
+   const a=ints[(i-2)%ints.length], b=ints[(i-1)%ints.length];
+   txt='صباحاً: '+a+' — وظهراً: '+b+' — ومساءً: جولة حرة أو مقهى محلي.';
+  }
+  days.push({day:i,txt});
+ }
+ return days;
+}
+function estimate(f,nights){
+ const n=Math.max(1,f.travellers), d=Math.max(1,nights+1);
+ const mult=f.style==='فاخرة'?1.6:f.style==='اقتصادية'?0.7:1;
+ const flight=Math.round(6000*mult*n);
+ const hotel=Math.round(1500*mult*d*n*0.8);
+ const food=Math.round(600*d*n);
+ const transport=Math.round(500*d);
+ const activities=Math.round(900*d*n*0.6);
+ const total=flight+hotel+food+transport+activities;
+ const budget=f.budget||total;
+ return {flight,hotel,food,transport,activities,total,budget,diff:budget-total};
+}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function generatePlan(){
+ const f=readForm(); saveFormDraft();
+ const nights=daysBetween(f.dStart,f.dEnd);
+ const daysTxt=f.dStart&&f.dEnd?(nights>=0?('من '+f.dStart+' إلى '+f.dEnd+' — '+(nights+1)+' أيام / '+nights+' ليالٍ'):'راجع التواريخ'):'حدّد تواريخ الذهاب والعودة لتظهر مدة الرحلة هنا';
+ const e=estimate(f,nights);
+ const days=itineraryFor(f,nights);
+ const gf='https://www.google.com/travel/flights?q='+encodeURIComponent('Flights to '+f.dest+' from '+f.from+(f.dStart?' on '+f.dStart:''));
+ const bk='https://www.booking.com/searchresults.html?ss='+encodeURIComponent(f.dest);
+ $('deepLinks').innerHTML='روابط بحث جاهزة لوجهتك: <a href="'+gf+'" target="_blank" rel="noopener">طيران إلى '+esc(f.dest)+' على Google Flights</a> • <a href="'+bk+'" target="_blank" rel="noopener">فنادق في '+esc(f.dest)+' على Booking</a>';
+ $('planOut').innerHTML=
+ '<div class="card plan-section"><h2>🧭 خطة رحلتك: '+esc(f.dest)+'</h2>'
+ +'<p><b>من:</b> '+esc(f.from)+' &nbsp;•&nbsp; <b>التواريخ:</b> '+esc(daysTxt)+' &nbsp;•&nbsp; <b>المسافرون:</b> '+f.travellers+' &nbsp;•&nbsp; <b>النمط:</b> '+esc(f.style)+(f.purpose?' &nbsp;•&nbsp; <b>الغرض:</b> '+esc(f.purpose):'')+'</p>'
+ +(f.interests.length?'<p><b>الاهتمامات:</b> '+f.interests.map(esc).join('، ')+'</p>':'')
+ +(f.notes?'<p><b>ملاحظاتك:</b> '+esc(f.notes)+'</p>':'')
+ +'<h3>✈️ الطيران (مخطط عام)</h3><p>ابحث عن رحلة من <b>'+esc(f.from)+'</b> إلى <b>'+esc(f.dest)+'</b> في تواريخك. إن كانت الوجهة تتطلب توقفاً، قارن بين الرحلة المباشرة (أغلى وأسرع) ورحلة التوقف (أرخص). راجع وزن الحقائب المشمول قبل الدفع، واحجز مبكراً كلما أمكن — الأسعار ترتفع قرب موعد السفر.</p>'
+ +'<h3>🏨 الإقامة (حسب ميزانيتك)</h3><p>نمط <b>'+esc(f.style)+'</b>: ابحث عن فندق بتقييم 8+ وتقييمات حديثة، قريب من الأماكن التي ستزورها. بدائل أرخص: شقق فندقية أو نُزُل جيدة التقييم. اختر سعراً قابلاً للإلغاء المجاني حتى تثبت خطتك.</p>'
+ +'<h3>🚗 المواصلات</h3><p>من المطار: سيارة أجرة رسمية أو تطبيق نقل أو حافلة المطار. داخل المدينة: مترو/حافلات حيث تتوفر، أو تطبيقات النقل. احتفظ بعنوان الفندق مكتوباً بلغة البلد لعرضه على السائق.</p>'
+ +'<h3>🗓️ البرنامج اليومي</h3>'+days.map(d=>'<div class="day"><b>اليوم '+d.day+':</b> '+esc(d.txt)+'</div>').join('')
+ +'<h3>💰 تقدير التكلفة (جنيه مصري — تقديري وليس سعراً حياً)</h3>'
+ +'<table><tr><th>البند</th><th>التقدير</th></tr>'
+ +'<tr><td>طيران ('+f.travellers+' مسافر)</td><td>'+fmt(e.flight)+' ج.م</td></tr>'
+ +'<tr><td>إقامة ('+Math.max(1,nights+1)+' أيام)</td><td>'+fmt(e.hotel)+' ج.م</td></tr>'
+ +'<tr><td>طعام</td><td>'+fmt(e.food)+' ج.م</td></tr>'
+ +'<tr><td>مواصلات</td><td>'+fmt(e.transport)+' ج.م</td></tr>'
+ +'<tr><td>أنشطة ودخول معالم</td><td>'+fmt(e.activities)+' ج.م</td></tr>'
+ +'<tr class="total-row"><td>الإجمالي التقديري</td><td>'+fmt(e.total)+' ج.م</td></tr>'
+ +'<tr><td>ميزانيتك</td><td>'+fmt(e.budget)+' ج.م</td></tr>'
+ +'<tr class="total-row"><td>'+(e.diff>=0?'المتبقي من الميزانية':'تجاوز الميزانية بمقدار')+'</td><td>'+fmt(Math.abs(e.diff))+' ج.م</td></tr></table>'
+ +'<p class="muted">هذه الأرقام تقديرات آلية من نمط الرحلة وعدد الأيام والمسافرين — الأسعار الفعلية قد تختلف كثيراً حسب الموسم وشركة الطيران والفندق. تحقق من الروابط أعلاه قبل أي حجز.</p>'
+ +'</div>';
+ $('planOut').scrollIntoView({behavior:'smooth'});
+}
+function getTrips(){try{return JSON.parse(localStorage.getItem(LS_TRIPS)||'[]')}catch(e){return[]}}
+function setTrips(t){try{localStorage.setItem(LS_TRIPS,JSON.stringify(t))}catch(e){} updateCounts();}
+function saveTrip(){
+ const f=readForm(); if(!f.dest){alert('اختر وجهة أولاً');return;}
+ const trips=getTrips();
+ trips.unshift(Object.assign(f,{id:Date.now(),title:f.dest+' — '+(f.dStart||'بدون تاريخ')}));
+ setTrips(trips); renderSaved(); alert('✅ تم حفظ الرحلة في «رحلاتي المحفوظة».');
+}
+function loadTrip(id){
+ const t=getTrips().find(x=>x.id===id); if(!t)return;
+ $('dest').value=t.dest;$('from').value=t.from;$('dStart').value=t.dStart||'';$('dEnd').value=t.dEnd||'';
+ $('travellers').value=t.travellers;$('budget').value=t.budget;$('style').value=t.style;$('purpose').value=t.purpose||'';$('notes').value=t.notes||'';
+ document.querySelectorAll('#interests input').forEach(c=>c.checked=(t.interests||[]).includes(c.value));
+ showTab('plan',document.querySelectorAll('.tabs button')[0]); generatePlan();
+}
+function deleteTrip(id){if(!confirm('حذف هذه الرحلة المحفوظة؟'))return; setTrips(getTrips().filter(x=>x.id!==id)); renderSaved();}
+function renderSaved(){
+ const trips=getTrips();
+ $('savedList').innerHTML=trips.length?trips.map(t=>'<div class="saved-trip"><div><b>'+esc(t.title)+'</b><br><span class="muted">'+esc(t.from)+' • '+t.travellers+' مسافر • '+esc(t.style)+' • ميزانية '+fmt(t.budget)+' ج.م</span></div><div><button class="btn small" onclick="loadTrip('+t.id+')">فتح وتوليد الخطة</button> <button class="btn small danger" onclick="deleteTrip('+t.id+')">حذف</button></div></div>').join(''):'<p class="muted">لا توجد رحلات محفوظة بعد. املأ بيانات الرحلة واضغط «احفظ هذه الرحلة».</p>';
+ updateCounts();
+}
+function updateCounts(){
+ $('savedCount').textContent=getTrips().length?'('+getTrips().length+')':'';
+ const done=getCheck().filter(Boolean).length;
+ $('checkCount').textContent='('+done+'/5)';
+ $('progBar').style.width=(done/5*100)+'%';
+ $('progText').textContent='أنجزت '+done+' من 5 خطوات.';
+}
+function getCheck(){try{const c=JSON.parse(localStorage.getItem(LS_CHECK)||'[]');return CHECK_STEPS.map((_,i)=>!!c[i])}catch(e){return CHECK_STEPS.map(()=>false)}}
+function renderChecklist(){
+ const c=getCheck();
+ $('checklist').innerHTML=CHECK_STEPS.map((s,i)=>'<label class="'+(c[i]?'done':'')+'"><input type="checkbox" '+(c[i]?'checked':'')+' onchange="toggleStep('+i+',this.checked)"><span><b>'+esc(s.t)+'</b><br><span class="muted">'+esc(s.d)+'</span></span></label>').join('');
+ updateCounts();
+}
+function toggleStep(i,v){const c=getCheck();c[i]=v;try{localStorage.setItem(LS_CHECK,JSON.stringify(c))}catch(e){} renderChecklist();}
+function resetChecklist(){if(!confirm('إعادة تعيين كل خطوات القائمة؟'))return; try{localStorage.setItem(LS_CHECK,JSON.stringify([false,false,false,false,false]))}catch(e){} renderChecklist();}
+loadFormDraft(); renderChecklist(); renderSaved();
 </script>
 </body>
 </html>

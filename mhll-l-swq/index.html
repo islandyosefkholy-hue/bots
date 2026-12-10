@@ -2,46 +2,322 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محلل الأسواق</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلل الأسواق — أسعار حية وتحليل</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f2f4f7;color:#1c2b3a;line-height:1.7}
+.topbar{background:#0B2B4A;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:700}
+.topbar .brand{font-weight:800;font-size:18px}
+header.hero{background:linear-gradient(135deg,#0B2B4A,#123f63);color:#fff;padding:28px 20px;text-align:center;border-bottom:4px solid #C9A227}
+header.hero h1{font-size:28px;margin-bottom:6px}
+header.hero p{opacity:.9;max-width:760px;margin:0 auto}
+.note{background:#fff8e1;border:1px solid #e6c65c;color:#6d5700;border-radius:10px;padding:12px 14px;margin:16px auto;max-width:980px;font-size:14px}
+.container{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tabs button{border:2px solid #0B2B4A;background:#fff;color:#0B2B4A;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:700;font-size:15px}
+.tabs button.active{background:#0B2B4A;color:#fff}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.07);padding:20px;margin-bottom:18px}
+.card h2{color:#0B2B4A;font-size:20px;margin-bottom:4px;border-bottom:2px solid #C9A227;padding-bottom:8px}
+.card h3{color:#0B2B4A;margin:14px 0 6px}
+label{display:block;font-weight:700;margin:12px 0 4px;color:#0B2B4A}
+input[type=text],input[type=number],select{width:100%;padding:11px;border:1.5px solid #c8d2dc;border-radius:9px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:2px solid #C9A227;border-color:#C9A227}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btn{background:#0B2B4A;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+.btn:hover{background:#123f63}
+.btn.gold{background:#C9A227;color:#0B2B4A}
+.btn.ghost{background:#fff;color:#0B2B4A;border:2px solid #0B2B4A}
+.btn.small{padding:7px 14px;font-size:14px;margin:4px 0 4px 6px}
+.btn.danger{background:#b3261e}
+.hidden{display:none}
+.muted{color:#5b6b7a;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.price-card{border:1px solid #dfe6ec;border-radius:12px;padding:14px;background:#fbfcfe}
+.price-card b{color:#0B2B4A;font-size:16px}
+.price-card .val{font-size:22px;font-weight:800;margin:4px 0}
+.up{color:#1b7a3d}.down{color:#b3261e}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700}
+.badge.up{background:#e2f3e8;color:#1b7a3d}.badge.down{background:#fbe4e2;color:#b3261e}
+.badge.warn{background:#fff3cd;color:#6d5700}
+.err{background:#fbe4e2;border:1px solid #e0a19c;color:#7a1a14;border-radius:10px;padding:12px;margin-top:12px}
+.ok{background:#e2f3e8;border:1px solid #9fd0ae;color:#14532d;border-radius:10px;padding:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{border:1px solid #dfe6ec;padding:9px 10px;text-align:right}
+th{background:#0B2B4A;color:#fff}
+tr:nth-child(even){background:#f6f8fa}
+.alert-item{border:1px solid #dfe6ec;border-radius:10px;padding:12px 14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.alert-item.triggered{border-color:#1b7a3d;background:#eef7f0}
+canvas{width:100%;height:260px;background:#fbfcfe;border:1px solid #dfe6ec;border-radius:10px;margin-top:10px}
+footer{text-align:center;color:#5b6b7a;font-size:13px;padding:18px}
+.links a{display:inline-block;background:#eef3f7;border:1px solid #0B2B4A;color:#0B2B4A;border-radius:8px;padding:9px 14px;margin:5px 5px 5px 0;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>محلل الأسواق</h1>
-<p>تابع الذهب والدولار واليورو والبيتكوين: اكتب ما تتابعه وسيعرض لك تحليلاً وإشارة وتوصية، مع تنبيه سعري يمكنك تسجيله.</p>
-<div class="note">ملاحظة صريحة: الأسعار هنا تقديرية وليست لحظية من البورصة؛ راجع السعر الحي من مصدر رسمي قبل أي قرار شراء أو بيع.</div>
-<textarea id="inp" rows="4" placeholder="مثال: سعر الذهب عيار 21 والدولار مقابل الجنيه"></textarea>
-<button onclick="run()"> حلّل السوق</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span class="brand">📈 محلل الأسواق</span><span>بوت رقم 2</span></div>
+<header class="hero">
+<h1>📈 محلل الأسواق</h1>
+<p>أسعار حية للعملات الرقمية والعملات الأجنبية مقابل الجنيه، وحاسبة ذهب مصر، ورسم بياني، وتنبيهات سعرية، وملخص يومي — كل رقم معروض هنا يأتي من مصدر عام مجاني أو يُحسب من رقم تدخله بنفسك.</p>
+</header>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> الأسعار الحية تُجلب من واجهات مجانية عامة (CoinGecko للعملات الرقمية، وopen.er-api.com للعملات). إن فشل الاتصال بأي مصدر ستظهر رسالة خطأ واضحة ولن يُعرض رقم مخترع. أسعار الذهب في مصر <b>لا تتوفر عبر واجهة مجانية موثوقة بدون مفتاح</b> — لذلك حاسبة الذهب تعمل من سعر عيار 24 الذي تدخله أنت من مصدر موثوق (صائغ أو موقع أسعار ذهب). هذه الأداة للمتابعة والتعليم وليست توصية شراء أو بيع.</div>
+
+<div class="container">
+<div class="tabs">
+<button class="active" onclick="showTab('live',this)">💹 الأسعار الحية</button>
+<button onclick="showTab('gold',this)">🪙 حاسبة الذهب</button>
+<button onclick="showTab('alerts',this)">🔔 التنبيهات <span id="alertCount"></span></button>
+<button onclick="showTab('summary',this)">📰 الملخص اليومي</button>
+</div>
+
+<div id="tab-live" class="tab">
+<div class="card">
+<h2>💹 الأسعار الحية الآن</h2>
+<p class="muted">المصادر: <b>CoinGecko</b> (بيتكوين، إيثيريوم، سولانا) و<b>open.er-api.com</b> (الدولار مقابل الجنيه والعملات). التحديث التلقائي كل 5 دقائق.</p>
+<p><b>آخر تحديث:</b> <span id="lastUpd">— لم يتم التحديث بعد —</span></p>
+<button class="btn gold" onclick="refreshAll(true)">↻ حدّث الأسعار الآن</button>
+<button class="btn ghost" onclick="toggleAuto()">⏱️ التحديث التلقائي: <span id="autoState">مفعّل</span></button>
+<div id="fetchStatus"></div>
+<div class="grid" id="priceGrid"><p class="muted">جارٍ جلب الأسعار...</p></div>
+</div>
+<div class="card">
+<h2>📊 الرسم البياني — آخر 7 أيام</h2>
+<label>اختر العملة للرسم</label>
+<select id="chartCoin" onchange="drawChart()">
+<option value="bitcoin">بيتكوين BTC</option>
+<option value="ethereum">إيثيريوم ETH</option>
+<option value="solana">سولانا SOL</option>
+</select>
+<canvas id="chart" width="900" height="260"></canvas>
+<p class="muted" id="chartNote">يُرسم من بيانات CoinGecko العامة (أسعار الإغلاق بالساعة تقريباً). إن فشل الجلب سيظهر تنبيه هنا بدلاً من رسم وهمي.</p>
+<div class="links">
+<a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko — تحقق من السعر</a>
+<a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener">ExchangeRate-API — أسعار العملات</a>
+<a href="https://goldprice.org/" target="_blank" rel="noopener">GoldPrice.org — سعر الذهب العالمي</a>
+</div>
+</div>
+</div>
+
+<div id="tab-gold" class="tab hidden">
+<div class="card">
+<h2>🪙 حاسبة ذهب مصر — من سعر عيار 24</h2>
+<p class="muted">أدخل سعر جرام الذهب <b>عيار 24</b> بالجنيه من مصدر موثوق (صائغك أو موقع أسعار ذهب مصري)، وستُحسب باقي الأعيرة تلقائياً بالنِّسَب المعيارية للذهب الخالص. سعر الذهب الحي في مصر غير متاح عبر واجهة مجانية موثوقة، لذا لا تعرض هذه الصفحة سعر ذهب «حياً» من عندها.</p>
+<div class="row">
+<div><label>سعر جرام عيار 24 (ج.م)</label><input type="number" id="g24" min="0" step="1" placeholder="مثال: 5400" oninput="calcGold()"></div>
+<div><label>المصنعية للجرام (ج.م) — اختياري</label><input type="number" id="gWork" min="0" step="1" value="150" oninput="calcGold()"></div>
+</div>
+<div class="row">
+<div><label>الوزن بالجرام</label><input type="number" id="gWeight" min="0" step="0.1" value="1" oninput="calcGold()"></div>
+<div><label>العيار المطلوب حسابه</label>
+<select id="gKarat" onchange="calcGold()">
+<option value="21">عيار 21 (الأكثر تداولاً في مصر)</option>
+<option value="18">عيار 18</option>
+<option value="22">عيار 22</option>
+<option value="24">عيار 24</option>
+</select></div>
+</div>
+<button class="btn gold" onclick="calcGold()">🧮 احسب</button>
+<div id="goldOut" style="margin-top:14px"></div>
+<h3>💡 كيف تُحسب الأعيرة؟</h3>
+<table>
+<tr><th>العيار</th><th>نسبة الذهب الخالص</th><th>المعادلة</th></tr>
+<tr><td>24</td><td>100%</td><td>السعر المدخل نفسه</td></tr>
+<tr><td>22</td><td>91.6%</td><td>سعر 24 × 22 ÷ 24</td></tr>
+<tr><td>21</td><td>87.5%</td><td>سعر 24 × 21 ÷ 24</td></tr>
+<tr><td>18</td><td>75%</td><td>سعر 24 × 18 ÷ 24</td></tr>
+</table>
+<p class="muted">المصنعية والضريبة/الدمغة تختلف من صائغ لآخر ومن محافظة لأخرى — اسأل صائغك عن مصنعية القطعة قبل الشراء، فهي ليست ثابتة.</p>
+</div>
+</div>
+
+<div id="tab-alerts" class="tab hidden">
+<div class="card">
+<h2>🔔 التنبيهات السعرية</h2>
+<p class="muted">أضف تنبيهاً: عندما يصل السعر الحي إلى هدفك أثناء فتح الصفحة (أو عند التحديث) سيظهر التنبيه كمُفعَّل. التنبيهات محفوظة على جهازك فقط، ولا تعمل في الخلفية عندما تكون الصفحة مغلقة.</p>
+<div class="row">
+<div><label>الأصل</label>
+<select id="alAsset">
+<option value="bitcoin">بيتكوين BTC (دولار)</option>
+<option value="ethereum">إيثيريوم ETH (دولار)</option>
+<option value="solana">سولانا SOL (دولار)</option>
+<option value="USD_EGP">دولار / جنيه مصري</option>
+<option value="EUR_EGP">يورو / جنيه مصري (محسوب من الدولار)</option>
+</select></div>
+<div><label>الشرط</label>
+<select id="alCond"><option value="above">يرتفع إلى أو فوق</option><option value="below">ينخفض إلى أو تحت</option></select></div>
+</div>
+<label>السعر المستهدف</label>
+<input type="number" id="alTarget" step="0.01" placeholder="مثال: 50000">
+<button class="btn gold" onclick="addAlert()">➕ أضف التنبيه</button>
+<div id="alertList" style="margin-top:14px"></div>
+</div>
+</div>
+
+<div id="tab-summary" class="tab hidden">
+<div class="card">
+<h2>📰 الملخص اليومي للسوق</h2>
+<p class="muted">يُبنى هذا الملخص تلقائياً من آخر أسعار تم جلبها فعلاً — إن لم تُجلب الأسعار بعد، سيطلب منك التحديث أولاً. لا يحتوي على أي رقم غير مصدره جلب حي.</p>
+<button class="btn gold" onclick="buildSummary()">📰 أنشئ الملخص اليومي</button>
+<div id="summaryOut" style="margin-top:14px"><p class="muted">اضغط «أنشئ الملخص اليومي» بعد تحديث الأسعار.</p></div>
+</div>
+<div class="card">
+<h2>🧠 قراءة سريعة (قواعد عامة — ليست توصية)</h2>
+<ul style="padding-right:20px">
+<li>تغيّر يومي أكبر من 5% في عملة رقمية يُعد تقلباً حاداً — راجع الأخبار قبل أي قرار.</li>
+<li>سعر الدولار مقابل الجنيه يتأثر بقرارات البنك المركزي وسعر الفائدة — تابع البيانات الرسمية.</li>
+<li>الذهب عادةً يتحرك عكس الدولار عالمياً، لكن سعره في مصر يتأثر أيضاً بسعر الصرف المحلي.</li>
+<li>لا تستثمر مبلغاً تحتاجه قريباً في أصول متقلبة، ووزّع مخاطرك.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<footer>محلل الأسواق — بوت رقم 2 • البيانات من CoinGecko وopen.er-api.com • ليست توصية استثمارية.</footer>
+
 <script>
-const KEY='bot_mhll-l-swq';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='analysis';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+const LS_ALERTS='mhll_swq_alerts_v1', LS_LAST='mhll_swq_last_v1';
+let state={crypto:null,fx:null,fxDate:null,chartData:null,auto:true,autoTimer:null};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(n,d){if(n==null||isNaN(n))return '—';return Number(n).toLocaleString('en-US',{minimumFractionDigits:(d==null?2:d),maximumFractionDigits:(d==null?2:d)})}
+function showTab(name,btn){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));
+ $('tab-'+name).classList.remove('hidden');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ if(name==='alerts') renderAlerts();
+ if(name==='summary') buildSummary();
 }
-load();
+async function fetchJSON(url,timeoutMs){
+ const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),timeoutMs||12000);
+ try{const r=await fetch(url,{signal:ctrl.signal}); clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json();}
+ catch(e){clearTimeout(t); throw e;}
+}
+async function refreshAll(manual){
+ const errs=[];
+ try{
+  const cg=await fetchJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd,egp&include_24hr_change=true');
+  state.crypto=cg;
+ }catch(e){errs.push('CoinGecko (العملات الرقمية): تعذّر الجلب — '+e.message)}
+ try{
+  const fx=await fetchJSON('https://open.er-api.com/v6/latest/USD');
+  if(fx&&fx.result==='success'){state.fx=fx.rates; state.fxDate=fx.time_last_update_utc||'';}
+  else throw new Error('رد غير متوقع من المصدر');
+ }catch(e){errs.push('open.er-api.com (العملات مقابل الدولار): تعذّر الجلب — '+e.message)}
+ const now=new Date();
+ $('lastUpd').textContent=now.toLocaleString('ar-EG')+(state.fxDate?' — تحديث المصدر: '+state.fxDate:'');
+ $('fetchStatus').innerHTML=errs.length
+  ?'<div class="err">⚠️ لم تكتمل كل المصادر:<br>'+errs.map(esc).join('<br>')+'<br>الأرقام الظاهرة أدناه — إن وجدت — هي من آخر جلب ناجح، وستظهر «—» بدل أي رقم لم يُجلب.</div>'
+  :'<div class="ok">✅ تم جلب كل الأسعار بنجاح من المصادر العامة.</div>';
+ renderPrices(); checkAlerts(); drawChart();
+ try{localStorage.setItem(LS_LAST,JSON.stringify({at:now.toISOString(),crypto:state.crypto,fx:state.fx}))}catch(e){}
+}
+function renderPrices(){
+ const c=state.crypto, fx=state.fx; let h='';
+ const cards=[];
+ if(c){
+  [['bitcoin','بيتكوين','BTC'],['ethereum','إيثيريوم','ETH'],['solana','سولانا','SOL']].forEach(([id,name,sym])=>{
+   const d=c[id]; if(!d) return;
+   const ch=d.usd_24h_change, cls=ch>=0?'up':'down', arrow=ch>=0?'▲':'▼';
+   cards.push('<div class="price-card"><b>'+name+' ('+sym+')</b><div class="val">$'+fmt(d.usd)+'</div><div>'+(d.egp?'≈ '+fmt(d.egp,0)+' ج.م':'')+'</div><span class="badge '+cls+'">'+arrow+' '+fmt(Math.abs(ch))+'% خلال 24 ساعة</span></div>');
+  });
+ }
+ if(fx){
+  const egp=fx.EGP, eur=fx.EUR, sar=fx.SAR, gbp=fx.GBP;
+  const eurEgp=egp&&eur?(egp/eur):null, sarEgp=egp&&sar?(egp/sar):null, gbpEgp=egp&&gbp?(egp/gbp):null;
+  cards.push('<div class="price-card"><b>دولار أمريكي / جنيه</b><div class="val">'+fmt(egp)+' ج.م</div><div class="muted">1 USD = '+fmt(egp)+' EGP</div><span class="badge warn">مصدر: open.er-api.com</span></div>');
+  if(eurEgp) cards.push('<div class="price-card"><b>يورو / جنيه</b><div class="val">'+fmt(eurEgp)+' ج.م</div><div class="muted">محسوب: USD/EGP ÷ USD/EUR</div></div>');
+  if(sarEgp) cards.push('<div class="price-card"><b>ريال سعودي / جنيه</b><div class="val">'+fmt(sarEgp)+' ج.م</div><div class="muted">محسوب: USD/EGP ÷ USD/SAR</div></div>');
+  if(gbpEgp) cards.push('<div class="price-card"><b>جنيه إسترليني / جنيه</b><div class="val">'+fmt(gbpEgp)+' ج.م</div><div class="muted">محسوب: USD/EGP ÷ USD/GBP</div></div>');
+ }
+ $('priceGrid').innerHTML=cards.length?cards.join(''):'<p class="muted">لم تُجلب أي أسعار بعد — تحقق من اتصال الإنترنت واضغط «حدّث الأسعار الآن». لن تُعرض أرقام مخترعة.</p>';
+}
+async function drawChart(){
+ const coin=$('chartCoin').value;
+ const cv=$('chart'); const ctx=cv.getContext('2d');
+ ctx.clearRect(0,0,cv.width,cv.height);
+ try{
+  const data=await fetchJSON('https://api.coingecko.com/api/v3/coins/'+coin+'/market_chart?vs_currency=usd&days=7');
+  const pts=(data.prices||[]).filter((_,i)=>i%6===0);
+  if(pts.length<2) throw new Error('بيانات غير كافية');
+  state.chartData={coin,pts};
+  const vals=pts.map(p=>p[1]); const min=Math.min(...vals), max=Math.max(...vals);
+  const pad=30, W=cv.width, H=cv.height;
+  ctx.strokeStyle='#dfe6ec'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=pad+(H-2*pad)*i/4; ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-pad,y); ctx.stroke();
+   ctx.fillStyle='#5b6b7a'; ctx.font='12px Tahoma'; ctx.fillText('$'+fmt(max-(max-min)*i/4,0),4,y+4);}
+  ctx.strokeStyle='#0B2B4A'; ctx.lineWidth=2.5; ctx.beginPath();
+  pts.forEach((p,i)=>{const x=pad+(W-2*pad)*i/(pts.length-1); const y=pad+(H-2*pad)*(1-(p[1]-min)/(max-min||1)); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();
+  ctx.fillStyle='#C9A227'; pts.forEach((p,i)=>{const x=pad+(W-2*pad)*i/(pts.length-1); const y=pad+(H-2*pad)*(1-(p[1]-min)/(max-min||1)); ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill();});
+  const first=vals[0], last=vals[vals.length-1], chg=(last-first)/first*100;
+  $('chartNote').textContent='آخر 7 أيام — '+coin+': من $'+fmt(first)+' إلى $'+fmt(last)+' ('+(chg>=0?'+':'')+fmt(chg)+'% ). المصدر: CoinGecko.';
+ }catch(e){
+  ctx.fillStyle='#7a1a14'; ctx.font='16px Tahoma';
+  ctx.fillText('تعذّر رسم المخطط: فشل جلب بيانات CoinGecko ('+e.message+')',20,130);
+  $('chartNote').textContent='تعذّر رسم المخطط — فشل جلب بيانات CoinGecko. أعد المحاولة لاحقاً؛ لن يُرسم مخطط وهمي.';
+ }
+}
+function calcGold(){
+ const p24=parseFloat($('g24').value), work=parseFloat($('gWork').value)||0, w=parseFloat($('gWeight').value)||1;
+ const karat=parseInt($('gKarat').value);
+ if(!p24||p24<=0){$('goldOut').innerHTML='<p class="muted">أدخل سعر جرام عيار 24 أولاً ليُحسب باقي الأعيرة.</p>';return;}
+ const price=k=>p24*k/24;
+ const rows=[24,22,21,18].map(k=>'<tr><td>عيار '+k+'</td><td>'+fmt(price(k))+' ج.م</td><td>'+fmt(price(k)+work)+' ج.م</td><td>'+fmt((price(k)+work)*w)+' ج.م</td></tr>').join('');
+ $('goldOut').innerHTML='<table><tr><th>العيار</th><th>سعر الجرام (بدون مصنعية)</th><th>سعر الجرام (مع مصنعية '+fmt(work,0)+' ج.م)</th><th>الإجمالي لوزن '+w+' جرام (مع المصنعية)</th></tr>'+rows+'</table>'
+ +'<p style="margin-top:10px"><b>سعر جرام عيار '+karat+' (مع المصنعية): '+fmt(price(karat)+work)+' ج.م</b> — والإجمالي لوزن '+w+' جرام: <b>'+fmt((price(karat)+work)*w)+' ج.م</b></p>'
+ +'<p class="muted">كل الأرقام محسوبة من سعر عيار 24 الذي أدخلته ('+fmt(p24)+' ج.م). إن كان السعر المدخل قديماً فالنتائج قديمة مثله — تحقق من السعر الحالي من صائغ أو موقع ذهب موثوق قبل الشراء.</p>';
+}
+function getAlerts(){try{return JSON.parse(localStorage.getItem(LS_ALERTS)||'[]')}catch(e){return[]}}
+function setAlerts(a){try{localStorage.setItem(LS_ALERTS,JSON.stringify(a))}catch(e){} renderAlerts();}
+function assetLabel(a){return {'bitcoin':'بيتكوين BTC','ethereum':'إيثيريوم ETH','solana':'سولانا SOL','USD_EGP':'دولار/جنيه','EUR_EGP':'يورو/جنيه'}[a]||a}
+function currentPrice(a){
+ if(a==='USD_EGP') return state.fx?state.fx.EGP:null;
+ if(a==='EUR_EGP') return state.fx&&state.fx.EGP&&state.fx.EUR?state.fx.EGP/state.fx.EUR:null;
+ return state.crypto&&state.crypto[a]?state.crypto[a].usd:null;
+}
+function addAlert(){
+ const asset=$('alAsset').value, cond=$('alCond').value, target=parseFloat($('alTarget').value);
+ if(!target||target<=0){alert('أدخل سعراً مستهدفاً صحيحاً');return;}
+ const a=getAlerts(); a.unshift({id:Date.now(),asset,cond,target,created:new Date().toISOString(),hit:false});
+ setAlerts(a); $('alTarget').value=''; checkAlerts(); alert('✅ تمت إضافة التنبيه.');
+}
+function deleteAlert(id){setAlerts(getAlerts().filter(a=>a.id!==id));}
+function checkAlerts(){
+ const a=getAlerts(); let changed=false;
+ a.forEach(al=>{const p=currentPrice(al.asset);
+  if(p!=null&&!al.hit){ if((al.cond==='above'&&p>=al.target)||(al.cond==='below'&&p<=al.target)){al.hit=true; changed=true;} }});
+ if(changed) setAlerts(a); else renderAlerts();
+}
+function renderAlerts(){
+ const a=getAlerts();
+ $('alertCount').textContent=a.length?'('+a.length+')':'';
+ $('alertList').innerHTML=a.length?a.map(al=>{
+  const p=currentPrice(al.asset);
+  return '<div class="alert-item '+(al.hit?'triggered':'')+'"><div><b>'+esc(assetLabel(al.asset))+'</b> — '+(al.cond==='above'?'يرتفع إلى أو فوق':'ينخفض إلى أو تحت')+' <b>'+fmt(al.target)+'</b>'+(p!=null?'<br><span class="muted">السعر الحالي: '+fmt(p)+'</span>':'<br><span class="muted">السعر الحالي: غير متاح بعد — حدّث الأسعار</span>')+(al.hit?'<br><span class="badge up">🔔 تحقق التنبيه!</span>':'')+'</div><button class="btn small danger" onclick="deleteAlert('+al.id+')">حذف</button></div>';
+ }).join(''):'<p class="muted">لا توجد تنبيهات بعد.</p>';
+}
+function buildSummary(){
+ const out=$('summaryOut');
+ if(!state.crypto&&!state.fx){out.innerHTML='<p class="muted">لا توجد بيانات حية بعد — اضغط «حدّث الأسعار الآن» في تبويب الأسعار الحية أولاً.</p>';return;}
+ const d=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ let h='<h3>ملخص '+d+'</h3><ul style="padding-right:20px">';
+ if(state.crypto){['bitcoin','ethereum','solana'].forEach(id=>{const x=state.crypto[id]; if(!x)return;
+  h+='<li><b>'+esc(assetLabel(id))+':</b> $'+fmt(x.usd)+' — تغيّر 24 ساعة '+(x.usd_24h_change>=0?'ارتفاع':'انخفاض')+' '+fmt(Math.abs(x.usd_24h_change))+'%.</li>';});}
+ if(state.fx){h+='<li><b>الدولار مقابل الجنيه:</b> '+fmt(state.fx.EGP)+' ج.م للدولار.</li>';
+  if(state.fx.EUR) h+='<li><b>اليورو مقابل الجنيه (محسوب):</b> '+fmt(state.fx.EGP/state.fx.EUR)+' ج.م.</li>';
+  if(state.fx.SAR) h+='<li><b>الريال السعودي مقابل الجنيه (محسوب):</b> '+fmt(state.fx.EGP/state.fx.SAR)+' ج.م.</li>';}
+ h+='</ul><p class="muted">الملخص مبني فقط من الأرقام التي جُلبت أعلاه. الذهب: استخدم حاسبة الذهب بسعر عيار 24 الحالي من مصدر موثوق. هذا ملخص معلوماتي وليس توصية استثمارية.</p>';
+ out.innerHTML=h;
+}
+function toggleAuto(){
+ state.auto=!state.auto; $('autoState').textContent=state.auto?'مفعّل':'متوقف';
+ if(state.auto){state.autoTimer=setInterval(()=>refreshAll(false),300000);} else {clearInterval(state.autoTimer);}
+}
+state.autoTimer=setInterval(()=>refreshAll(false),300000);
+try{const last=JSON.parse(localStorage.getItem(LS_LAST)||'null'); if(last&&last.crypto){state.crypto=last.crypto; state.fx=last.fx; renderPrices(); $('lastUpd').textContent='آخر جلب محفوظ: '+new Date(last.at).toLocaleString('ar-EG')+' — سيتم التحديث الآن.';}}catch(e){}
+renderAlerts(); refreshAll(false);
 </script>
 </body>
 </html>

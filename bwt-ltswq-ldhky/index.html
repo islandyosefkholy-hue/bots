@@ -2,46 +2,504 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت التسوق الذكي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوت التسوق الذكي — ابحث وقارن الأسعار بنفسك</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+:root{--navy:#0B2B4A;--navy2:#123a5e;--gold:#C9A227;--gold2:#e3c766;--bg:#f4f6f8;--card:#ffffff;--text:#1c2733;--muted:#5b6b7a;--line:#e2e8ee;--green:#1e7d4f;--green-bg:#e6f4ec;--red:#b3261e;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.topbar{background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar a{color:var(--gold2);text-decoration:none;font-weight:700}
+.topbar a:hover{text-decoration:underline}
+.topbar .brand{font-weight:700}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;text-align:center;padding:34px 18px 28px;border-bottom:4px solid var(--gold)}
+header h1{font-size:30px;margin-bottom:6px}
+header p{color:#d7e3ee;max-width:720px;margin:0 auto}
+header .badge{display:inline-block;margin-top:12px;background:var(--gold);color:var(--navy);font-weight:800;padding:4px 14px;border-radius:999px;font-size:13px}
+main{max-width:960px;margin:24px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(11,43,74,.06)}
+.card h2{color:var(--navy);font-size:20px;margin-bottom:6px}
+.card h3{color:var(--navy);font-size:16px;margin:14px 0 8px}
+.card p{color:var(--muted)}
+.note{background:#fff8e1;border:1px solid #f0d98c;border-right:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin:12px 0;color:#6b5510;font-size:14px}
+.note b{color:var(--navy)}
+.note.blue{background:#eaf2fa;border-color:#bcd7ef;border-right-color:var(--navy);color:#234a6b}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab-btn:hover{border-color:var(--gold)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+label{display:block;font-weight:700;color:var(--navy);margin:12px 0 6px}
+select,input[type=text],input[type=number],input[type=url]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form-grid .full{grid-column:1/-1}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:none;padding:12px 26px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:14px}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn.small{padding:7px 14px;font-size:14px;margin-top:0}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.store-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.store-link{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:13px 10px;border-radius:10px}
+.store-link:hover{background:var(--navy2)}
+.store-link span{display:block;font-size:12px;font-weight:400;color:#c8d8e6;margin-top:2px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 8px;text-align:right}
+th{background:var(--navy);color:#fff}
+tr.cheapest td{background:var(--green-bg);font-weight:700}
+tr.cheapest td:first-child::after{content:" 🏆 الأرخص";color:var(--green);font-size:13px}
+td a{color:var(--navy);font-weight:700}
+.table-wrap{overflow-x:auto}
+.empty-msg{color:var(--muted);text-align:center;padding:18px}
+.summary-box{background:#eef3f7;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.summary-box b{color:var(--navy)}
+.fav-item,.alert-item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fbfcfe;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.fav-item .info,.alert-item .info{flex:1;min-width:200px}
+.fav-item .name,.alert-item .name{font-weight:800;color:var(--navy)}
+.fav-item .meta,.alert-item .meta{font-size:13px;color:var(--muted)}
+.badge-hit{display:inline-block;background:var(--green-bg);color:var(--green);font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px}
+.badge-wait{display:inline-block;background:#fff8e1;color:#6b5510;font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px}
+.status{margin-top:10px;font-size:14px;font-weight:700}
+.status.ok{color:var(--green)}
+.status.err{color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}header h1{font-size:24px}th,td{font-size:13px;padding:8px 5px}}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت التسوق الذكي</h1>
-<p>اكتب المنتج وميزانيتك، وسيجهز لك معايير مقارنة وأرخص خيار متوقع وقائمة مفضلات وتنبيه سعري.</p>
-<div class="note">ملاحظة صريحة: لا يجلب أسعار المتاجر لحظياً في هذه النسخة؛ قارن السعر النهائي في المتجر قبل الشراء.</div>
-<textarea id="inp" rows="4" placeholder="مثال: لابتوب للعمل بميزانية 30 ألف"></textarea>
-<button onclick="run()"> ابحث وقارن</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<div class="topbar">
+  <a href="../index.html">← كل البوتات</a>
+  <span class="brand">بوت التسوق الذكي</span>
+</div>
+<header>
+  <h1>🛒 بوت التسوق الذكي</h1>
+  <p>ابحث عن أي منتج في المتاجر المصرية، قارن العروض التي تجدها بنفسك، واحفظ مفضلاتك وتنبيهات الأسعار.</p>
+  <span class="badge">بوت رقم 8 — تسوق ذكي</span>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="search">🔍 البحث</button>
+    <button class="tab-btn" data-tab="compare">⚖️ مقارنة العروض <span id="compareCount"></span></button>
+    <button class="tab-btn" data-tab="favorites">⭐ المفضلة <span id="favCount"></span></button>
+    <button class="tab-btn" data-tab="alerts">🔔 تنبيهات الأسعار <span id="alertCount"></span></button>
+  </div>
+
+  <!-- ===== البحث ===== -->
+  <section class="tab-panel active" id="tab-search">
+    <div class="card">
+      <h2>🔍 ابحث عن منتج</h2>
+      <p>اكتب اسم المنتج والفئة والحد الأقصى للسعر، وسيفتح لك البوت نتائج البحث الحقيقية في المتاجر — الأسعار تُعرض في المتجر نفسه.</p>
+      <div class="note">⚠️ <b>ملاحظة صادقة:</b> هذا البوت لا يجلب أسعارًا حية من المتاجر، ولا يعرض أي سعر لم يكتبه المستخدم بنفسه. كل الأسعار هنا إما من إدخالك أنت في جدول المقارنة، أو تظهر لك مباشرة داخل موقع المتجر بعد الضغط على رابط البحث. قارن دائمًا السعر النهائي (شامل الشحن) في المتجر قبل الشراء.</div>
+
+      <div class="form-grid">
+        <div class="full">
+          <label for="productName">اسم المنتج *</label>
+          <input type="text" id="productName" placeholder="مثال: سماعات بلوتوث، لابتوب لينوفو، حذاء رياضي…">
+        </div>
+        <div>
+          <label for="category">الفئة</label>
+          <select id="category">
+            <option value="">كل الفئات</option>
+            <option>إلكترونيات</option>
+            <option>موبايلات وتابلت</option>
+            <option>أجهزة منزلية</option>
+            <option>أزياء</option>
+            <option>صحة وجمال</option>
+            <option>رياضة ولياقة</option>
+            <option>ألعاب وأطفال</option>
+            <option>سيارات</option>
+            <option>كتب وقرطاسية</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div>
+          <label for="maxPrice">الحد الأقصى للسعر (جنيه مصري)</label>
+          <input type="number" id="maxPrice" min="0" placeholder="مثال: 5000">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn gold" id="searchBtn">🔍 ابحث في المتاجر</button>
+        <button class="btn ghost" id="saveSearchBtn">💾 احفظ هذا البحث</button>
+      </div>
+      <div class="status" id="searchStatus"></div>
+
+      <div id="storeResults" style="display:none">
+        <h3>نتائج البحث — اضغط أي متجر لعرض الأسعار الحقيقية</h3>
+        <div class="store-links" id="storeLinks"></div>
+        <div class="note blue">💡 <b>كيف تقارن؟</b> افتح كل متجر، انسخ سعر المنتج الذي يعجبك (شامل الشحن)، ثم أضفه في تبويب «مقارنة العروض». البوت سيحدد الأرخص تلقائيًا.</div>
+        <div class="summary-box" id="searchSummary"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🕘 عمليات بحث محفوظة</h2>
+      <p>عمليات البحث التي حفظتها — اضغط أي واحدة لإعادة فتح نتائجها.</p>
+      <div id="savedSearches"></div>
+    </div>
+  </section>
+
+  <!-- ===== المقارنة ===== -->
+  <section class="tab-panel" id="tab-compare">
+    <div class="card">
+      <h2>⚖️ مقارنة العروض</h2>
+      <p>أضف العروض التي وجدتها بنفسك في المتاجر (المتجر، السعر، الرابط). الأرخص يظهر مميزًا تلقائيًا. لا توجد أسعار معروضة هنا إلا ما أدخلته أنت.</p>
+      <div class="note">💡 كل الأسعار في هذا الجدول من إدخالك أنت بعد زيارة المتجر — البوت لا يجلب أي سعر من الإنترنت.</div>
+
+      <h3>➕ إضافة عرض جديد</h3>
+      <div class="form-grid">
+        <div>
+          <label for="offerProduct">اسم المنتج *</label>
+          <input type="text" id="offerProduct" placeholder="مثال: سماعات بلوتوث X">
+        </div>
+        <div>
+          <label for="offerStore">المتجر *</label>
+          <select id="offerStore">
+            <option>أمازون مصر</option>
+            <option>جوميا</option>
+            <option>نون</option>
+            <option>متجر آخر</option>
+          </select>
+        </div>
+        <div>
+          <label for="offerPrice">السعر (جنيه مصري) *</label>
+          <input type="number" id="offerPrice" min="0" step="0.01" placeholder="مثال: 1450">
+        </div>
+        <div>
+          <label for="offerShipping">الشحن (جنيه) — اختياري</label>
+          <input type="number" id="offerShipping" min="0" step="0.01" placeholder="0 إن كان مجانيًا">
+        </div>
+        <div class="full">
+          <label for="offerLink">رابط المنتج في المتجر — اختياري</label>
+          <input type="url" id="offerLink" placeholder="https://…">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="addOfferBtn">➕ أضف العرض</button>
+      </div>
+      <div class="status" id="offerStatus"></div>
+
+      <h3>جدول العروض</h3>
+      <div class="table-wrap">
+        <table id="offersTable">
+          <thead><tr><th>المنتج</th><th>المتجر</th><th>السعر</th><th>الشحن</th><th>الإجمالي</th><th>الرابط</th><th>حذف</th></tr></thead>
+          <tbody id="offersBody"></tbody>
+        </table>
+      </div>
+      <div class="summary-box" id="compareSummary"></div>
+      <div class="btn-row">
+        <button class="btn danger" id="clearOffersBtn">🗑️ مسح كل العروض</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== المفضلة ===== -->
+  <section class="tab-panel" id="tab-favorites">
+    <div class="card">
+      <h2>⭐ قائمة المفضلة</h2>
+      <p>احفظ المنتجات التي أعجبتك لتعود إليها لاحقًا. المفضلة محفوظة على جهازك فقط.</p>
+      <div class="form-grid">
+        <div>
+          <label for="favName">اسم المنتج *</label>
+          <input type="text" id="favName" placeholder="مثال: لابتوب لينوفو IdeaPad">
+        </div>
+        <div>
+          <label for="favPrice">أفضل سعر وجدته (جنيه) — اختياري</label>
+          <input type="number" id="favPrice" min="0" step="0.01" placeholder="مثال: 28500">
+        </div>
+        <div class="full">
+          <label for="favLink">رابط المنتج — اختياري</label>
+          <input type="url" id="favLink" placeholder="https://…">
+        </div>
+        <div class="full">
+          <label for="favNote">ملاحظة — اختياري</label>
+          <input type="text" id="favNote" placeholder="مثال: انتظر عرض الجمعة البيضاء">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn gold" id="addFavBtn">⭐ أضف إلى المفضلة</button>
+      </div>
+      <div class="status" id="favStatus"></div>
+      <div id="favList" style="margin-top:16px"></div>
+    </div>
+  </section>
+
+  <!-- ===== التنبيهات ===== -->
+  <section class="tab-panel" id="tab-alerts">
+    <div class="card">
+      <h2>🔔 تنبيهات الأسعار</h2>
+      <p>حدّد السعر المستهدف لمنتج، وسنخبرك عند فحصك اليدوي إن وصل إليه السعر أو نزل عنه.</p>
+      <div class="note">⚠️ <b>ملاحظة صادقة — فحص يدوي:</b> هذه الصفحة ثابتة ولا تعمل في الخلفية ولا تراقب المتاجر تلقائيًا. التنبيه يعمل هكذا: تحفظ السعر المستهدف، وعندما تعيد فتح الصفحة وتدخل السعر الحالي الذي وجدته في المتجر، يخبرك البوت فورًا إن كان السعر وصل إلى هدفك أو أقل منه. لا توجد إشعارات تلقائية.</div>
+      <div class="note blue">🔄 <b>تحديث يومي:</b> الأسعار تتغير كل يوم. أعد فحص سعر المنتج في المتجر مرة كل يوم (أو قبل الشراء مباشرة) وأدخل السعر الحالي هنا لترى حالة التنبيه.</div>
+
+      <div class="form-grid">
+        <div>
+          <label for="alertProduct">اسم المنتج *</label>
+          <input type="text" id="alertProduct" placeholder="مثال: تلفزيون 55 بوصة">
+        </div>
+        <div>
+          <label for="alertTarget">السعر المستهدف (جنيه) *</label>
+          <input type="number" id="alertTarget" min="0" step="0.01" placeholder="مثال: 12000">
+        </div>
+        <div class="full">
+          <label for="alertLink">رابط المنتج في المتجر — اختياري</label>
+          <input type="url" id="alertLink" placeholder="https://…">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="addAlertBtn">🔔 إنشاء تنبيه</button>
+      </div>
+      <div class="status" id="alertStatus"></div>
+
+      <h3>تنبيهاتي</h3>
+      <div id="alertList" style="margin-top:10px"></div>
+    </div>
+  </section>
+</main>
+
+<footer>بوت التسوق الذكي — الأسعار من إدخالك أو من المتجر مباشرة • لا أسعار وهمية • بياناتك محفوظة على جهازك فقط</footer>
+
 <script>
-const KEY='bot_bwt-ltswq-ldhky';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+(function(){
+"use strict";
+/* ===== أدوات مساعدة ===== */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmt(n){return Number(n).toLocaleString("ar-EG",{maximumFractionDigits:2})+" ج.م";}
+function load(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch(e){return[];}}
+function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function setStatus(el,msg,cls){el.textContent=msg;el.className="status "+(cls||"");}
+function safeUrl(u){if(!u)return "";u=u.trim();if(!/^https?:\/\//i.test(u))u="https://"+u;try{new URL(u);return u;}catch(e){return "";}}
+
+var K={searches:"shop-searches",offers:"shop-offers",favs:"shop-favs",alerts:"shop-alerts"};
+
+/* ===== التبويبات ===== */
+document.querySelectorAll(".tab-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});
+    document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.remove("active");});
+    btn.classList.add("active");
+    $("tab-"+btn.dataset.tab).classList.add("active");
+    if(btn.dataset.tab==="compare")renderOffers();
+    if(btn.dataset.tab==="favorites")renderFavs();
+    if(btn.dataset.tab==="alerts")renderAlerts();
+    if(btn.dataset.tab==="search")renderSavedSearches();
+    updateCounts();
+  });
+});
+
+/* ===== البحث في المتاجر ===== */
+var STORES=[
+ {name:"أمازون مصر",desc:"amazon.eg",build:function(q){return "https://www.amazon.eg/s?k="+encodeURIComponent(q);}},
+ {name:"جوميا",desc:"jumia.com.eg",build:function(q){return "https://www.jumia.com.eg/catalog/?q="+encodeURIComponent(q);}},
+ {name:"نون",desc:"noon.com/egypt",build:function(q){return "https://www.noon.com/egypt-en/search/?q="+encodeURIComponent(q);}},
+ {name:"جوجل للتسوق",desc:"مقارنة عامة",build:function(q){return "https://www.google.com/search?tbm=shop&q="+encodeURIComponent(q);}}
+];
+function doSearch(q,cat,maxPrice,saveIt){
+  if(!q){setStatus($("searchStatus"),"⚠️ اكتب اسم المنتج أولًا.","err");return false;}
+  var query=q+(cat?" "+cat:"");
+  $("storeLinks").innerHTML=STORES.map(function(s){
+    return '<a class="store-link" href="'+s.build(query)+'" target="_blank" rel="noopener">🔎 '+esc(s.name)+'<span>'+esc(s.desc)+' — نتائج «'+esc(q)+'»</span></a>';
+  }).join("");
+  $("searchSummary").innerHTML="<b>بحثك:</b> "+esc(q)
+    +(cat?" • <b>الفئة:</b> "+esc(cat):"")
+    +(maxPrice?" • <b>الحد الأقصى:</b> "+fmt(maxPrice)+" — قارن السعر النهائي في المتجر مع هذا الحد قبل الشراء.":"")
+    +"<br>الروابط أعلاه تفتح نتائج البحث الحقيقية في كل متجر. الأسعار تظهر داخل المتجر نفسه، وليست معروضة هنا.";
+  $("storeResults").style.display="block";
+  setStatus($("searchStatus"),"✅ تم تجهيز روابط البحث — اضغط أي متجر لعرض الأسعار الحقيقية.","ok");
+  if(saveIt){
+    var list=load(K.searches);
+    list.unshift({q:q,cat:cat||"",max:maxPrice||"",time:new Date().toISOString()});
+    list=list.slice(0,20); save(K.searches,list); renderSavedSearches();
+  }
+  return true;
 }
-load();
+$("searchBtn").addEventListener("click",function(){
+  doSearch($("productName").value.trim(),$("category").value,$("maxPrice").value?parseFloat($("maxPrice").value):null,false);
+});
+$("saveSearchBtn").addEventListener("click",function(){
+  var q=$("productName").value.trim();
+  if(doSearch(q,$("category").value,$("maxPrice").value?parseFloat($("maxPrice").value):null,true))
+    setStatus($("searchStatus"),"💾 تم حفظ البحث في قائمتك.","ok");
+});
+function renderSavedSearches(){
+  var list=load(K.searches), box=$("savedSearches");
+  if(!list.length){box.innerHTML='<p class="empty-msg">لا توجد عمليات بحث محفوظة بعد.</p>';return;}
+  box.innerHTML=list.map(function(s,i){
+    var d=new Date(s.time); var when=isNaN(d)?"":d.toLocaleString("ar-EG");
+    return '<div class="fav-item"><div class="info"><div class="name">🔍 '+esc(s.q)+'</div><div class="meta">'
+      +(s.cat?"الفئة: "+esc(s.cat)+" • ":"")+(s.max?"الحد الأقصى: "+fmt(s.max)+" • ":"")+esc(when)
+      +'</div></div><div class="btn-row"><button class="btn small" data-open="'+i+'">فتح النتائج</button>'
+      +'<button class="btn small danger" data-del="'+i+'">حذف</button></div></div>';
+  }).join("");
+  box.querySelectorAll("[data-open]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var s=list[+b.dataset.open]; if(!s)return;
+      $("productName").value=s.q; $("category").value=s.cat||"";
+      $("maxPrice").value=s.max||"";
+      doSearch(s.q,s.cat,s.max?parseFloat(s.max):null,false);
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  box.querySelectorAll("[data-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      list.splice(+b.dataset.del,1); save(K.searches,list); renderSavedSearches();
+    });
+  });
+}
+
+/* ===== مقارنة العروض ===== */
+$("addOfferBtn").addEventListener("click",function(){
+  var product=$("offerProduct").value.trim();
+  var store=$("offerStore").value;
+  var price=parseFloat($("offerPrice").value);
+  var shipping=$("offerShipping").value===""?0:parseFloat($("offerShipping").value);
+  var link=safeUrl($("offerLink").value);
+  if(!product){setStatus($("offerStatus"),"⚠️ اكتب اسم المنتج.","err");return;}
+  if(isNaN(price)||price<0){setStatus($("offerStatus"),"⚠️ اكتب سعرًا صحيحًا (من المتجر).","err");return;}
+  if(isNaN(shipping)||shipping<0)shipping=0;
+  var list=load(K.offers);
+  list.unshift({product:product,store:store,price:price,shipping:shipping,link:link,time:new Date().toISOString()});
+  save(K.offers,list);
+  $("offerProduct").value="";$("offerPrice").value="";$("offerShipping").value="";$("offerLink").value="";
+  setStatus($("offerStatus"),"✅ تمت إضافة العرض.","ok");
+  renderOffers(); updateCounts();
+});
+function renderOffers(){
+  var list=load(K.offers), body=$("offersBody"), sum=$("compareSummary");
+  if(!list.length){
+    body.innerHTML='<tr><td colspan="7" class="empty-msg">لا توجد عروض بعد — أضف أول عرض من متجر بعد زيارته.</td></tr>';
+    sum.innerHTML=""; return;
+  }
+  var minTotal=Math.min.apply(null,list.map(function(o){return o.price+o.shipping;}));
+  body.innerHTML=list.map(function(o,i){
+    var total=o.price+o.shipping;
+    var isCheap=total===minTotal;
+    return '<tr class="'+(isCheap?"cheapest":"")+'"><td>'+esc(o.product)+'</td><td>'+esc(o.store)+'</td><td>'+fmt(o.price)+'</td><td>'+fmt(o.shipping)+'</td><td>'+fmt(total)+'</td><td>'
+      +(o.link?'<a href="'+esc(o.link)+'" target="_blank" rel="noopener">فتح المنتج ↗</a>':"—")
+      +'</td><td><button class="btn small danger" data-del-offer="'+i+'">✕</button></td></tr>';
+  }).join("");
+  var cheapest=list.filter(function(o){return o.price+o.shipping===minTotal;})[0];
+  var maxTotal=Math.max.apply(null,list.map(function(o){return o.price+o.shipping;}));
+  sum.innerHTML="🏆 <b>أرخص عرض:</b> "+esc(cheapest.product)+" من "+esc(cheapest.store)+" بإجمالي "+fmt(minTotal)
+    +(list.length>1?" • الفرق مع أغلى عرض: "+fmt(maxTotal-minTotal)+" — وفّر هذا المبلغ باختيار الأرخص.":"")
+    +"<br>جميع الأسعار أعلاه من إدخالك أنت بعد زيارة المتاجر.";
+  body.querySelectorAll("[data-del-offer]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var l=load(K.offers); l.splice(+b.dataset.delOffer,1); save(K.offers,l); renderOffers(); updateCounts();
+    });
+  });
+}
+$("clearOffersBtn").addEventListener("click",function(){
+  if(!confirm("هل تريد مسح كل العروض؟"))return;
+  save(K.offers,[]); renderOffers(); updateCounts();
+});
+
+/* ===== المفضلة ===== */
+$("addFavBtn").addEventListener("click",function(){
+  var name=$("favName").value.trim();
+  var price=$("favPrice").value===""?null:parseFloat($("favPrice").value);
+  var link=safeUrl($("favLink").value);
+  var note=$("favNote").value.trim();
+  if(!name){setStatus($("favStatus"),"⚠️ اكتب اسم المنتج.","err");return;}
+  if(price!==null&&(isNaN(price)||price<0)){setStatus($("favStatus"),"⚠️ السعر غير صحيح.","err");return;}
+  var list=load(K.favs);
+  list.unshift({name:name,price:price,link:link,note:note,time:new Date().toISOString()});
+  save(K.favs,list);
+  $("favName").value="";$("favPrice").value="";$("favLink").value="";$("favNote").value="";
+  setStatus($("favStatus"),"⭐ تمت الإضافة إلى المفضلة.","ok");
+  renderFavs(); updateCounts();
+});
+function renderFavs(){
+  var list=load(K.favs), box=$("favList");
+  if(!list.length){box.innerHTML='<p class="empty-msg">قائمة المفضلة فارغة — أضف أول منتج يعجبك.</p>';return;}
+  box.innerHTML=list.map(function(f,i){
+    return '<div class="fav-item"><div class="info"><div class="name">⭐ '+esc(f.name)+'</div><div class="meta">'
+      +(f.price!==null&&f.price!==undefined?"أفضل سعر وجدته: "+fmt(f.price)+" • ":"")
+      +(f.note?"ملاحظة: "+esc(f.note)+" • ":"")
+      +(f.link?'<a href="'+esc(f.link)+'" target="_blank" rel="noopener">فتح المنتج ↗</a>':"")
+      +'</div></div><div class="btn-row">'
+      +'<button class="btn small" data-fav-to-alert="'+i+'">🔔 تنبيه سعري</button>'
+      +'<button class="btn small danger" data-del-fav="'+i+'">حذف</button></div></div>';
+  }).join("");
+  box.querySelectorAll("[data-del-fav]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var l=load(K.favs); l.splice(+b.dataset.delFav,1); save(K.favs,l); renderFavs(); updateCounts();
+    });
+  });
+  box.querySelectorAll("[data-fav-to-alert]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var f=list[+b.dataset.favToAlert]; if(!f)return;
+      $("alertProduct").value=f.name;
+      if(f.price!==null&&f.price!==undefined)$("alertTarget").value=f.price;
+      if(f.link)$("alertLink").value=f.link;
+      document.querySelector('[data-tab="alerts"]').click();
+      setStatus($("alertStatus"),"تم تعبئة بيانات «"+f.name+"» — حدّد السعر المستهدف واضغط «إنشاء تنبيه».","ok");
+    });
+  });
+}
+
+/* ===== تنبيهات الأسعار ===== */
+$("addAlertBtn").addEventListener("click",function(){
+  var product=$("alertProduct").value.trim();
+  var target=parseFloat($("alertTarget").value);
+  var link=safeUrl($("alertLink").value);
+  if(!product){setStatus($("alertStatus"),"⚠️ اكتب اسم المنتج.","err");return;}
+  if(isNaN(target)||target<=0){setStatus($("alertStatus"),"⚠️ اكتب سعرًا مستهدفًا صحيحًا.","err");return;}
+  var list=load(K.alerts);
+  list.unshift({product:product,target:target,link:link,lastPrice:null,time:new Date().toISOString()});
+  save(K.alerts,list);
+  $("alertProduct").value="";$("alertTarget").value="";$("alertLink").value="";
+  setStatus($("alertStatus"),"🔔 تم إنشاء التنبيه — أعد فحص السعر في المتجر وأدخله هنا لترى إن وصل إلى هدفك.","ok");
+  renderAlerts(); updateCounts();
+});
+function renderAlerts(){
+  var list=load(K.alerts), box=$("alertList");
+  if(!list.length){box.innerHTML='<p class="empty-msg">لا توجد تنبيهات — أنشئ أول تنبيه سعري لمنتج تتابعه.</p>';return;}
+  box.innerHTML=list.map(function(a,i){
+    var hit=(a.lastPrice!==null&&a.lastPrice!==undefined&&a.lastPrice<=a.target);
+    var badge=hit?'<span class="badge-hit">✅ وصل للهدف!</span>':(a.lastPrice!==null&&a.lastPrice!==undefined?'<span class="badge-wait">⏳ لم يصل بعد — آخر سعر: '+fmt(a.lastPrice)+'</span>':'<span class="badge-wait">⏳ بانتظار أول فحص يدوي</span>');
+    return '<div class="alert-item"><div class="info"><div class="name">🔔 '+esc(a.product)+'</div><div class="meta">السعر المستهدف: '+fmt(a.target)+' • '+badge
+      +(a.link?'<br><a href="'+esc(a.link)+'" target="_blank" rel="noopener">فتح المنتج في المتجر ↗</a>':"")
+      +'</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      +'<input type="number" min="0" step="0.01" placeholder="السعر الحالي في المتجر" id="check-'+i+'" style="max-width:220px;margin:0">'
+      +'<button class="btn small" data-check="'+i+'">فحص الآن</button></div></div>'
+      +'<button class="btn small danger" data-del-alert="'+i+'">حذف</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-check]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=+b.dataset.check;
+      var inp=$("check-"+i);
+      var price=parseFloat(inp.value);
+      if(isNaN(price)||price<0){alert("اكتب السعر الحالي الذي وجدته في المتجر.");return;}
+      var l=load(K.alerts); l[i].lastPrice=price; save(K.alerts,l);
+      renderAlerts();
+      if(price<=l[i].target)alert("🎉 السعر الحالي ("+fmt(price)+") وصل إلى هدفك ("+fmt(l[i].target)+") أو أقل منه — وقت الشراء!");
+      else alert("السعر الحالي ("+fmt(price)+") ما زال أعلى من هدفك ("+fmt(l[i].target)+") بفارق "+fmt(price-l[i].target)+".");
+    });
+  });
+  box.querySelectorAll("[data-del-alert]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var l=load(K.alerts); l.splice(+b.dataset.delAlert,1); save(K.alerts,l); renderAlerts(); updateCounts();
+    });
+  });
+}
+
+/* ===== عدّادات التبويبات + تهيئة ===== */
+function updateCounts(){
+  var o=load(K.offers).length, f=load(K.favs).length, a=load(K.alerts).length;
+  $("compareCount").textContent=o?"("+o+")":"";
+  $("favCount").textContent=f?"("+f+")":"";
+  $("alertCount").textContent=a?"("+a+")":"";
+}
+renderSavedSearches(); renderOffers(); renderFavs(); renderAlerts(); updateCounts();
+})();
 </script>
 </body>
 </html>

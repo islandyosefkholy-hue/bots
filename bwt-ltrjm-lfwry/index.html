@@ -2,46 +2,419 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت الترجمة الفورية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوت الترجمة الفورية — ترجمة نصية وصوتية فورية</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+:root{--navy:#0B2B4A;--navy2:#123a5e;--gold:#C9A227;--gold2:#e3c766;--bg:#f4f6f8;--card:#ffffff;--text:#1c2733;--muted:#5b6b7a;--line:#e2e8ee;--green:#1e7d4f;--red:#b3261e;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.topbar{background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.topbar a{color:var(--gold2);text-decoration:none;font-weight:700}
+.topbar a:hover{text-decoration:underline}
+.topbar .brand{font-weight:700}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;text-align:center;padding:34px 18px 28px;border-bottom:4px solid var(--gold)}
+header h1{font-size:30px;margin-bottom:6px}
+header p{color:#d7e3ee;max-width:720px;margin:0 auto}
+header .badge{display:inline-block;margin-top:12px;background:var(--gold);color:var(--navy);font-weight:800;padding:4px 14px;border-radius:999px;font-size:13px}
+main{max-width:960px;margin:24px auto 60px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(11,43,74,.06)}
+.card h2{color:var(--navy);font-size:20px;margin-bottom:6px}
+.card h3{color:var(--navy);font-size:16px;margin:14px 0 8px}
+.card p{color:var(--muted)}
+.note{background:#fff8e1;border:1px solid #f0d98c;border-right:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin:12px 0;color:#6b5510;font-size:14px}
+.note b{color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab-btn:hover{border-color:var(--gold)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+label{display:block;font-weight:700;color:var(--navy);margin:12px 0 6px}
+select,textarea,input[type=text],input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--text)}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,select:focus,input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.lang-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.swap-btn{background:var(--gold);border:none;color:var(--navy);font-size:22px;font-weight:800;width:52px;height:52px;border-radius:50%;cursor:pointer;margin-bottom:2px}
+.swap-btn:hover{background:var(--gold2)}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:none;padding:12px 26px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:14px}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.result-box{background:#f0f5f9;border:1px solid var(--line);border-radius:10px;padding:16px;min-height:90px;margin-top:14px;white-space:pre-wrap;word-break:break-word;font-size:17px}
+.result-box.empty{color:var(--muted);font-size:15px}
+.status{margin-top:10px;font-size:14px;font-weight:700}
+.status.ok{color:var(--green)}
+.status.err{color:var(--red)}
+.status.busy{color:var(--navy)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#eef3f7;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--gold);background:#fff8e1}
+.history-item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fbfcfe}
+.history-item .meta{font-size:13px;color:var(--muted);margin-bottom:4px}
+.history-item .src{font-weight:700}
+.history-item .dst{color:var(--navy)}
+.history-item button{margin-top:8px}
+.empty-msg{color:var(--muted);text-align:center;padding:18px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:640px){.lang-row{grid-template-columns:1fr;}.swap-btn{transform:rotate(90deg);margin:0 auto}header h1{font-size:24px}}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>بوت الترجمة الفورية</h1>
-<p>اكتب نصاً واختر اللغة، وسيعرض ترجمة جاهزة للنسخ مع بدائل، ويحفظ سجل ترجماتك.</p>
-<div class="note">ملاحظة صريحة: الترجمة هنا مبنية على قواعد وأمثلة جاهزة وقد تحتاج مراجعة؛ ترجمة الصور والصوت تعتمد على جهازك.</div>
-<textarea id="inp" rows="4" placeholder="اكتب النص المراد ترجمته..."></textarea>
-<button onclick="run()"> ترجم</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<div class="topbar">
+  <a href="../index.html">← كل البوتات</a>
+  <span class="brand">بوت الترجمة الفورية</span>
+</div>
+<header>
+  <h1>🌐 بوت الترجمة الفورية</h1>
+  <p>ترجم أي نص بين 20 لغة فورًا، بالكتابة أو بالصوت، مع سجل ترجمات محفوظ على جهازك.</p>
+  <span class="badge">بوت رقم 7 — ترجمة فورية</span>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="translate">📝 الترجمة النصية</button>
+    <button class="tab-btn" data-tab="voice">🎙️ الترجمة الصوتية</button>
+    <button class="tab-btn" data-tab="image">🖼️ ترجمة الصور</button>
+    <button class="tab-btn" data-tab="history">🕘 سجل الترجمات</button>
+  </div>
+
+  <!-- ===== الترجمة النصية ===== -->
+  <section class="tab-panel active" id="tab-translate">
+    <div class="card">
+      <h2>📝 ترجمة نصية فورية</h2>
+      <p>اكتب النص أو الصقه، اختر اللغتين، واضغط «ترجم الآن». الترجمة تتم عبر خدمة MyMemory العامة المجانية.</p>
+      <div class="note">ℹ️ <b>ملاحظة صادقة:</b> الترجمة تتم عبر الإنترنت من خدمة MyMemory المجانية (api.mymemory.translated.net). الخدمة المجانية لها حد يومي للاستخدام، وقد تظهر أحيانًا رسالة خطأ أو ترجمة آلية غير دقيقة — راجع النصوص المهمة قبل الاعتماد عليها.</div>
+
+      <div class="lang-row">
+        <div>
+          <label for="fromLang">من لغة</label>
+          <select id="fromLang"></select>
+        </div>
+        <button class="swap-btn" id="swapBtn" title="تبديل اللغتين">⇄</button>
+        <div>
+          <label for="toLang">إلى لغة</label>
+          <select id="toLang"></select>
+        </div>
+      </div>
+
+      <label for="sourceText">النص الأصلي</label>
+      <textarea id="sourceText" placeholder="اكتب أو الصق النص هنا… مثال: السلام عليكم، كيف حالك اليوم؟"></textarea>
+      <div class="chips" id="quickPhrases"></div>
+
+      <div class="btn-row">
+        <button class="btn" id="translateBtn">🔄 ترجم الآن</button>
+        <button class="btn ghost" id="copyResultBtn">📋 نسخ الترجمة</button>
+        <button class="btn ghost" id="clearBtn">🗑️ مسح</button>
+      </div>
+      <div class="status" id="translateStatus"></div>
+
+      <h3>الترجمة</h3>
+      <div class="result-box empty" id="resultBox">ستظهر الترجمة هنا…</div>
+    </div>
+
+    <div class="card">
+      <h2>💡 عبارات جاهزة للتجربة</h2>
+      <p>اضغط أي عبارة لتجربة الترجمة فورًا:</p>
+      <div class="chips" id="sampleChips"></div>
+    </div>
+  </section>
+
+  <!-- ===== الصوت ===== -->
+  <section class="tab-panel" id="tab-voice">
+    <div class="card">
+      <h2>🎙️ الترجمة الصوتية</h2>
+      <p>تحدث بالميكروفون، وسيحوّل المتصفح كلامك إلى نص، ثم نترجمه فورًا إلى اللغة التي اخترتها.</p>
+      <div class="note" id="voiceSupportNote">جارٍ فحص دعم المتصفح للإدخال الصوتي…</div>
+      <label for="voiceLang">لغة الكلام</label>
+      <select id="voiceLang"></select>
+      <label>النص المسموع</label>
+      <div class="result-box empty" id="voiceTextBox">اضغط «ابدأ التحدث» ثم تكلم بوضوح…</div>
+      <div class="btn-row">
+        <button class="btn gold" id="startVoiceBtn">🎙️ ابدأ التحدث</button>
+        <button class="btn ghost" id="stopVoiceBtn" disabled>⏹️ إيقاف</button>
+        <button class="btn" id="translateVoiceBtn" disabled>🔄 ترجم ما سمعته</button>
+      </div>
+      <div class="status" id="voiceStatus"></div>
+      <h3>ترجمة الكلام</h3>
+      <div class="result-box empty" id="voiceResultBox">ترجمة الكلام ستظهر هنا…</div>
+    </div>
+  </section>
+
+  <!-- ===== الصور ===== -->
+  <section class="tab-panel" id="tab-image">
+    <div class="card">
+      <h2>🖼️ ترجمة نص من صورة</h2>
+      <div class="note">⚠️ <b>ملاحظة صادقة:</b> هذه الصفحة الثابتة لا تحتوي على محرك قراءة نصوص من الصور (OCR)، ولا ترسل صورك لأي خادم. لترجمة نص داخل صورة: انسخ النص من الصورة بنفسك (أو استخدم تطبيق Google Lens / عدسة جوجل لاستخراج النص)، ثم الصقه في تبويب «الترجمة النصية» وترجمه من هناك.</div>
+      <h3>خطوات سريعة</h3>
+      <ol style="padding-right:20px;color:var(--muted)">
+        <li>افتح الصورة في تطبيق «Google Lens» أو «عدسة جوجل» على هاتفك.</li>
+        <li>حدّد النص داخل الصورة وانسخه.</li>
+        <li>الصق النص في تبويب «الترجمة النصية» واضغط «ترجم الآن».</li>
+      </ol>
+      <label for="pastedImageText">أو الصق هنا نصًا منسوخًا من صورة لترجمته مباشرة</label>
+      <textarea id="pastedImageText" placeholder="الصق هنا النص المستخرج من الصورة…"></textarea>
+      <div class="btn-row">
+        <button class="btn" id="translateImageTextBtn">🔄 ترجم هذا النص</button>
+      </div>
+      <div class="status" id="imageStatus"></div>
+      <div class="result-box empty" id="imageResultBox">الترجمة ستظهر هنا…</div>
+    </div>
+  </section>
+
+  <!-- ===== السجل ===== -->
+  <section class="tab-panel" id="tab-history">
+    <div class="card">
+      <h2>🕘 سجل الترجمات</h2>
+      <p>كل ترجمة ناجحة تُحفظ تلقائيًا على جهازك (localStorage) — حتى آخر 50 ترجمة. لا تُرسل ترجماتك لأي مكان آخر.</p>
+      <div class="btn-row">
+        <button class="btn danger" id="clearHistoryBtn">🗑️ مسح السجل كاملًا</button>
+        <button class="btn ghost" id="exportHistoryBtn">⬇️ تنزيل السجل (ملف نصي)</button>
+      </div>
+      <div id="historyList" style="margin-top:16px"></div>
+    </div>
+  </section>
+</main>
+
+<footer>بوت الترجمة الفورية — الترجمة عبر خدمة MyMemory العامة المجانية • السجل محفوظ على جهازك فقط</footer>
+
 <script>
-const KEY='bot_bwt-ltrjm-lfwry';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+(function(){
+"use strict";
+var LANGUAGES=[
+["ar","العربية"],["en","الإنجليزية"],["fr","الفرنسية"],["es","الإسبانية"],["de","الألمانية"],["tr","التركية"],
+["it","الإيطالية"],["pt","البرتغالية"],["ru","الروسية"],["zh-CN","الصينية"],["ja","اليابانية"],["ko","الكورية"],
+["hi","الهندية"],["nl","الهولندية"],["sv","السويدية"],["pl","البولندية"],["id","الإندونيسية"],["ur","الأردية"],
+["fa","الفارسية"],["he","العبرية"]
+];
+var langName={}; LANGUAGES.forEach(function(l){langName[l[0]]=l[1];});
+
+var fromSel=document.getElementById("fromLang"),
+    toSel=document.getElementById("toLang"),
+    voiceSel=document.getElementById("voiceLang");
+LANGUAGES.forEach(function(l){
+  var o1=new Option(l[1],l[0]),o2=new Option(l[1],l[0]),o3=new Option(l[1],l[0]);
+  fromSel.add(o1); toSel.add(o2); voiceSel.add(o3);
+});
+fromSel.value="ar"; toSel.value="en"; voiceSel.value="ar";
+try{
+  var saved=JSON.parse(localStorage.getItem("translator-langs")||"null");
+  if(saved){ if(langName[saved.from])fromSel.value=saved.from; if(langName[saved.to])toSel.value=saved.to; }
+}catch(e){}
+
+/* ===== التبويبات ===== */
+document.querySelectorAll(".tab-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});
+    document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.remove("active");});
+    btn.classList.add("active");
+    document.getElementById("tab-"+btn.dataset.tab).classList.add("active");
+    if(btn.dataset.tab==="history")renderHistory();
+  });
+});
+
+/* ===== الترجمة عبر MyMemory ===== */
+function setStatus(el,msg,cls){el.textContent=msg;el.className="status "+(cls||"");}
+async function translateText(text,from,to){
+  var url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+from+"|"+to;
+  var res=await fetch(url);
+  if(!res.ok)throw new Error("خدمة الترجمة ردّت بخطأ HTTP "+res.status);
+  var data=await res.json();
+  if(!data||!data.responseData||typeof data.responseData.translatedText!=="string")
+    throw new Error("خدمة الترجمة لم تُرجع نتيجة صالحة.");
+  var out=data.responseData.translatedText;
+  if(/QUERY LENGTH LIMIT EXCEEDED/i.test(out))throw new Error("النص طويل جدًا على الخدمة المجانية — جرّب تقسيمه إلى أجزاء أقصر.");
+  return out;
 }
-load();
+function saveHistory(entry){
+  try{
+    var h=JSON.parse(localStorage.getItem("translator-history")||"[]");
+    h.unshift(entry); h=h.slice(0,50);
+    localStorage.setItem("translator-history",JSON.stringify(h));
+  }catch(e){}
+}
+function saveLangs(){
+  try{localStorage.setItem("translator-langs",JSON.stringify({from:fromSel.value,to:toSel.value}));}catch(e){}
+}
+fromSel.addEventListener("change",saveLangs);
+toSel.addEventListener("change",saveLangs);
+
+document.getElementById("swapBtn").addEventListener("click",function(){
+  var tmp=fromSel.value; fromSel.value=toSel.value; toSel.value=tmp; saveLangs();
+  var src=document.getElementById("sourceText").value;
+  var res=document.getElementById("resultBox");
+  if(src&&res.textContent&&!res.classList.contains("empty")){
+    document.getElementById("sourceText").value=res.textContent;
+    res.textContent="ستظهر الترجمة هنا…"; res.classList.add("empty");
+  }
+});
+
+document.getElementById("translateBtn").addEventListener("click",async function(){
+  var text=document.getElementById("sourceText").value.trim();
+  var box=document.getElementById("resultBox"), st=document.getElementById("translateStatus");
+  var btn=this;
+  if(!text){setStatus(st,"⚠️ اكتب نصًا أولًا.", "err");return;}
+  if(fromSel.value===toSel.value){setStatus(st,"⚠️ لغتا المصدر والهدف متطابقتان — اختر لغتين مختلفتين.","err");return;}
+  btn.disabled=true; setStatus(st,"⏳ جارٍ الترجمة عبر MyMemory…","busy");
+  box.textContent="…"; box.classList.remove("empty");
+  try{
+    var out=await translateText(text,fromSel.value,toSel.value);
+    box.textContent=out; box.classList.remove("empty");
+    setStatus(st,"✅ تمت الترجمة بنجاح.","ok");
+    saveHistory({from:fromSel.value,to:toSel.value,src:text,dst:out,time:new Date().toISOString()});
+  }catch(err){
+    box.textContent="تعذّرت الترجمة."; box.classList.add("empty");
+    setStatus(st,"❌ خطأ في الترجمة: "+(err.message||err)+" — تأكد من اتصال الإنترنت وحاول مجددًا، أو جرّب نصًا أقصر.","err");
+  }finally{btn.disabled=false;}
+});
+
+document.getElementById("copyResultBtn").addEventListener("click",function(){
+  var box=document.getElementById("resultBox");
+  if(box.classList.contains("empty"))return;
+  var done=function(){setStatus(document.getElementById("translateStatus"),"📋 تم نسخ الترجمة.","ok");};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.textContent).then(done,function(){fallbackCopy(box.textContent);done();});}
+  else{fallbackCopy(box.textContent);done();}
+});
+function fallbackCopy(t){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}
+document.getElementById("clearBtn").addEventListener("click",function(){
+  document.getElementById("sourceText").value="";
+  var box=document.getElementById("resultBox"); box.textContent="ستظهر الترجمة هنا…"; box.classList.add("empty");
+  setStatus(document.getElementById("translateStatus"),"","");
+});
+
+/* عبارات جاهزة */
+var samples=[
+ {t:"السلام عليكم، كيف حالك اليوم؟",label:"👋 تحية"},
+ {t:"أين أقرب صيدلية من هنا؟",label:"💊 سؤال عن مكان"},
+ {t:"كم سعر هذه القطعة؟",label:"🛒 سؤال عن سعر"},
+ {t:"شكرًا جزيلًا على مساعدتك.",label:"🙏 شكر"},
+ {t:"أريد حجز غرفة لشخصين لمدة ثلاث ليالٍ.",label:"🏨 حجز فندق"},
+ {t:"هل يمكنك مساعدتي من فضلك؟",label:"🤝 طلب مساعدة"}
+];
+var sampleBox=document.getElementById("sampleChips");
+samples.forEach(function(s){
+  var c=document.createElement("button"); c.className="chip"; c.type="button"; c.textContent=s.label+" — «"+s.t+"»";
+  c.addEventListener("click",function(){
+    document.getElementById("sourceText").value=s.t;
+    document.getElementById("translateBtn").click();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  sampleBox.appendChild(c);
+});
+var quick=document.getElementById("quickPhrases");
+["صباح الخير","إلى اللقاء","أنا أحب مصر"].forEach(function(p){
+  var c=document.createElement("button"); c.className="chip"; c.type="button"; c.textContent=p;
+  c.addEventListener("click",function(){document.getElementById("sourceText").value=p;});
+  quick.appendChild(c);
+});
+
+/* ===== الصوت ===== */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var recog=null, listening=false, finalTranscript="";
+var voiceNote=document.getElementById("voiceSupportNote");
+var startBtn=document.getElementById("startVoiceBtn"), stopBtn=document.getElementById("stopVoiceBtn"), tvBtn=document.getElementById("translateVoiceBtn");
+if(!SR){
+  voiceNote.innerHTML="⚠️ <b>متصفحك لا يدعم الإدخال الصوتي</b> (Web Speech API غير متوفرة هنا). جرّب متصفح Chrome على الحاسوب أو الهاتف، أو اكتب النص يدويًا في تبويب «الترجمة النصية».";
+  startBtn.disabled=true;
+}else{
+  voiceNote.innerHTML="✅ متصفحك يدعم الإدخال الصوتي. ملاحظة: التعرّف على الكلام يتم عبر خدمة التعرّف في متصفحك (Chrome) وقد يحتاج اتصالًا بالإنترنت.";
+}
+startBtn.addEventListener("click",function(){
+  if(!SR)return;
+  recog=new SR(); recog.lang=voiceSel.value; recog.interimResults=true; recog.continuous=true;
+  finalTranscript="";
+  document.getElementById("voiceTextBox").textContent="🎙️ أستمع إليك الآن… تكلم بوضوح.";
+  document.getElementById("voiceTextBox").classList.remove("empty");
+  setStatus(document.getElementById("voiceStatus"),"🎙️ الاستماع جارٍ… اضغط «إيقاف» عند الانتهاء.","busy");
+  recog.onresult=function(e){
+    var interim="";
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)finalTranscript+=e.results[i][0].transcript+" ";
+      else interim+=e.results[i][0].transcript;
+    }
+    document.getElementById("voiceTextBox").textContent=(finalTranscript+interim).trim()||"…";
+  };
+  recog.onerror=function(e){setStatus(document.getElementById("voiceStatus"),"❌ خطأ في التعرّف الصوتي: "+(e.error||"غير معروف")+" — تأكد من السماح بالميكروفون.","err");};
+  recog.onend=function(){
+    listening=false; startBtn.disabled=false; stopBtn.disabled=true;
+    var t=finalTranscript.trim();
+    if(t){tvBtn.disabled=false;setStatus(document.getElementById("voiceStatus"),"✅ تم التقاط الكلام. اضغط «ترجم ما سمعته».","ok");}
+    else setStatus(document.getElementById("voiceStatus"),"لم يتم التقاط كلام واضح — حاول مجددًا.","err");
+  };
+  try{recog.start();listening=true;startBtn.disabled=true;stopBtn.disabled=false;tvBtn.disabled=true;}
+  catch(err){setStatus(document.getElementById("voiceStatus"),"❌ تعذّر بدء الاستماع: "+err.message,"err");}
+});
+stopBtn.addEventListener("click",function(){if(recog&&listening){recog.stop();}});
+tvBtn.addEventListener("click",async function(){
+  var text=finalTranscript.trim();
+  if(!text)return;
+  var box=document.getElementById("voiceResultBox"), st=document.getElementById("voiceStatus");
+  var from=voiceSel.value, to=toSel.value===from?"en":toSel.value;
+  setStatus(st,"⏳ جارٍ ترجمة الكلام…","busy");
+  try{
+    var out=await translateText(text,from,to);
+    box.textContent=out; box.classList.remove("empty");
+    setStatus(st,"✅ تمت ترجمة الكلام ("+langName[from]+" ← "+langName[to]+").","ok");
+    saveHistory({from:from,to:to,src:text,dst:out,time:new Date().toISOString(),voice:true});
+  }catch(err){setStatus(st,"❌ خطأ في الترجمة: "+(err.message||err),"err");}
+});
+
+/* ===== نص من صورة ===== */
+document.getElementById("translateImageTextBtn").addEventListener("click",async function(){
+  var text=document.getElementById("pastedImageText").value.trim();
+  var box=document.getElementById("imageResultBox"), st=document.getElementById("imageStatus");
+  if(!text){setStatus(st,"⚠️ الصق نصًا أولًا.","err");return;}
+  if(fromSel.value===toSel.value){setStatus(st,"⚠️ اختر لغتين مختلفتين من تبويب الترجمة النصية أولًا.","err");return;}
+  setStatus(st,"⏳ جارٍ الترجمة…","busy");
+  try{
+    var out=await translateText(text,fromSel.value,toSel.value);
+    box.textContent=out; box.classList.remove("empty");
+    setStatus(st,"✅ تمت الترجمة.","ok");
+    saveHistory({from:fromSel.value,to:toSel.value,src:text,dst:out,time:new Date().toISOString(),image:true});
+  }catch(err){setStatus(st,"❌ خطأ في الترجمة: "+(err.message||err),"err");}
+});
+
+/* ===== السجل ===== */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderHistory(){
+  var list=document.getElementById("historyList");
+  var h=[]; try{h=JSON.parse(localStorage.getItem("translator-history")||"[]");}catch(e){}
+  if(!h.length){list.innerHTML='<p class="empty-msg">لا توجد ترجمات محفوظة بعد. ترجم أي نص وستظهر هنا.</p>';return;}
+  list.innerHTML=h.map(function(item,i){
+    var d=new Date(item.time); var when=isNaN(d)?"":d.toLocaleString("ar-EG");
+    var tag=item.voice?" 🎙️ صوتي":(item.image?" 🖼️ من صورة":"");
+    return '<div class="history-item"><div class="meta">'+esc(langName[item.from]||item.from)+" ← "+esc(langName[item.to]||item.to)+" • "+esc(when)+esc(tag)+'</div>'
+      +'<div class="src">'+esc(item.src)+'</div><div class="dst">'+esc(item.dst)+'</div>'
+      +'<button class="btn ghost" data-reuse="'+i+'">↩️ إعادة استخدام النص</button></div>';
+  }).join("");
+  list.querySelectorAll("[data-reuse]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var item=h[+b.dataset.reuse]; if(!item)return;
+      document.getElementById("sourceText").value=item.src;
+      fromSel.value=item.from; toSel.value=item.to; saveLangs();
+      document.querySelector('[data-tab="translate"]').click();
+      document.getElementById("translateBtn").click();
+    });
+  });
+}
+document.getElementById("clearHistoryBtn").addEventListener("click",function(){
+  if(!confirm("هل تريد مسح سجل الترجمات كاملًا؟"))return;
+  try{localStorage.removeItem("translator-history");}catch(e){}
+  renderHistory();
+});
+document.getElementById("exportHistoryBtn").addEventListener("click",function(){
+  var h=[]; try{h=JSON.parse(localStorage.getItem("translator-history")||"[]");}catch(e){}
+  if(!h.length){alert("السجل فارغ.");return;}
+  var txt=h.map(function(it){return "["+(langName[it.from]||it.from)+" ← "+(langName[it.to]||it.to)+"] "+it.src+"  =>  "+it.dst;}).join("\n\n");
+  var blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="سجل-الترجمات.txt"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+});
+renderHistory();
+})();
 </script>
 </body>
 </html>

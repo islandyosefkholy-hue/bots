@@ -3,45 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مراقبة الإنترنت</title>
+<title>مراقبة الإنترنت — بوتاتي</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f8;color:#1c2b3a;margin:0;line-height:1.8}
+header{background:#0B2B4A;color:#fff;padding:18px 20px;border-bottom:4px solid #C9A227}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0;font-size:24px;color:#fff}
+header h1 span{color:#C9A227}
+header p{margin:4px 0 0;color:#cdd9e5;font-size:14px}
+.topbar{max-width:900px;margin:0 auto;padding:10px 20px 0}
+.topbar a{color:#0B2B4A;font-weight:700;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:14px 20px 40px}
+.note{background:#fff8e1;border:1px solid #e8d48a;border-right:4px solid #C9A227;padding:12px 14px;border-radius:10px;font-size:14px;margin:12px 0}
+.note.blue{background:#e8eef7;border-color:#b9cbe4;border-right-color:#0B2B4A}
+.card{background:#fff;border:1px solid #e2e8ee;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(11,43,74,.06)}
+.card h2{margin:0 0 10px;color:#0B2B4A;font-size:19px}
+.card h3{margin:14px 0 6px;color:#0B2B4A;font-size:16px}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #c8d2dc;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+button.btn{background:#0B2B4A;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-size:16px;cursor:pointer;font-weight:700}
+button.btn.gold{background:#C9A227;color:#0B2B4A}
+button.btn.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A;padding:8px 12px;font-size:14px}
+button.btn.small{padding:7px 11px;font-size:14px}
+button.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+.item{background:#f8fafc;border:1px solid #e2e8ee;padding:13px;border-radius:10px;margin:10px 0}
+.item.paused{opacity:.6}
+.item .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.item .txt{flex:1;min-width:200px;word-break:break-word}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.b-ok{background:#e6f4ea;color:#1e6b34}
+.b-bad{background:#fde8e8;color:#b3261e}
+.b-unk{background:#e8eef7;color:#0B2B4A}
+.b-wait{background:#fff3cd;color:#7a5b00}
+.b-type{background:#f0e9d2;color:#7a5b00}
+.muted{color:#5b6b7c;font-size:14px}
+.empty{color:#7a8a99;text-align:center;padding:18px 0}
+.stat{display:inline-block;background:#e8eef7;color:#0B2B4A;border-radius:10px;padding:8px 14px;margin:4px;font-weight:700;font-size:14px}
+.log{background:#0B2B4A;color:#d5e2ef;border-radius:10px;padding:12px;font-size:13px;max-height:220px;overflow-y:auto;direction:rtl}
+.log div{margin:3px 0}
+.log .ok{color:#8fd6a0}.log .bad{color:#ff9d9d}.log .inf{color:#C9A227}
+footer{text-align:center;color:#7a8a99;font-size:13px;padding:20px}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>مراقبة الإنترنت</h1>
-<p>سجّل موقعاً أو منتجاً أو خبراً تريد مراقبته، وسيحفظه في قائمة المراقبة مع تذكير بفحصه يدوياً.</p>
-<div class="note">ملاحظة صريحة: الفحص التلقائي كل 15 دقيقة يحتاج خادماً يعمل دائماً؛ هذه النسخة مراقبة يدوية من قائمتك المحفوظة.</div>
-<textarea id="inp" rows="4" placeholder="مثال: سعر هاتف سامسونج في متجر معين"></textarea>
-<button onclick="run()"> أضف للمراقبة</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<header><div class="wrap">
+<h1>🌐 مراقبة الإنترنت <span>| بوتاتي</span></h1>
+<p>سجّل مواقع ومنتجات وأخبار تريد متابعتها، وافحصها يدويًا بنقرة واحدة — ويُحفظ كل شيء على جهازك.</p>
+</div></header>
+<div class="topbar"><a href="../index.html">← كل البوتات</a></div>
+<main>
+
+<div class="note">⚠️ <b>ملاحظة صريحة عن حدود هذه النسخة:</b><br>
+• هذه صفحة ثابتة <b>لا تعمل في الخلفية ولا يوجد فيها cron</b> — لا فحص تلقائي كل 15 دقيقة ولا تنبيهات وهي مغلقة. الفحص يتم عند فتح الصفحة أو بالضغط على زر «افحص الكل».<br>
+• الفحص هنا يتحقق فقط من <b>إمكانية الوصول للموقع</b> (هل يرد أم لا)، ولا يقارن الأسعار ولا يقرأ محتوى الصفحة ولا يراقب تغييرات الخبر.<br>
+• كثير من المواقع تمنع الفحص المباشر من المتصفح (CORS). لذلك نستخدم وسيطًا عامًا مجانيًا <b>api.allorigins.win</b> لجلب الصفحة نيابة عنك — إن تعذّر الوصول، فهذا لا يعني بالضرورة أن الموقع متوقف؛ جرّب فتحه بنفسك من الرابط.</div>
+
+<div class="card">
+<h2>➕ إضافة عنصر للمراقبة</h2>
+<div class="row">
+<input id="wLabel" placeholder="التسمية… (مثال: موقع البنك — صفحة الأسعار)">
+<select id="wType">
+<option value="website">🌐 موقع إلكتروني</option>
+<option value="product">🛒 منتج / سعر</option>
+<option value="news">📰 خبر / صفحة أخبار</option>
+</select>
+</div>
+<input id="wUrl" type="url" dir="ltr" style="text-align:left" placeholder="https://example.com">
+<div class="row">
+<button class="btn" onclick="addWatch()">➕ إضافة للمراقبة</button>
+<button class="btn gold" onclick="checkAll()">🔄 افحص الكل الآن</button>
+</div>
+<p class="muted">💡 للمنتجات: الفحص يتحقق من أن صفحة المنتج ما زالت تعمل فقط — لا يقرأ السعر الحالي لأن المتاجر تحجب ذلك. لمتابعة السعر، افتح الرابط وقارن بنفسك، أو سجّل السعر في خانة «ملاحظة السعر».</p>
+</div>
+
+<div class="card">
+<h2>⚙️ إعدادات الفحص</h2>
+<label class="row" style="align-items:center"><input type="checkbox" id="autoCheck" style="width:auto" onchange="saveAuto()"> <span>فحص تلقائي عند فتح الصفحة (للعناصر النشطة فقط)</span></label>
+<label class="row" style="align-items:center"><input type="checkbox" id="directFirst" style="width:auto" onchange="saveAuto()" checked> <span>جرّب الاتصال المباشر أولًا، ثم الوسيط العام عند الحاجة (أدق نتيجة، وقد يفشل بسبب CORS فيشرح لك السبب)</span></label>
+<p class="muted">⏱️ لا يوجد فحص دوري في الخلفية في صفحة ثابتة: الصفحة لا تعمل وهي مغلقة. إن أردت فحصًا دوريًا حقيقيًا فأنت بحاجة لخادم يعمل دائمًا (مثل Cloudflare Worker بجدولة) — هذه النسخة تفحص عند الفتح وبالزر فقط.</p>
+</div>
+
+<div class="card">
+<h2>📊 نظرة عامة</h2>
+<div id="stats"></div>
+<div class="row">
+<button class="btn ghost" onclick="checkAll()">🔄 فحص الكل</button>
+<button class="btn ghost" onclick="exportList()">⬇️ تصدير القائمة (JSON)</button>
+<button class="btn ghost" onclick="importList()">📥 استيراد قائمة (JSON)</button>
+<button class="btn ghost" onclick="clearHistory()">🧹 مسح سجل الفحص</button>
+</div>
+</div>
+
+<div class="card">
+<h2>👀 قائمة المراقبة</h2>
+<div id="watchList"></div>
+</div>
+
+<div class="card">
+<h2>🧾 سجل الفحص</h2>
+<div class="log" id="checkLog"><div class="inf">— لم يتم أي فحص بعد في هذه الجلسة —</div></div>
+</div>
+
+<div class="card">
+<h2>❓ لماذا تظهر نتيجة «تعذّر الوصول» أحيانًا؟</h2>
+<ul>
+<li><b>CORS:</b> المتصفح يمنع الصفحة من قراءة موقع آخر مباشرة؛ الوسيط العام يحل هذا غالبًا، لكن بعض المواقع تحجب الوسيط أيضًا.</li>
+<li><b>حماية من البوتات:</b> مواقع مثل المتاجر الكبيرة قد ترفض أي طلب آلي — هذا طبيعي ولا يعني أن الموقع معطّل.</li>
+<li><b>انقطاع مؤقت:</b> قد يكون الموقع متوقفًا فعلًا لدقائق — أعد الفحص بعد قليل.</li>
+<li>النتيجة هنا <b>مؤشر أولي</b> وليست تشخيصًا نهائيًا؛ القرار النهائي بفتح الرابط بنفسك.</li>
+</ul>
+</div>
+</main>
+<footer>مراقبة الإنترنت — نسخة مستقلة · الفحص يدوي فقط، والبيانات محفوظة محليًا في متصفحك</footer>
+
 <script>
-const KEY='bot_mrqb-l-ntrnt';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='diary';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+const $=id=>document.getElementById(id);
+const KEY='mw_items',LOGKEY='mw_log';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const typeLabel=t=>t==='product'?'🛒 منتج':t==='news'?'📰 خبر':'🌐 موقع';
+let items=[];
+let log=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+try{log=JSON.parse(localStorage.getItem(LOGKEY)||'[]')}catch(e){log=[]}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(items));
+const saveLog=()=>localStorage.setItem(LOGKEY,JSON.stringify(log.slice(0,100)));
+
+function addLog(msg,cls){
+ const line={t:new Date().toLocaleString('ar-EG'),msg,cls:cls||'inf'};
+ log.unshift(line);saveLog();renderLog();
 }
-load();
+function renderLog(){
+ $('checkLog').innerHTML=log.length?log.slice(0,50).map(l=>`<div class="${l.cls||'inf'}">[${esc(l.t)}] ${esc(l.msg)}</div>`).join(''):'<div class="inf">— لا سجل بعد —</div>';
+}
+function clearHistory(){if(!confirm('مسح سجل الفحص؟'))return;log=[];saveLog();renderLog();}
+
+function normalizeUrl(u){
+ u=u.trim();if(!u)return'';
+ if(!/^https?:\/\//i.test(u))u='https://'+u;
+ return u;
+}
+function addWatch(){
+ const label=$('wLabel').value.trim();
+ let url=normalizeUrl($('wUrl').value);
+ if(!label)return alert('اكتب تسمية للعنصر');
+ if(!url)return alert('اكتب رابطًا صحيحًا');
+ try{new URL(url)}catch(e){return alert('الرابط غير صحيح — مثال: https://example.com')}
+ items.unshift({id:uid(),label,url,type:$('wType').value,paused:false,status:'unknown',lastChecked:'',lastMs:null,note:''});
+ save();$('wLabel').value='';$('wUrl').value='';render();addLog('أُضيف للمراقبة: '+label,'inf');
+}
+function delWatch(id){items=items.filter(x=>x.id!==id);save();render();}
+function togglePause(id){const x=items.find(i=>i.id===id);if(x){x.paused=!x.paused;save();render();addLog((x.paused?'⏸ إيقاف مؤقت: ':'▶ استئناف: ')+x.label,'inf');}}
+function setNote(id){
+ const x=items.find(i=>i.id===id);if(!x)return;
+ const v=prompt('ملاحظة / السعر المرجعي لهذا العنصر:',x.note||'');
+ if(v===null)return;x.note=v;save();render();
+}
+
+async function checkOne(x,quiet){
+ if(x.paused)return;
+ x.status='checking';render();
+ const t0=performance.now();
+ const useDirect=$('directFirst').checked;
+ let reached=false,detail='';
+ // المحاولة الأولى: اتصال مباشر (يعمل فقط مع المواقع التي تسمح بـ CORS)
+ if(useDirect){
+  try{
+   const ctrl=new AbortController();
+   const timer=setTimeout(()=>ctrl.abort(),12000);
+   const res=await fetch(x.url,{signal:ctrl.signal,mode:'cors'});
+   clearTimeout(timer);
+   const ms=Math.round(performance.now()-t0);
+   if(res.ok){reached=true;detail='اتصال مباشر ('+ms+'ms)';x.lastMs=ms;}
+   else{reached=false;detail='الموقع ردّ مباشرة برمز '+res.status;x.lastMs=ms;}
+  }catch(e){
+   detail='الاتصال المباشر محظور (CORS) — جرّبنا الوسيط العام…';
+  }
+ }
+ // المحاولة الثانية: وسيط عام مجاني يجلب الصفحة نيابة عنك
+ if(!reached){
+  const proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(x.url);
+  try{
+   const ctrl=new AbortController();
+   const timer=setTimeout(()=>ctrl.abort(),20000);
+   const res=await fetch(proxy,{signal:ctrl.signal,method:'GET'});
+   clearTimeout(timer);
+   const ms=Math.round(performance.now()-t0);
+   if(res.ok){reached=true;detail=(detail?detail+' ✓ ':'')+'عبر الوسيط العام ('+ms+'ms)';x.lastMs=ms;}
+   else{detail='الوسيط ردّ برمز '+res.status;x.lastMs=ms;}
+  }catch(e){
+   detail='تعذّر الوصول حتى عبر الوسيط: '+(e.name==='AbortError'?'انتهت المهلة (20 ثانية)':(e.message||'خطأ شبكة'));
+   x.lastMs=null;
+  }
+ }
+ x.status=reached?'ok':'bad';
+ x.lastChecked=new Date().toLocaleString('ar-EG');
+ x.history=x.history||[];
+ x.history.unshift({t:x.lastChecked,ok:reached,detail});
+ x.history=x.history.slice(0,5);
+ save();render();
+ addLog((reached?'✅ متاح: ':'❌ تعذّر الوصول: ')+x.label+' — '+detail,reached?'ok':'bad');
+}
+async function checkAll(){
+ const active=items.filter(x=>!x.paused);
+ if(!active.length)return alert('لا عناصر نشطة للفحص — أضف عنصرًا أو ألغِ الإيقاف المؤقت');
+ addLog('بدء فحص '+active.length+' عنصر…','inf');
+ for(const x of active){await checkOne(x,true);}
+ addLog('انتهى الفحص.','inf');
+}
+function saveAuto(){
+ localStorage.setItem('mw_auto',$('autoCheck').checked?'1':'0');
+ localStorage.setItem('mw_direct',$('directFirst').checked?'1':'0');
+}
+function importList(){
+ const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+ inp.onchange=()=>{
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+   try{
+    const arr=JSON.parse(r.result);
+    if(!Array.isArray(arr))throw new Error('not array');
+    const good=arr.filter(o=>o&&o.url&&o.label).map(o=>({id:uid(),label:String(o.label),url:normalizeUrl(String(o.url)),type:['website','product','news'].includes(o.type)?o.type:'website',paused:false,status:'unknown',lastChecked:'',lastMs:null,note:o.note||'',history:[]}));
+    items=good.concat(items);save();render();addLog('📥 استُورد '+good.length+' عنصرًا من ملف.','inf');
+   }catch(e){alert('ملف غير صالح — يجب أن يكون JSON لقائمة عناصر مصدّرة من هذا البوت')}
+  };
+  r.readAsText(f);
+ };
+ inp.click();
+}
+function exportList(){
+ const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='watch-list.json';a.click();URL.revokeObjectURL(a.href);
+}
+function statusBadge(x){
+ if(x.paused)return'<span class="badge b-unk">⏸ متوقف مؤقتًا</span>';
+ if(x.status==='ok')return'<span class="badge b-ok">✅ متاح</span>';
+ if(x.status==='bad')return'<span class="badge b-bad">❌ تعذّر الوصول</span>';
+ if(x.status==='checking')return'<span class="badge b-wait">⏳ يُفحص…</span>';
+ return'<span class="badge b-unk">❔ لم يُفحص بعد</span>';
+}
+function render(){
+ const ok=items.filter(x=>x.status==='ok').length;
+ const bad=items.filter(x=>x.status==='bad').length;
+ const paused=items.filter(x=>x.paused).length;
+ $('stats').innerHTML=
+  `<span class="stat">👀 عناصر: <b>${items.length}</b></span>`+
+  `<span class="stat">✅ متاح: <b>${ok}</b></span>`+
+  `<span class="stat">❌ متعذّر: <b>${bad}</b></span>`+
+  `<span class="stat">⏸ متوقف: <b>${paused}</b></span>`;
+ $('watchList').innerHTML=items.length?items.map(x=>`
+ <div class="item ${x.paused?'paused':''}">
+  <div class="head">
+   <div class="txt">
+    <b>${esc(x.label)}</b> <span class="badge b-type">${typeLabel(x.type)}</span> ${statusBadge(x)}<br>
+    <a href="${esc(x.url)}" target="_blank" rel="noopener" dir="ltr" style="text-align:left;display:inline-block">${esc(x.url)}</a><br>
+    <span class="muted">آخر فحص: ${esc(x.lastChecked||'—')}${x.lastMs!=null?' · زمن الاستجابة: '+x.lastMs+'ms':''}${x.note?' · 📝 '+esc(x.note):''}</span>
+    ${x.history&&x.history.length?`<div class="muted" style="margin-top:4px">🕘 آخر الفحوصات:<br>${x.history.map(h=>`${h.ok?'✅':'❌'} ${esc(h.t)} — ${esc(h.detail)}`).join('<br>')}</div>`:''}
+   </div>
+  </div>
+  <div class="row" style="margin-top:8px">
+   <button class="btn small" onclick="checkOne(items.find(i=>i.id==='${x.id}'))" ${x.paused?'disabled':''}>🔍 افحص الآن</button>
+   <button class="btn ghost small" onclick="togglePause('${x.id}')">${x.paused?'▶ استئناف':'⏸ إيقاف مؤقت'}</button>
+   <button class="btn ghost small" onclick="setNote('${x.id}')">📝 ملاحظة / سعر</button>
+   <button class="btn ghost small" onclick="delWatch('${x.id}')">🗑️ حذف</button>
+  </div>
+ </div>`).join(''):'<p class="empty">لا عناصر بعد — أضف أول موقع أو منتج أو خبر لمراقبته.</p>';
+}
+render();renderLog();
+$('autoCheck').checked=localStorage.getItem('mw_auto')==='1';
+$('directFirst').checked=localStorage.getItem('mw_direct')!=='0';
+if($('autoCheck').checked&&items.some(x=>!x.paused)){
+ addLog('فحص تلقائي عند الفتح (مفعّل من الإعدادات)…','inf');
+ checkAll();
+}
 </script>
 </body>
 </html>

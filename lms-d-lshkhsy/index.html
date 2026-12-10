@@ -3,45 +3,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المساعد الشخصي</title>
+<title>المساعد الشخصي — بوتاتي</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f8;color:#1c2b3a;margin:0;line-height:1.8}
+header{background:#0B2B4A;color:#fff;padding:18px 20px;border-bottom:4px solid #C9A227}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0;font-size:24px;color:#fff}
+header h1 span{color:#C9A227}
+header p{margin:4px 0 0;color:#cdd9e5;font-size:14px}
+.topbar{max-width:900px;margin:0 auto;padding:10px 20px 0}
+.topbar a{color:#0B2B4A;font-weight:700;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:14px 20px 40px}
+.note{background:#fff8e1;border:1px solid #e8d48a;border-right:4px solid #C9A227;padding:12px 14px;border-radius:10px;font-size:14px;margin:12px 0}
+.card{background:#fff;border:1px solid #e2e8ee;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(11,43,74,.06)}
+.card h2{margin:0 0 10px;color:#0B2B4A;font-size:19px}
+.card h3{margin:14px 0 6px;color:#0B2B4A;font-size:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #0B2B4A;color:#0B2B4A;padding:9px 16px;border-radius:999px;font-size:15px;cursor:pointer;font-weight:700}
+.tabs button.active{background:#0B2B4A;color:#fff}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #c8d2dc;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+button.btn{background:#0B2B4A;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-size:16px;cursor:pointer;font-weight:700}
+button.btn.gold{background:#C9A227;color:#0B2B4A}
+button.btn.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A;padding:8px 12px;font-size:14px}
+button.btn.danger{background:#b3261e}
+button.btn.small{padding:7px 11px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+.item{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e8ee;padding:11px;border-radius:10px;margin:8px 0}
+.item.done{opacity:.6}
+.item.done .txt{text-decoration:line-through}
+.item .txt{flex:1}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.b-high{background:#fde8e8;color:#b3261e}.b-med{background:#fff3cd;color:#7a5b00}.b-low{background:#e6f4ea;color:#1e6b34}
+.b-today{background:#e8eef7;color:#0B2B4A}
+.muted{color:#5b6b7c;font-size:14px}
+.empty{color:#7a8a99;text-align:center;padding:18px 0}
+.draft{white-space:pre-wrap;background:#f8fafc;border:1px dashed #c8d2dc;border-radius:10px;padding:12px;margin:8px 0}
+.stat{display:inline-block;background:#e8eef7;color:#0B2B4A;border-radius:10px;padding:8px 14px;margin:4px;font-weight:700;font-size:14px}
+footer{text-align:center;color:#7a8a99;font-size:13px;padding:20px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>المساعد الشخصي</h1>
-<p>إيجازك اليومي: اكتب مهامك ومواعيدك، وسيجهز لك خطة اليوم ومسودات ردود وتذكيرات.</p>
-<div class="note">ملاحظة صريحة: لا يتصل بـ Gmail أو Google Calendar أو Drive في هذه النسخة؛ كل ما تدخله هنا يدوياً ويُحفظ في متصفحك فقط.</div>
-<textarea id="inp" rows="4" placeholder="مثال: اجتماع 10 صباحاً، ورد على رسالة العميل"></textarea>
-<button onclick="run()"> جهّز يومي</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<header><div class="wrap">
+<h1>🧑‍💼 المساعد الشخصي <span>| بوتاتي</span></h1>
+<p>إحاطتك اليومية، مهامك، تذكيراتك، ملاحظاتك ومسودات ردودك — كلها في مكان واحد، محفوظة على جهازك.</p>
+</div></header>
+<div class="topbar"><a href="../index.html">← كل البوتات</a></div>
+<main>
+<div class="note">⚠️ <b>ملاحظة مهمة بصراحة:</b> هذه النسخة المستقلة <b>غير متصلة</b> بـ Gmail أو Google Calendar أو Google Drive — لا يوجد اتصال حي بأي خدمة هنا. كل البيانات التي تراها هي ما تدخله بنفسك يدويًا، وتُحفظ في متصفحك (localStorage) على هذا الجهاز فقط. انسخ مهامك ومواعيدك من بريدك وتقويمك والصقها هنا.</div>
+
+<div class="tabs" id="tabs">
+<button data-tab="brief" class="active">📋 الإحاطة اليومية</button>
+<button data-tab="tasks">✅ المهام</button>
+<button data-tab="reminders">⏰ التذكيرات</button>
+<button data-tab="notes">📝 الملاحظات / الذاكرة</button>
+<button data-tab="drafts">✉️ مسودات الردود</button>
+</div>
+
+<section id="tab-brief" class="tabpane">
+<div class="card">
+<h2>📋 إحاطة اليوم — <span id="todayDate"></span></h2>
+<p class="muted" id="greeting"></p>
+<div id="briefStats"></div>
+<h3>مهام مستحقة اليوم</h3>
+<div id="briefTasks"></div>
+<h3>تذكيرات اليوم</h3>
+<div id="briefReminders"></div>
+<h3>أولوياتك الثلاث</h3>
+<div id="briefTop"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn" onclick="refreshBrief()">🔄 تحديث الإحاطة</button>
+<button class="btn gold" onclick="showTab('tasks')">➕ أضف مهمة</button>
+</div>
+</div>
+<div class="card">
+<h2>🎯 تركيز اليوم</h2>
+<input id="focusInput" placeholder="ما أهم شيء واحد تريد إنجازه اليوم؟">
+<button class="btn" onclick="saveFocus()">حفظ تركيز اليوم</button>
+<p id="focusSaved" class="muted"></p>
+</div>
+</section>
+
+<section id="tab-tasks" class="tabpane hidden">
+<div class="card">
+<h2>✅ المهام</h2>
+<div class="row">
+<input id="taskText" placeholder="اكتب المهمة… (مثال: مراجعة عرض الأسعار)">
+<input id="taskDate" type="date">
+<select id="taskPrio">
+<option value="high">🔴 أولوية عالية</option>
+<option value="med" selected>🟡 أولوية متوسطة</option>
+<option value="low">🟢 أولوية منخفضة</option>
+</select>
+</div>
+<button class="btn" onclick="addTask()">➕ إضافة المهمة</button>
+<div class="row" style="margin-top:10px">
+<select id="taskFilter" onchange="renderTasks()">
+<option value="all">كل المهام</option>
+<option value="open">المفتوحة فقط</option>
+<option value="done">المكتملة فقط</option>
+<option value="today">مستحقة اليوم</option>
+</select>
+<button class="btn ghost" onclick="clearDone()">🗑️ حذف المكتملة</button>
+</div>
+<div id="taskList"></div>
+</div>
+</section>
+
+<section id="tab-reminders" class="tabpane hidden">
+<div class="card">
+<h2>⏰ التذكيرات</h2>
+<p class="muted">التذكير هنا يُحفظ ويظهر في الإحاطة اليومية. هذه صفحة ثابتة لا تعمل في الخلفية ولا ترسل إشعارات وهي مغلقة — افتح البوت صباحًا لترى تذكيرات اليوم.</p>
+<div class="row">
+<input id="remText" placeholder="نص التذكير… (مثال: اتصل بالمحاسب)">
+<input id="remDate" type="date">
+<input id="remTime" type="time">
+</div>
+<button class="btn" onclick="addReminder()">➕ إضافة تذكير</button>
+<div id="remList"></div>
+</div>
+</section>
+
+<section id="tab-notes" class="tabpane hidden">
+<div class="card">
+<h2>📝 الملاحظات / الذاكرة</h2>
+<input id="noteSearch" placeholder="🔍 ابحث في ملاحظاتك…" oninput="renderNotes()">
+<div class="row">
+<input id="noteTitle" placeholder="عنوان الملاحظة">
+</div>
+<textarea id="noteBody" placeholder="اكتب الملاحظة أو المعلومة التي تريد تذكّرها…"></textarea>
+<button class="btn" onclick="addNote()">💾 حفظ الملاحظة</button>
+<div id="noteList"></div>
+</div>
+</section>
+
+<section id="tab-drafts" class="tabpane hidden">
+<div class="card">
+<h2>✉️ مسودات الردود</h2>
+<p class="muted">الصق رسالة وصلتك، واختر النبرة، وسيجهز لك البوت مسودة رد جاهزة للنسخ — الصياغة من قوالب ذكية تعتمد على كلمات الرسالة، وليست ردًا مولّدًا بالذكاء الاصطناعي.</p>
+<textarea id="incomingMsg" placeholder="الصق الرسالة الواردة هنا…"></textarea>
+<div class="row">
+<select id="toneSel">
+<option value="formal">🎩 رسمي / مهذب</option>
+<option value="friendly" selected>😊 ودود</option>
+<option value="short">⚡ مختصر وحاسم</option>
+</select>
+<button class="btn" onclick="makeDraft()">✍️ جهّز مسودة الرد</button>
+</div>
+<div id="draftOut"></div>
+<h3>مسودات محفوظة</h3>
+<div id="draftList"></div>
+</div>
+</section>
+</main>
+<footer>المساعد الشخصي — نسخة مستقلة تعمل دون اتصال بالإنترنت · بياناتك محفوظة محليًا في متصفحك فقط</footer>
+
 <script>
-const KEY='bot_lms-d-lshkhsy';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='plan';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+const $=id=>document.getElementById(id);
+const store={
+ get(k,d){try{const v=localStorage.getItem('pa_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){localStorage.setItem('pa_'+k,JSON.stringify(v))}
+};
+let tasks=store.get('tasks',[]);
+let reminders=store.get('reminders',[]);
+let notes=store.get('notes',[]);
+let drafts=store.get('drafts',[]);
+let focus=store.get('focus',{date:'',text:''});
+
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const prioLabel=p=>p==='high'?'<span class="badge b-high">🔴 عالية</span>':p==='low'?'<span class="badge b-low">🟢 منخفضة</span>':'<span class="badge b-med">🟡 متوسطة</span>';
+
+function showTab(name){
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+ document.querySelectorAll('.tabpane').forEach(s=>s.classList.add('hidden'));
+ $('tab-'+name).classList.remove('hidden');
+ if(name==='brief')refreshBrief();
 }
-load();
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+function refreshBrief(){
+ const t=todayStr();
+ $('todayDate').textContent=fmtDate(t);
+ const h=new Date().getHours();
+ $('greeting').textContent=h<12?'☀️ صباح الخير يا بابا، يومك يبدأ الآن.':h<18?'🌤️ نهارك سعيد، ركّز على الأهم أولًا.':'🌙 مساء الخير، راجع ما أنجزته وجهّز الغد.';
+ const due=tasks.filter(x=>!x.done&&x.date===t);
+ const overdue=tasks.filter(x=>!x.done&&x.date&&x.date<t);
+ const remToday=reminders.filter(r=>r.date===t);
+ const doneCount=tasks.filter(x=>x.done).length;
+ $('briefStats').innerHTML=
+  `<span class="stat">📋 مهام مفتوحة: <b>${tasks.filter(x=>!x.done).length}</b></span>`+
+  `<span class="stat">⏰ تذكيرات اليوم: <b>${remToday.length}</b></span>`+
+  `<span class="stat">✅ مكتملة: <b>${doneCount}</b></span>`+
+  `<span class="stat">📝 ملاحظات: <b>${notes.length}</b></span>`+
+  (overdue.length?`<span class="stat" style="background:#fde8e8;color:#b3261e">⚠️ متأخرة: <b>${overdue.length}</b></span>`:'');
+ $('briefTasks').innerHTML=due.length?due.map(x=>`<div class="item"><input type="checkbox" onchange="toggleTask('${x.id}')" ${x.done?'checked':''}><div class="txt">${esc(x.text)} ${prioLabel(x.prio)}</div></div>`).join(''):'<p class="empty">لا مهام مستحقة اليوم — أضف مهمة بتاريخ اليوم من تبويب المهام.</p>';
+ if(overdue.length)$('briefTasks').innerHTML+=`<h3 style="color:#b3261e">⚠️ مهام متأخرة</h3>`+overdue.map(x=>`<div class="item"><input type="checkbox" onchange="toggleTask('${x.id}')"><div class="txt">${esc(x.text)} <span class="badge b-high">مستحقة ${esc(x.date)}</span></div></div>`).join('');
+ $('briefReminders').innerHTML=remToday.length?remToday.slice().sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(r=>`<div class="item"><div class="txt">⏰ <b>${esc(r.time||'—')}</b> — ${esc(r.text)}</div><button class="btn ghost small" onclick="delReminder('${r.id}')">حذف</button></div>`).join(''):'<p class="empty">لا تذكيرات اليوم.</p>';
+ const top=tasks.filter(x=>!x.done).sort((a,b)=>({high:0,med:1,low:2}[a.prio]-{high:0,med:1,low:2}[b.prio])).slice(0,3);
+ $('briefTop').innerHTML=top.length?top.map((x,i)=>`<div class="item"><div class="txt"><b>${i+1}.</b> ${esc(x.text)} ${prioLabel(x.prio)}</div></div>`).join(''):'<p class="empty">لا مهام مفتوحة.</p>';
+ $('focusSaved').textContent=(focus.date===t&&focus.text)?'🎯 تركيز اليوم: '+focus.text:'';
+ $('focusInput').value=(focus.date===t)?focus.text:'';
+}
+function saveFocus(){
+ const t=$('focusInput').value.trim();if(!t)return alert('اكتب تركيز اليوم أولًا');
+ focus={date:todayStr(),text:t};store.set('focus',focus);refreshBrief();
+}
+function addTask(){
+ const t=$('taskText').value.trim();if(!t)return alert('اكتب نص المهمة');
+ tasks.unshift({id:uid(),text:t,date:$('taskDate').value||'',prio:$('taskPrio').value,done:false,created:Date.now()});
+ store.set('tasks',tasks);$('taskText').value='';$('taskDate').value='';renderTasks();refreshBrief();
+}
+function toggleTask(id){const x=tasks.find(t=>t.id===id);if(x){x.done=!x.done;store.set('tasks',tasks);renderTasks();refreshBrief();}}
+function delTask(id){tasks=tasks.filter(t=>t.id!==id);store.set('tasks',tasks);renderTasks();refreshBrief();}
+function clearDone(){tasks=tasks.filter(t=>!t.done);store.set('tasks',tasks);renderTasks();refreshBrief();}
+function renderTasks(){
+ const f=$('taskFilter').value,t=todayStr();
+ let list=tasks.slice();
+ if(f==='open')list=list.filter(x=>!x.done);
+ if(f==='done')list=list.filter(x=>x.done);
+ if(f==='today')list=list.filter(x=>x.date===t);
+ $('taskList').innerHTML=list.length?list.map(x=>`<div class="item ${x.done?'done':''}"><input type="checkbox" onchange="toggleTask('${x.id}')" ${x.done?'checked':''}><div class="txt">${esc(x.text)} ${prioLabel(x.prio)} ${x.date?`<span class="badge ${x.date===t?'b-today':''}">📅 ${esc(x.date)}</span>`:''}</div><button class="btn ghost small" onclick="delTask('${x.id}')">🗑️</button></div>`).join(''):'<p class="empty">لا مهام هنا بعد.</p>';
+}
+function addReminder(){
+ const t=$('remText').value.trim();if(!t)return alert('اكتب نص التذكير');
+ reminders.unshift({id:uid(),text:t,date:$('remDate').value||todayStr(),time:$('remTime').value||''});
+ store.set('reminders',reminders);$('remText').value='';$('remTime').value='';renderReminders();refreshBrief();
+}
+function delReminder(id){reminders=reminders.filter(r=>r.id!==id);store.set('reminders',reminders);renderReminders();refreshBrief();}
+function renderReminders(){
+ const list=reminders.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $('remList').innerHTML=list.length?list.map(r=>`<div class="item"><div class="txt">⏰ <b>${esc(r.date)} ${esc(r.time||'')}</b><br>${esc(r.text)}</div><button class="btn ghost small" onclick="delReminder('${r.id}')">🗑️</button></div>`).join(''):'<p class="empty">لا تذكيرات محفوظة.</p>';
+}
+function addNote(){
+ const title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();
+ if(!title&&!body)return alert('اكتب عنوانًا أو نصًا للملاحظة');
+ notes.unshift({id:uid(),title:title||'ملاحظة',body,created:new Date().toLocaleString('ar-EG')});
+ store.set('notes',notes);$('noteTitle').value='';$('noteBody').value='';renderNotes();refreshBrief();
+}
+function delNote(id){notes=notes.filter(n=>n.id!==id);store.set('notes',notes);renderNotes();refreshBrief();}
+function renderNotes(){
+ const q=($('noteSearch').value||'').trim();
+ const list=notes.filter(n=>!q||(n.title+n.body).includes(q));
+ $('noteList').innerHTML=list.length?list.map(n=>`<div class="item"><div class="txt"><b>${esc(n.title)}</b> <span class="muted">(${esc(n.created)})</span><br>${esc(n.body)}</div><button class="btn ghost small" onclick="delNote('${n.id}')">🗑️</button></div>`).join(''):'<p class="empty">لا ملاحظات مطابقة.</p>';
+}
+function detectIntent(msg){
+ if(/اجتماع|لقاء|موعد|نتقابل|نقابل/.test(msg))return'اجتماع';
+ if(/سعر|تكلفة|فاتورة|دفع|فلوس|مبلغ|خصم/.test(msg))return'مالي';
+ if(/شكرا|شكرًا|ممتاز|رائع|جميل|مبروك|تهنئة/.test(msg))return'شكر';
+ if(/متى|امتى|التاريخ|الوقت|ميعاد/.test(msg))return'موعد';
+ if(/اعتذر|آسف|تأخر|تأخير/.test(msg))return'اعتذار';
+ if(/أرسل|ابعت|ابعث|المستند|الملف|التقرير/.test(msg))return'إرسال';
+ return'عام';
+}
+function makeDraft(){
+ const msg=$('incomingMsg').value.trim();
+ if(!msg)return alert('الصق الرسالة الواردة أولًا');
+ const tone=$('toneSel').value,intent=detectIntent(msg);
+ const open={formal:'السلام عليكم ورحمة الله،',friendly:'أهلًا وسهلًا،',short:'تمام،'}[tone];
+ const close={formal:'وتفضلوا بقبول فائق الاحترام والتقدير.',friendly:'وفي انتظار ردك، ويسعدني التواصل معك في أي وقت.',short:'بالتوفيق.'}[tone];
+ const bodies={
+  'اجتماع':{formal:'أشكرك على رسالتك بخصوص الاجتماع، ويسعدني تأكيد حضوري في الموعد المقترح، وأرجو إرسال التفاصيل والمكان إن أمكن.',friendly:'شكرًا على رسالتك! الاجتماع مناسب لي في الموعد المقترح، وأنا جاهز — ابعت لي التفاصيل وأكون موجود إن شاء الله.',short:'الموعد مناسب. أرسل التفاصيل وسأحضر.'},
+  'مالي':{formal:'أشكرك على توضيح التفاصيل المالية، وسأقوم بمراجعتها بدقة والرد عليك خلال أقرب وقت ممكن.',friendly:'وصلتني التفاصيل، هراجعها وأرد عليك قريب جدًا — شكرًا على وضوحك.',short:'تمام، هراجع التفاصيل وأرد عليك.'},
+  'شكر':{formal:'شكرًا جزيلًا على كلماتك الطيبة، وهذا من ذوقك وحسن ظنك، وأتمنى لك دوام التوفيق.',friendly:'شكرًا من قلبي على كلامك الجميل! هذا يسعدني جدًا ويشجعني. 🌹',short:'شكرًا لك، كلامك أسعدني.'},
+  'موعد':{formal:'شكرًا على رسالتك، وسأتحقق من الموعد وأؤكد لك في أقرب وقت.',friendly:'تمام، هشوف الموعد وأكد عليك على طول.',short:'هأكد الموعد وأرد عليك.'},
+  'اعتذار':{formal:'لا داعي للاعتذار إطلاقًا، وأقدّر تواصلك، ونتطلع للتعاون في الوقت المناسب لك.',friendly:'ولا يهمك خالص، الأمور بسيطة — المهم إنك بخير، ونرتبها في وقت تاني براحتك.',short:'ولا يهمك، نرتبها لاحقًا.'},
+  'إرسال':{formal:'شكرًا على رسالتك، وسأرسل لك المستند المطلوب في أقرب وقت بعد مراجعته.',friendly:'تمام، هجهز لك الملف وأبعته لك على طول.',short:'هبعت الملف حالًا.'},
+  'عام':{formal:'شكرًا على رسالتك، وقد اطلعت عليها بعناية، وسأعود إليك بالرد المناسب في أقرب وقت.',friendly:'شكرًا على رسالتك! وصلتني وفهمت قصدك، وهرد عليك بتفصيل قريبًا.',short:'وصلت رسالتك، وهرد عليك قريبًا.'}
+ };
+ const draft=open+'\n\n'+bodies[intent][tone]+'\n\n'+close;
+ const toneAr=tone==='formal'?'رسمي':tone==='friendly'?'ودود':'مختصر';
+ $('draftOut').innerHTML=`<h3>مسودة الرد (${toneAr} — موضوع: ${intent})</h3><div class="draft" id="draftText">${esc(draft)}</div><div class="row"><button class="btn" onclick="copyDraft()">📋 نسخ المسودة</button><button class="btn gold" onclick="saveDraft()">💾 حفظ المسودة</button></div>`;
+ $('draftOut').dataset.text=draft;
+}
+function copyDraft(){
+ const txt=$('draftOut').dataset.text||'';
+ navigator.clipboard.writeText(txt).then(()=>alert('تم نسخ المسودة ✅')).catch(()=>prompt('انسخ المسودة:',txt));
+}
+function saveDraft(){
+ const txt=$('draftOut').dataset.text;if(!txt)return;
+ drafts.unshift({id:uid(),text:txt,created:new Date().toLocaleString('ar-EG')});
+ store.set('drafts',drafts);renderDrafts();alert('تم حفظ المسودة ✅');
+}
+function delDraft(id){drafts=drafts.filter(d=>d.id!==id);store.set('drafts',drafts);renderDrafts();}
+function renderDrafts(){
+ $('draftList').innerHTML=drafts.length?drafts.map(d=>`<div class="item"><div class="txt"><span class="muted">${esc(d.created)}</span><br>${esc(d.text).slice(0,160)}${d.text.length>160?'…':''}</div><button class="btn ghost small" onclick="navigator.clipboard.writeText(${JSON.stringify(d.text)}).then(()=>alert('تم النسخ ✅'))">📋 نسخ</button><button class="btn ghost small" onclick="delDraft('${d.id}')">🗑️</button></div>`).join(''):'<p class="empty">لا مسودات محفوظة بعد.</p>';
+}
+renderTasks();renderReminders();renderNotes();renderDrafts();refreshBrief();
 </script>
 </body>
 </html>

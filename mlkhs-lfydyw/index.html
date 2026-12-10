@@ -3,45 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ملخص الفيديو</title>
+<title>ملخص الفيديو — بوتاتي</title>
 <style>
-body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;max-width:760px;margin:0 auto;padding:20px;line-height:1.7}
-h1{color:#7a4a00} textarea,input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{background:#7a4a00;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:4px 0}
-.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #e0d6c0}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}
-.bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:#2e7d32}
-.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:6px 0}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f8;color:#1c2b3a;margin:0;line-height:1.8}
+header{background:#0B2B4A;color:#fff;padding:18px 20px;border-bottom:4px solid #C9A227}
+header .wrap{max-width:900px;margin:0 auto}
+header h1{margin:0;font-size:24px;color:#fff}
+header h1 span{color:#C9A227}
+header p{margin:4px 0 0;color:#cdd9e5;font-size:14px}
+.topbar{max-width:900px;margin:0 auto;padding:10px 20px 0}
+.topbar a{color:#0B2B4A;font-weight:700;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:14px 20px 40px}
+.note{background:#fff8e1;border:1px solid #e8d48a;border-right:4px solid #C9A227;padding:12px 14px;border-radius:10px;font-size:14px;margin:12px 0}
+.card{background:#fff;border:1px solid #e2e8ee;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(11,43,74,.06)}
+.card h2{margin:0 0 10px;color:#0B2B4A;font-size:19px}
+.card h3{margin:14px 0 6px;color:#0B2B4A;font-size:16px}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #c8d2dc;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+textarea{min-height:160px;resize:vertical}
+button.btn{background:#0B2B4A;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-size:16px;cursor:pointer;font-weight:700}
+button.btn.gold{background:#C9A227;color:#0B2B4A}
+button.btn.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A;padding:8px 12px;font-size:14px}
+button.btn.small{padding:7px 11px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+.item{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e8ee;padding:11px;border-radius:10px;margin:8px 0}
+.item .txt{flex:1}
+.muted{color:#5b6b7c;font-size:14px}
+.empty{color:#7a8a99;text-align:center;padding:18px 0}
+.summary{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8ee;border-radius:10px;padding:14px;margin:8px 0;line-height:2}
+ul.tight{margin:6px 0;padding-right:20px}
+ul.tight li{margin:5px 0}
+.stat{display:inline-block;background:#e8eef7;color:#0B2B4A;border-radius:10px;padding:8px 14px;margin:4px;font-weight:700;font-size:14px}
+.kw{display:inline-block;background:#f0e9d2;color:#7a5b00;border-radius:999px;padding:3px 12px;margin:3px;font-size:13px;font-weight:700}
+.drop{border:2px dashed #0B2B4A;border-radius:12px;padding:18px;text-align:center;color:#0B2B4A;background:#eef3f8;cursor:pointer;margin:8px 0}
+.drop:hover{background:#e2eaf3}
+footer{text-align:center;color:#7a8a99;font-size:13px;padding:20px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div style="background:#0B2B4A;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center"><a href="../" style="color:#C9A227;font-weight:700;text-decoration:none">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
-<h1>ملخص الفيديو</h1>
-<p>الصق نص فيديو أو ملف ترجمة (txt / srt / vtt) وسيعطيك ملخصاً ونقاطاً رئيسية وقرارات ومهام عمل.</p>
-<div class="note">ملاحظة صريحة: لا يحوّل الصوت أو الفيديو إلى نص بنفسه؛ يحتاج نصاً جاهزاً تلصقه أنت.</div>
-<textarea id="inp" rows="4" placeholder="الصق نص الفيديو هنا..."></textarea>
-<button onclick="run()"> لخّص الفيديو</button>
-<button onclick="saveItem()">💾 احفظ في سجلي</button>
-<div id="out"></div>
-<h3>سجلي المحفوظ</h3>
-<div id="saved"></div>
+<header><div class="wrap">
+<h1>🎬 ملخص الفيديو <span>| بوتاتي</span></h1>
+<p>الصق نص الفيديو أو ارفع ملف الترجمة، واحصل على ملخص ونقاط رئيسية وقرارات ومهام — كل ذلك داخل متصفحك.</p>
+</div></header>
+<div class="topbar"><a href="../index.html">← كل البوتات</a></div>
+<main>
+
+<div class="note">⚠️ <b>ملاحظة صريحة:</b> هذا البوت <b>لا يحوّل الصوت أو الفيديو إلى نص بنفسه</b> — لا يوجد تفريغ صوتي هنا. تحتاج نصًا جاهزًا: الصق تفريغ الفيديو، أو ارفع ملف ترجمة <b>txt / srt / vtt</b>. التلخيص <b>استخلاصي</b> (extractive): يختار أهم الجمل الموجودة فعلًا في النص حسب تكرار الكلمات المهمة، ولا يكتب جملًا جديدة من عنده — فالملخص أمين للنص الأصلي.</div>
+
+<div class="card">
+<h2>📥 أدخل نص الفيديو</h2>
+<input id="videoTitle" placeholder="عنوان الفيديو (اختياري — مثال: شرح إدارة الوقت)">
+<textarea id="transcript" placeholder="الصق هنا نص الفيديو أو تفريغه… (كلما كان النص أطول وأوضح، كان الملخص أدق)"></textarea>
+<div class="drop" id="dropZone">📁 أو اسحب ملف ترجمة هنا — أو اضغط لاختيار ملف <b>txt / srt / vtt</b>
+<input type="file" id="fileInput" accept=".txt,.srt,.vtt" class="hidden">
+</div>
+<p class="muted" id="fileInfo"></p>
+<div class="row">
+<select id="sumLen">
+<option value="short">📄 ملخص قصير (3–5 جمل)</option>
+<option value="medium" selected>📄 ملخص متوسط (6–9 جمل)</option>
+<option value="long">📄 ملخص مطوّل (10–14 جملة)</option>
+</select>
+<select id="langHint">
+<option value="ar">النص بالعربية</option>
+<option value="en">النص بالإنجليزية</option>
+<option value="mix">مختلط</option>
+</select>
+</div>
+<div class="row">
+<button class="btn" onclick="summarize()">✨ لخّص الفيديو</button>
+<button class="btn ghost" onclick="clearInput()">🧹 مسح النص</button>
+</div>
+<p class="muted">💡 <b>كيف تحصل على النص؟</b> في يوتيوب: افتح الفيديو ← النقاط الثلاث ← «إظهار النص» ← انسخ النص. أو استخدم أي أداة تفريغ صوتي خارجية ثم الصق الناتج هنا.</p>
+</div>
+
+<div id="resultArea"></div>
+
+<div class="card">
+<h2>🕘 سجل الملخصات</h2>
+<p class="muted">كل ملخص تولّده يُحفظ هنا تلقائيًا على جهازك (النص الأصلي لا يُحفظ كاملًا — فقط الملخص والنقاط).</p>
+<div class="row">
+<input id="histSearch" placeholder="🔍 ابحث في سجل الملخصات…" oninput="renderHistory()">
+<button class="btn ghost" onclick="clearHistory()">🗑️ مسح السجل</button>
+</div>
+<div id="histList"></div>
+</div>
+</main>
+<footer>ملخص الفيديو — نسخة مستقلة تعمل دون اتصال بالإنترنت · التلخيص استخلاصي داخل متصفحك، وبياناتك محفوظة محليًا فقط</footer>
+
 <script>
-const KEY='bot_mlkhs-lfydyw';
-function load(){const s=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('saved').innerHTML=s.length?s.map((x,i)=>'<div class="item"><span>'+x+'</span><button onclick="delItem('+i+')">✕</button></div>').join(''):'<p>لا شيء محفوظ بعد.</p>';}
-function delItem(i){const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.splice(i,1);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function saveItem(){const v=document.getElementById('inp').value.trim();if(!v){alert('اكتب شيئاً أولاً');return;}const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.unshift(new Date().toLocaleString('ar-EG')+' — '+v);localStorage.setItem(KEY,JSON.stringify(s));load();}
-function run(){
- const t=document.getElementById('inp').value.trim();
- if(!t){alert('اكتب شيئاً أولاً');return;}
- const kind='analysis';
- let html='';
- if(kind==='plan'){const steps=['حدد هدف "'+t+'" في سطر واحد','قسّم العمل لأجزاء رئيسية','جهّز الأدوات والمصادر','ابدأ بأسهل جزء','أكمل باقي الأجزاء','راجع كل جزء لوحده','اجمع النتيجة النهائية','راجعها مرة أخيرة'];html='<h3>الخطة:</h3>'+steps.map(s=>'<div class="card">✓ '+s+'</div>').join('');}
- else if(kind==='analysis'){html='<div class="card"><b>الحكم الأولي:</b> الموضوع يحتاج مراجعة دقيقة قبل القرار.<br><b>نقاط القوة:</b> الفكرة واضحة وقابلة للتنفيذ.<br><b>نقاط الخطر:</b> راجع التفاصيل والشروط الخفية والتكاليف.<br><b>درجة الخطر التقديرية:</b> متوسطة — راجع بنفسك قبل الالتزام.<br><b>الخطوة التالية:</b> اكتب 3 أسئلة تريد إجابتها قبل أن تقرر.</div>';}
- else if(kind==='agent'){html='<div class="card"><b>الوكيل:</b> '+t+'<br><b>الهدف:</b> تنفيذ المهمة كما وصفتها.<br><b>الصلاحيات المسموحة:</b> القراءة والتحليل والاقتراح.<br><b>الممنوع:</b> إرسال أو دفع أو تغيير دون موافقتك.<br><b>شرط التنبيه:</b> عند أي نتيجة مهمة أو خطر.<br><b>أول فحص:</b> تم الآن — لا جديد عاجل، وسيُعاد الفحص يدوياً عند فتح الصفحة.</div>';}
- else {html='<div class="card"><b>تم الحفظ والتحليل:</b> '+t+'<br>راجع سجلك المحفوظ بالأسفل، وكرر التسجيل مع كل تطور جديد لتظهر الصورة كاملة مع الوقت.</div>';}
- document.getElementById('out').innerHTML=html;
+const $=id=>document.getElementById(id);
+const KEY='vs_history';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let history=[];
+try{history=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){history=[]}
+const saveHist=()=>localStorage.setItem(KEY,JSON.stringify(history.slice(0,50)));
+let lastSummary=null;
+
+/* ---------- file input ---------- */
+const dz=$('dropZone'),fi=$('fileInput');
+dz.addEventListener('click',()=>fi.click());
+['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.background='#dbe7f3'}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.background=''}));
+dz.addEventListener('drop',e=>{if(e.dataTransfer.files.length)readFile(e.dataTransfer.files[0])});
+fi.addEventListener('change',()=>{if(fi.files.length)readFile(fi.files[0])});
+function readFile(f){
+ if(!/\.(txt|srt|vtt)$/i.test(f.name))return alert('الملف يجب أن يكون txt أو srt أو vtt');
+ const r=new FileReader();
+ r.onload=()=>{
+  let text=String(r.result||'');
+  if(/\.srt$/i.test(f.name)||/\.vtt$/i.test(f.name))text=stripSubs(text);
+  $('transcript').value=text;
+  $('fileInfo').textContent='📄 تم تحميل: '+f.name+' ('+text.length.toLocaleString('ar-EG')+' حرف، '+countWords(text)+' كلمة)';
+ };
+ r.readAsText(f,'UTF-8');
 }
-load();
+function stripSubs(t){
+ return t.split(/\r?\n/).filter(line=>{
+  const s=line.trim();
+  if(!s)return false;
+  if(/^WEBVTT/i.test(s))return false;
+  if(/^\d+$/.test(s))return false;
+  if(/^\d{1,2}:\d{2}(:\d{2})?([.,]\d+)?\s*-->\s*\d{1,2}:\d{2}/.test(s))return false;
+  if(/^NOTE\b/i.test(s))return false;
+  return true;
+ }).join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+}
+function clearInput(){$('transcript').value='';$('fileInfo').textContent='';$('resultArea').innerHTML='';}
+
+/* ---------- extractive summarizer ---------- */
+const AR_STOP=new Set('من في إلى على أن إن ما لا لم لن ثم أو و لكن لكنه كما هو هي هم هن كان كانت يكون تكون الذي التي الذين اللاتي هذا هذه ذلك تلك هنا هناك كل بعض غير بعد قبل عند لدى مع بين دون حول عن منذ حتى إذا إذ لو أما أما إنما قد لقد سوف سين هذا هو هل يا أي أين كيف متى لماذا لأن بسبب رغم رغم أن ومن خلال يتم تم يكون تكون كانت بأن بأنه بأنها وكما وهو وهي وهم وهن ونحن وأنتم وأنتن أنا نحن أنت أنتم هو'.split(' '));
+const EN_STOP=new Set(('the a an and or but of to in on for with as at by from is are was were be been being it its this that these those he she they we you i me my our your his her their not no do does did have has had will would can could should may might then than so such if when while about into over under after before between through during each few more most other some any all also just only very really'.split(' ')));
+function countWords(t){return t.trim().split(/\s+/).filter(Boolean).length}
+function splitSentences(t){
+ // تقسيم على علامات نهاية الجملة العربية والإنجليزية مع الحفاظ على الجملة
+ const parts=t.replace(/\s+/g,' ').split(/(?<=[.!؟?])\s+|(?<=[.!؟?]\s*["”»')\]])\s+/);
+ const out=[];
+ for(const p of parts){
+  const s=p.trim();
+  if(s.length<15)continue;
+  out.push(s);
+ }
+ return out;
+}
+function tokenize(s){
+ return s.replace(/[.,!?؟;:،«»""''()\[\]{}<>«»\-–—\/\\|@#\$%\^&\*_=+~`]/g,' ')
+  .split(/\s+/).filter(w=>w.length>1&&!AR_STOP.has(w)&&!EN_STOP.has(w.toLowerCase()));
+}
+function scoreSentences(sentences){
+ const freq={};
+ sentences.forEach(s=>tokenize(s).forEach(w=>{const k=w.toLowerCase();freq[k]=(freq[k]||0)+1}));
+ return sentences.map((s,i)=>{
+  const toks=tokenize(s);
+  let score=0;
+  toks.forEach(w=>{score+=freq[w.toLowerCase()]||0});
+  if(toks.length)score=score/Math.sqrt(toks.length); // تطبيع بالطول حتى لا تفوز الجمل الطويلة دائمًا
+  // مكافأة للجمل التي تحتوي مؤشرات أهمية
+  if(/مهم|أساسي|رئيسي|الخلاصة|الهدف|النتيجة|أولًا|أخيرًا|important|key|main|conclusion|result|first|finally|summary/i.test(s))score*=1.3;
+  // عقوبة خفيفة للجمل الاستفهامية الطويلة
+  if(s.includes('؟')||s.includes('?'))score*=0.85;
+  return{idx:i,text:s,score};
+ });
+}
+function extractKeyPoints(sentences,scored){
+ const decisionRe=/(قرر|اتفق|سنقوم|يجب أن|سأفعل|سنفعل|قررنا|decided|we will|should|must|action|agree)/i;
+ const decisions=scored.filter(s=>decisionRe.test(s.text)).slice(0,5).map(s=>s.text);
+ const taskRe=/(مهمة|المطلوب|عليك أن|افعل|قم بـ|نفذ|task|todo|need to|do this)/i;
+ const tasks=scored.filter(s=>taskRe.test(s.text)).slice(0,5).map(s=>s.text);
+ return{decisions,tasks};
+}
+function keywords(text,n){
+ const freq={};
+ tokenize(text).forEach(w=>{const k=w.toLowerCase();if(k.length>2)freq[k]=(freq[k]||0)+1});
+ return Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,n||10).map(e=>e[0]);
+}
+
+function summarize(){
+ const raw=$('transcript').value.trim();
+ if(!raw)return alert('الصق نص الفيديو أو ارفع ملف ترجمة أولًا');
+ if(countWords(raw)<30)return alert('النص قصير جدًا للتلخيص — نحتاج 30 كلمة على الأقل');
+ const sentences=splitSentences(raw);
+ if(sentences.length<3)return alert('تعذّر تقسيم النص إلى جمل — تأكد أن النص يحتوي علامات ترقيم (نقطة أو ؟ أو !)');
+ const scored=scoreSentences(sentences);
+ const ranked=scored.slice().sort((a,b)=>b.score-a.score);
+ const want={short:4,medium:7,long:12}[$('sumLen').value]||7;
+ const top=ranked.slice(0,Math.min(want,sentences.length)).sort((a,b)=>a.idx-b.idx);
+ const summaryText=top.map(s=>s.text).join(' ');
+ const {decisions,tasks}=extractKeyPoints(sentences,ranked);
+ const kws=keywords(raw,10);
+ const title=$('videoTitle').value.trim()||('فيديو '+(history.length+1));
+ const words=countWords(raw);
+ const readMin=Math.max(1,Math.round(words/160));
+ const stats={words,sentences:sentences.length,summarySentences:top.length,readMin};
+ lastSummary={id:uid(),title,created:new Date().toLocaleString('ar-EG'),summary:summaryText,keyPoints:top.slice(0,5).map(s=>s.text),decisions,tasks,keywords:kws,stats};
+ history.unshift(lastSummary);saveHist();renderHistory();
+ renderResult(lastSummary,raw);
+}
+
+function renderResult(s,raw){
+ const kwHtml=s.keywords.map(k=>`<span class="kw">${esc(k)}</span>`).join('');
+ $('resultArea').innerHTML=`
+ <div class="card">
+ <h2>✨ ملخص: ${esc(s.title)}</h2>
+ <div>
+  <span class="stat">📝 ${s.stats.words.toLocaleString('ar-EG')} كلمة أصلية</span>
+  <span class="stat">📄 ${s.stats.sentences} جملة</span>
+  <span class="stat">✂️ الملخص: ${s.stats.summarySentences} جمل</span>
+  <span class="stat">⏱️ قراءة النص الأصلي ≈ ${s.stats.readMin} دقيقة</span>
+ </div>
+ <h3>📌 الملخص</h3>
+ <div class="summary">${esc(s.summary)}</div>
+ <h3>🔑 الكلمات المفتاحية</h3>
+ <div>${kwHtml||'<span class="muted">—</span>'}</div>
+ <h3>⭐ أهم النقاط</h3>
+ <ul class="tight">${s.keyPoints.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+ <h3>✅ القرارات الظاهرة في النص</h3>
+ ${s.decisions.length?`<ul class="tight">${s.decisions.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:'<p class="muted">لم تظهر قرارات صريحة في النص (لا توجد عبارات مثل: قررنا / سنقوم / يجب أن).</p>'}
+ <h3>📋 مهام العمل المستخلصة</h3>
+ ${s.tasks.length?`<ul class="tight">${s.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="muted">لم تظهر مهام صريحة في النص (لا توجد عبارات مثل: المطلوب / مهمة / قم بـ).</p>'}
+ <div class="row" style="margin-top:12px">
+  <button class="btn" onclick="copySummary()">📋 نسخ الملخص</button>
+  <button class="btn gold" onclick="downloadSummary()">⬇️ تنزيل الملخص (.txt)</button>
+  <button class="btn ghost" onclick="downloadSummary('md')">⬇️ تنزيل (.md)</button>
+ </div>
+ <p class="muted">⚠️ الملخص استخلاصي: الجمل أعلاه مقتبسة حرفيًا من النص الأصلي، مرتبة حسب أهميتها الإحصائية. راجع النص الأصلي قبل الاعتماد على الملخص في قرار مهم.</p>
+ </div>`;
+ $('resultArea').scrollIntoView({behavior:'smooth'});
+}
+function summaryPlain(s){
+ return 'ملخص الفيديو: '+s.title+'\nتاريخ التلخيص: '+s.created+'\n\n— الملخص —\n'+s.summary+
+ '\n\n— أهم النقاط —\n'+s.keyPoints.map(p=>'• '+p).join('\n')+
+ '\n\n— القرارات —\n'+(s.decisions.length?s.decisions.map(d=>'• '+d).join('\n'):'لا قرارات صريحة')+
+ '\n\n— مهام العمل —\n'+(s.tasks.length?s.tasks.map(t=>'• '+t).join('\n'):'لا مهام صريحة')+
+ '\n\n— الكلمات المفتاحية —\n'+s.keywords.join('، ');
+}
+function summaryMarkdown(s){
+ return '# ملخص الفيديو: '+s.title+'\n\n_تاريخ التلخيص: '+s.created+'_\n\n## الملخص\n\n'+s.summary+
+ '\n\n## أهم النقاط\n\n'+s.keyPoints.map(p=>'- '+p).join('\n')+
+ '\n\n## القرارات\n\n'+(s.decisions.length?s.decisions.map(d=>'- '+d).join('\n'):'_لا قرارات صريحة_')+
+ '\n\n## مهام العمل\n\n'+(s.tasks.length?s.tasks.map(t=>'- '+t).join('\n'):'_لا مهام صريحة_')+
+ '\n\n## الكلمات المفتاحية\n\n'+s.keywords.join('، ')+'\n';
+}
+function copySummary(){
+ if(!lastSummary)return;
+ navigator.clipboard.writeText(summaryPlain(lastSummary)).then(()=>alert('تم نسخ الملخص ✅')).catch(()=>prompt('انسخ الملخص:',summaryPlain(lastSummary)));
+}
+function downloadSummary(fmt){
+ if(!lastSummary)return;
+ const isMd=fmt==='md';
+ const blob=new Blob([isMd?summaryMarkdown(lastSummary):summaryPlain(lastSummary)],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='summary-'+lastSummary.id+(isMd?'.md':'.txt');a.click();URL.revokeObjectURL(a.href);
+}
+
+/* ---------- history ---------- */
+function renderHistory(){
+ const q=($('histSearch').value||'').trim();
+ const list=history.filter(h=>!q||(h.title+h.summary+h.keyPoints.join(' ')).includes(q));
+ $('histList').innerHTML=list.length?list.map(h=>`
+ <div class="item"><div class="txt">
+  <b>${esc(h.title)}</b> <span class="muted">(${esc(h.created)} · ${h.stats.summarySentences} جمل ملخص من ${h.stats.sentences} جملة)</span><br>
+  ${esc(h.summary.slice(0,220))}${h.summary.length>220?'…':''}
+ </div>
+ <button class="btn ghost small" onclick="showHistory('${h.id}')">👁️ عرض</button>
+ <button class="btn ghost small" onclick="copyHistory('${h.id}')">📋 نسخ</button>
+ <button class="btn ghost small" onclick="delHistory('${h.id}')">🗑️</button>
+ </div>`).join(''):'<p class="empty">لا ملخصات محفوظة بعد.</p>';
+}
+function showHistory(id){
+ const h=history.find(x=>x.id===id);if(!h)return;
+ lastSummary=h;renderResult(h,'');
+}
+function copyHistory(id){
+ const h=history.find(x=>x.id===id);if(!h)return;
+ navigator.clipboard.writeText(summaryPlain(h)).then(()=>alert('تم النسخ ✅'));
+}
+function delHistory(id){history=history.filter(x=>x.id!==id);saveHist();renderHistory();}
+function clearHistory(){if(!confirm('مسح كل سجل الملخصات؟'))return;history=[];saveHist();renderHistory();}
+
+renderHistory();
 </script>
 </body>
 </html>
