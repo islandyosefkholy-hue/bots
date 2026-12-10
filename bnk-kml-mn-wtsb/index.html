@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>بنك كامل من واتساب</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;line-height:1.7}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+label{font-weight:700;color:#0B2B4A;font-size:15px}
+.chat{background:#e7f0e4;border-radius:12px;padding:12px}
+.msg{background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;border:1px solid #dbe4ea}
+.msg.me{background:#dcf8c6;border-color:#bfe3a8}
+.bar{height:16px;background:#e8e0cc;border-radius:8px;overflow:hidden;margin:4px 0}
+.bar>i{display:block;height:100%;background:#0B2B4A}
+.bar.gold>i{background:#C9A227}
+.big{font-size:32px;font-weight:800;color:#0B2B4A}
+.pos{color:#1a7a2e}.neg{color:#b3261e}
+</style></head><body>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>💬 بنك كامل من واتساب</h1><p>كلّم فلوسك بالعامية — «دفعت ٢٠٠ كهربا» وهو يفهم ويسجّل</p></header>
+<main>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> هذه النسخة صفحة مستقلة — <b>ليست متصلة بواتساب ولا بأي بنك</b>. تبدأ من <b>رصيد صفر</b> وتسجّل فقط ما تكتبه أنت هنا. الأرقام أدناه من إدخالاتك أنت، وليست أرصدة حقيقية.</div>
+
+<div class="card"><h3>💬 كلّم البنك</h3>
+<div class="chat" id="chatLog"><div class="msg">أهلاً يا بابا 👋 أنا بنكك من واتساب. اكتب بالعامية زي: <b>«قبضت 5000»</b> أو <b>«دفعت 200 كهربا»</b> أو <b>«عليّا 300 لأحمد»</b> أو <b>«ليّا 150 عند محمد»</b> أو <b>«حوش 1000 للعمرة»</b>.</div></div>
+<div class="row"><input id="chatIn" placeholder="اكتب بالعامية... مثال: دفعت 250 سوبر ماركت" onkeydown="if(event.key==='Enter')sendChat()"><button class="go" style="flex:0 0 auto" onclick="sendChat()">إرسال</button></div>
+<p><small>أمثلة يفهمها: قبضت / دفعت / اشتريت / عليّا / ليّا عند / حوش / سددت • التصنيفات: أكل، مواصلات، كهربا، نت، إيجار، صحة، تسوق، ترفيه، أخرى.</small></p>
+</div>
+
+<div class="tabs">
+<button class="on" onclick="tab('t1',this)">💰 حسابي</button>
+<button onclick="tab('t2',this)">🧾 فواتير (عليك وليك)</button>
+<button onclick="tab('t3',this)">🎯 ادخار بأهداف</button>
+<button onclick="tab('t4',this)">📊 تقرير شهري</button>
+</div>
+
+<div class="tabpane on" id="t1">
+<div class="card"><h3>💰 حسابي</h3>
+<div>الرصيد الحالي: <span class="big" id="bal">0</span> جنيه</div>
+<p>إجمالي الداخل: <b class="pos" id="inTot">0</b> • إجمالي المصروف: <b class="neg" id="outTot">0</b></p>
+<button class="sec" onclick="resetBank()">تصفير البنك (مسح كل شيء)</button>
+<h3>آخر الحركات</h3><div id="txns"></div></div>
+</div>
+
+<div class="tabpane" id="t2">
+<div class="card"><h3>🧾 فواتير — عليك وليك</h3>
+<div class="row">
+<div><label>الوصف</label><input id="bDesc" placeholder="مثال: فاتورة كهربا ديسمبر"></div>
+<div><label>المبلغ</label><input id="bAmt" type="number" min="0" placeholder="200"></div>
+</div>
+<div class="row">
+<div><label>النوع</label><select id="bType"><option value="owe">عليك (تدفعها)</option><option value="owed">ليك (تستلمها)</option></select></div>
+<div><label>الطرف</label><input id="bWho" placeholder="مثال: أحمد / شركة الكهربا"></div>
+</div>
+<button class="go" onclick="addBill()">إضافة</button>
+<p>إجمالي عليك: <b class="neg" id="oweTot">0</b> • إجمالي ليك: <b class="pos" id="owedTot">0</b></p>
+<div id="bills"></div></div>
+</div>
+
+<div class="tabpane" id="t3">
+<div class="card"><h3>🎯 ادخار بأهداف</h3>
+<div class="row">
+<div><label>اسم الهدف</label><input id="gName" placeholder="مثال: العمرة"></div>
+<div><label>الهدف (جنيه)</label><input id="gTarget" type="number" min="0" placeholder="10000"></div>
+</div>
+<button class="go" onclick="addGoal()">إضافة هدف</button>
+<div id="goals"></div></div>
+</div>
+
+<div class="tabpane" id="t4">
+<div class="card"><h3>📊 تقرير شهري</h3>
+<label>الشهر</label><input id="repMonth" type="month">
+<button class="go" onclick="renderReport()">عرض التقرير</button>
+<div id="report"></div></div>
+</div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط • ليست بنكاً حقيقياً ولا متصلة بواتساب</footer>
+<script>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function num(x){return Number(x)||0}
+function fmt(n){return Number(n).toLocaleString('ar-EG')}
+function bank(){return load('wabank',{txns:[],bills:[],goals:[],chat:[]})}
+function saveBank(b){save('wabank',b)}
+var CATS=[['كهربا','كهرباء'],['نت','إنترنت'],['أكل','طعام'],['سوبر ماركت','طعام'],['مواصلات','مواصلات'],['بنزين','مواصلات'],['إيجار','سكن'],['صحة','صحة'],['دواء','صحة'],['تسوق','تسوق'],['ملابس','تسوق'],['ترفيه','ترفيه'],['سينما','ترفيه'],['راتب','دخل'],['قبض','دخل']];
+function detectCat(t){
+  for(var i=0;i<CATS.length;i++){if(t.indexOf(CATS[i][0])>-1)return CATS[i][1]}
+  return 'أخرى';
+}
+function replyBot(text){var b=bank(); b.chat.push({me:false,text:text}); saveBank(b); renderChat();}
+function sendChat(){
+  var inp=document.getElementById('chatIn'); var t=inp.value.trim(); if(!t)return;
+  var b=bank(); b.chat.push({me:true,text:t});
+  var m=t.match(/(\d[\d,\.]*)/); var amt=m?parseFloat(m[1].replace(/,/g,'')):0;
+  var ans='';
+  if(/عليّا|عليا|عليّ|علي/.test(t)&&amt){
+    var who=(t.match(/ل([^\d]+)$/)||[])[1]; who=who?who.trim():'غير محدد';
+    b.bills.push({desc:'دين عليك — '+t,amt:amt,type:'owe',who:who,paid:false,at:new Date().toLocaleString('ar-EG')});
+    ans='سجلت إن عليك '+fmt(amt)+' جنيه لـ '+who+'. هتلاقيها في تبويب «فواتير».';
+  } else if(/ليّا|ليا|ليّ|لي |عند/.test(t)&&amt){
+    var who2=(t.match(/عند\s+([^\d]+)/)||[])[1]; who2=who2?who2.trim():'غير محدد';
+    b.bills.push({desc:'دين ليك — '+t,amt:amt,type:'owed',who:who2,paid:false,at:new Date().toLocaleString('ar-EG')});
+    ans='سجلت إن ليك '+fmt(amt)+' جنيه عند '+who2+'. هتلاقيها في تبويب «فواتير».';
+  } else if(/حوش|ادخر|وفّر|وفر/.test(t)&&amt){
+    var g=b.goals[0];
+    if(g){g.saved=num(g.saved)+amt; ans='حوّشت '+fmt(amt)+' جنيه لهدف «'+g.name+'» — وصلت '+fmt(g.saved)+' من '+fmt(g.target)+' ('+Math.round(g.saved/num(g.target)*100)+'%).';}
+    else{ans='ما عندكش هدف ادخار بعد — أنشئ هدفاً من تبويب «ادخار» الأول، وبعدها قول «حوش».';}
+    b.txns.push({text:'تحويل للادخار — '+t,amt:-amt,cat:'ادخار',at:new Date().toISOString()});
+  } else if(/قبضت|قبض|دخل|استلمت|راتب/.test(t)&&amt){
+    b.txns.push({text:t,amt:amt,cat:detectCat(t),at:new Date().toISOString()});
+    ans='تم ✅ دخل '+fmt(amt)+' جنيه ('+detectCat(t)+'). رصيدك دلوقتي '+fmt(balance(b))+'.';
+  } else if(/دفعت|اشتريت|صرفت|دفع/.test(t)&&amt){
+    b.txns.push({text:t,amt:-amt,cat:detectCat(t),at:new Date().toISOString()});
+    ans='تم ✅ صرفت '+fmt(amt)+' جنيه ('+detectCat(t)+'). رصيدك دلوقتي '+fmt(balance(b))+'.';
+  } else if(/رصيد|كام معايا|معايا كام/.test(t)){
+    ans='رصيدك الحالي '+fmt(balance(b))+' جنيه. الداخل '+fmt(inTot(b))+' والمصروف '+fmt(outTot(b))+'.';
+  } else if(amt){
+    ans='شفت مبلغ '+fmt(amt)+' جنيه بس مش فاهم العملية — جرّب: «قبضت '+amt+'» أو «دفعت '+amt+' أكل».';
+  } else {
+    ans='تمام، سمعتك 👍 جرّب تكتب مبلغ مع العملية، زي «دفعت 200 كهربا» أو «قبضت 5000».';
+  }
+  b.chat.push({me:false,text:ans});
+  saveBank(b); inp.value=''; renderAll();
+}
+function balance(b){return b.txns.reduce(function(s,x){return s+num(x.amt)},0)}
+function inTot(b){return b.txns.filter(function(x){return x.amt>0}).reduce(function(s,x){return s+x.amt},0)}
+function outTot(b){return b.txns.filter(function(x){return x.amt<0}).reduce(function(s,x){return s-x.amt},0)}
+function renderChat(){
+  var b=bank();
+  var el=document.getElementById('chatLog');
+  var base='<div class="msg">أهلاً يا بابا 👋 أنا بنكك من واتساب. اكتب بالعامية زي: <b>«قبضت 5000»</b> أو <b>«دفعت 200 كهربا»</b> أو <b>«عليّا 300 لأحمد»</b> أو <b>«ليّا 150 عند محمد»</b> أو <b>«حوش 1000 للعمرة»</b>.</div>';
+  el.innerHTML=base+b.chat.map(function(x){return '<div class="msg'+(x.me?' me':'')+'">'+esc(x.text)+'</div>'}).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function renderAccount(){
+  var b=bank();
+  document.getElementById('bal').textContent=fmt(balance(b));
+  document.getElementById('inTot').textContent=fmt(inTot(b));
+  document.getElementById('outTot').textContent=fmt(outTot(b));
+  document.getElementById('txns').innerHTML=b.txns.length?b.txns.slice().reverse().map(function(x){
+    return '<div class="item"><span class="'+(x.amt>=0?'pos':'neg')+'"><b>'+(x.amt>=0?'+':'−')+fmt(Math.abs(x.amt))+'</b></span> جنيه — <span class="badge">'+esc(x.cat)+'</span><br>'+esc(x.text)+'<br><small>'+esc(new Date(x.at).toLocaleString('ar-EG'))+'</small></div>';
+  }).join(''):'لا حركات بعد — ابدأ من المحادثة فوق: «قبضت 5000».';
+}
+function renderBills(){
+  var b=bank();
+  document.getElementById('oweTot').textContent=fmt(b.bills.filter(function(x){return x.type==='owe'&&!x.paid}).reduce(function(s,x){return s+num(x.amt)},0));
+  document.getElementById('owedTot').textContent=fmt(b.bills.filter(function(x){return x.type==='owed'&&!x.paid}).reduce(function(s,x){return s+num(x.amt)},0));
+  document.getElementById('bills').innerHTML=b.bills.length?b.bills.map(function(x,i){
+    return '<div class="item"><b>'+esc(x.desc)+'</b> — '+fmt(x.amt)+' جنيه — '+(x.type==='owe'?'عليك':'ليك')+' — '+esc(x.who)+'<br><small>'+esc(x.at)+'</small> '+(x.paid?'<span class="badge">✅ مسددة</span>':'<button class="sec" onclick="payBill('+i+')">تسديد</button>')+'</div>';
+  }).join(''):'لا فواتير مسجلة.';
+}
+function payBill(i){var b=bank(); var x=b.bills[i]; x.paid=true; if(x.type==='owe'){b.txns.push({text:'سداد: '+x.desc,amt:-num(x.amt),cat:'فواتير',at:new Date().toISOString()});} else {b.txns.push({text:'تحصيل: '+x.desc,amt:num(x.amt),cat:'فواتير',at:new Date().toISOString()});} saveBank(b); renderAll();}
+function addBill(){
+  var d=document.getElementById('bDesc').value.trim(), a=num(document.getElementById('bAmt').value);
+  if(!d||!a){alert('اكتب الوصف والمبلغ');return}
+  var b=bank(); b.bills.push({desc:d,amt:a,type:document.getElementById('bType').value,who:document.getElementById('bWho').value.trim()||'غير محدد',paid:false,at:new Date().toLocaleString('ar-EG')});
+  saveBank(b); document.getElementById('bDesc').value=''; document.getElementById('bAmt').value=''; renderAll();
+}
+function renderGoals(){
+  var b=bank();
+  document.getElementById('goals').innerHTML=b.goals.length?b.goals.map(function(g,i){
+    var pct=g.target?Math.min(100,Math.round(num(g.saved)/num(g.target)*100)):0;
+    return '<div class="item"><b>'+esc(g.name)+'</b> — '+fmt(g.saved)+' من '+fmt(g.target)+' جنيه ('+pct+'%)<div class="bar gold"><i style="width:'+pct+'%"></i></div><input type="number" id="addSave'+i+'" placeholder="أضف مبلغاً" style="max-width:200px"><button class="sec" onclick="addSave('+i+')">حوش هنا</button></div>';
+  }).join(''):'لا أهداف ادخار بعد.';
+}
+function addGoal(){
+  var n=document.getElementById('gName').value.trim(), t=num(document.getElementById('gTarget').value);
+  if(!n||!t){alert('اكتب اسم الهدف والمبلغ');return}
+  var b=bank(); b.goals.push({name:n,target:t,saved:0}); saveBank(b);
+  document.getElementById('gName').value=''; document.getElementById('gTarget').value=''; renderAll();
+}
+function addSave(i){var b=bank(); var a=num(document.getElementById('addSave'+i).value); if(!a)return; b.goals[i].saved=num(b.goals[i].saved)+a; b.txns.push({text:'ادخار لهدف '+b.goals[i].name,amt:-a,cat:'ادخار',at:new Date().toISOString()}); saveBank(b); renderAll();}
+function renderReport(){
+  var b=bank(); var m=document.getElementById('repMonth').value;
+  if(!m){document.getElementById('report').innerHTML='<div class="note">اختر الشهر أولاً.</div>';return}
+  var rows=b.txns.filter(function(x){return x.at.slice(0,7)===m});
+  if(!rows.length){document.getElementById('report').innerHTML='<div class="note">لا حركات في هذا الشهر.</div>';return}
+  var inn=rows.filter(function(x){return x.amt>0}).reduce(function(s,x){return s+x.amt},0);
+  var out=rows.filter(function(x){return x.amt<0}).reduce(function(s,x){return s-x.amt},0);
+  var cats={}; rows.filter(function(x){return x.amt<0}).forEach(function(x){cats[x.cat]=(cats[x.cat]||0)-x.amt});
+  var max=Math.max.apply(null,Object.keys(cats).map(function(k){return cats[k]}).concat([1]));
+  var html='<p>📅 تقرير <b>'+esc(m)+'</b> — الداخل: <b class="pos">'+fmt(inn)+'</b> • المصروف: <b class="neg">'+fmt(out)+'</b> • الصافي: <b>'+fmt(inn-out)+'</b> جنيه</p>';
+  Object.keys(cats).sort(function(a,c){return cats[c]-cats[a]}).forEach(function(k){
+    html+='<div>'+esc(k)+' — '+fmt(cats[k])+' جنيه ('+Math.round(cats[k]/out*100)+'%)<div class="bar"><i style="width:'+Math.round(cats[k]/max*100)+'%"></i></div></div>';
+  });
+  html+='<p><small>التقرير مبني على ما سجلته أنت فقط في هذه الصفحة.</small></p>';
+  document.getElementById('report').innerHTML=html;
+}
+function resetBank(){if(!confirm('مسح كل بيانات البنك؟'))return; saveBank({txns:[],bills:[],goals:[],chat:[]}); renderAll();}
+function renderAll(){renderChat(); renderAccount(); renderBills(); renderGoals();}
+(function(){var m=document.getElementById('repMonth'); var d=new Date(); m.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); renderAll();})();
+</script></body></html>

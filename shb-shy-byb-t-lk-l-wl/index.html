@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>صاحب صحي بيبعت لك الأول</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;line-height:1.7}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.alert{background:#fdecea;border:1px solid #f5c6c6;border-radius:10px;padding:12px;margin:12px 0}
+.ok{background:#e8f5e9;border:1px solid #b9dfc0;border-radius:10px;padding:12px;margin:12px 0}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+label{font-weight:700;color:#0B2B4A;font-size:15px}
+.bar{height:16px;background:#e8e0cc;border-radius:8px;overflow:hidden;margin:4px 0}
+.bar>i{display:block;height:100%;background:#0B2B4A}
+.bar.gold>i{background:#C9A227}
+.big{font-size:28px;font-weight:800;color:#0B2B4A}
+</style></head><body>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>💚 صاحب صحي بيبعت لك الأول</h1><p>يراقب نومك وخطواتك وطاقتك — وينبّهك قبل ما تتعب</p></header>
+<main>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> هذا البوت <b>ليس طبيباً ولا بديلاً عن الطبيب</b>، ولا يشخّص ولا يصف علاجاً. تنبيهاته مبنية فقط على الأرقام التي تسجّلها أنت هنا، وهي إرشادات عامة. عند أي أعراض مقلقة راجع طبيباً فوراً.</div>
+
+<div class="card"><h3>🔔 تنبيهاتي الاستباقية</h3><div id="alerts"></div></div>
+
+<div class="tabs">
+<button class="on" onclick="tab('t1',this)">📝 تسجيل اليوم</button>
+<button onclick="tab('t2',this)">📈 الأنماط والرسوم</button>
+<button onclick="tab('t3',this)">🎯 أهدافي</button>
+<button onclick="tab('t4',this)">❓ اسألني عن صحتك</button>
+</div>
+
+<div class="tabpane on" id="t1">
+<div class="card"><h3>📝 سجّل يومك</h3>
+<div class="row">
+<div><label>التاريخ</label><input id="dDate" type="date"></div>
+<div><label>ساعات النوم</label><input id="dSleep" type="number" min="0" max="16" step="0.5" placeholder="7"></div>
+</div>
+<div class="row">
+<div><label>خطوات المشي</label><input id="dSteps" type="number" min="0" placeholder="8000"></div>
+<div><label>أكواب الماء</label><input id="dWater" type="number" min="0" max="20" placeholder="6"></div>
+</div>
+<div class="row">
+<div><label>الطاقة (1–5)</label><select id="dEnergy"><option value="5">5 — ممتاز</option><option value="4">4 — جيد</option><option value="3" selected>3 — عادي</option><option value="2">2 — منخفض</option><option value="1">1 — منهك</option></select></div>
+<div><label>دقائق النشاط/الرياضة</label><input id="dActive" type="number" min="0" placeholder="30"></div>
+</div>
+<label>أعراض اليوم (اختياري — افصل بفاصلة)</label>
+<input id="dSymptoms" placeholder="مثال: صداع، إرهاق، ألم ظهر">
+<label>ملاحظة (اختياري)</label>
+<input id="dNote" placeholder="مثال: سهرت بسبب السفر">
+<button class="go" onclick="saveDay()">حفظ اليوم</button>
+<div id="dayOut"></div>
+<h3>سجل الأيام</h3><div id="days"></div>
+</div>
+</div>
+
+<div class="tabpane" id="t2">
+<div class="card"><h3>📈 أنماطك (من تسجيلاتك)</h3><div id="patterns"></div></div>
+<div class="card"><h3>📊 آخر 14 يوماً</h3><div id="charts"></div></div>
+</div>
+
+<div class="tabpane" id="t3">
+<div class="card"><h3>🎯 أهداف قابلة للتعديل</h3>
+<div class="row">
+<div><label>هدف النوم (ساعات)</label><input id="gSleep" type="number" step="0.5" min="4" max="12"></div>
+<div><label>هدف الخطوات</label><input id="gSteps" type="number" step="500" min="1000"></div>
+</div>
+<div class="row">
+<div><label>هدف الماء (أكواب)</label><input id="gWater" type="number" min="1" max="16"></div>
+<div><label>هدف النشاط (دقيقة)</label><input id="gActive" type="number" min="0"></div>
+</div>
+<button class="go" onclick="saveGoals()">حفظ الأهداف</button>
+<div id="goalProg"></div></div>
+</div>
+
+<div class="tabpane" id="t4">
+<div class="card"><h3>❓ اسألني — إجابات مبنية على أرقامك فقط</h3>
+<input id="q" placeholder="مثال: نومي عامل إزاي؟ أو: ليه طاقتي منخفضة؟">
+<button class="go" onclick="ask()">اسأل</button>
+<div id="ans"></div>
+<p><small>أسئلة مقترحة: «نومي عامل إزاي؟» • «خطواتي كافية؟» • «بشرب مية كفاية؟» • «فيه أعراض متكررة؟» • «طاقتي عاملة إزاي؟»</small></p>
+</div>
+</div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط • ليست استشارة طبية</footer>
+<script>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function num(x){return Number(x)||0}
+function fmt(n){return Math.round(n*10)/10}
+function data(){return load('health_days',[])}
+function saveData(d){save('health_days',d)}
+function goals(){return load('health_goals',{sleep:7,steps:8000,water:8,active:30})}
+function saveGoals(){
+  var g={sleep:num(document.getElementById('gSleep').value)||7,steps:num(document.getElementById('gSteps').value)||8000,water:num(document.getElementById('gWater').value)||8,active:num(document.getElementById('gActive').value)||30};
+  save('health_goals',g); renderAll(); alert('تم حفظ الأهداف');
+}
+function saveDay(){
+  var date=document.getElementById('dDate').value;
+  if(!date){alert('اختر التاريخ');return}
+  var rec={date:date,sleep:num(document.getElementById('dSleep').value),steps:num(document.getElementById('dSteps').value),water:num(document.getElementById('dWater').value),energy:num(document.getElementById('dEnergy').value),active:num(document.getElementById('dActive').value),symptoms:document.getElementById('dSymptoms').value.trim(),note:document.getElementById('dNote').value.trim()};
+  var d=data(); var i=d.findIndex(function(x){return x.date===date});
+  if(i>=0)d[i]=rec; else d.push(rec);
+  d.sort(function(a,b){return a.date<b.date?-1:1});
+  saveData(d);
+  document.getElementById('dayOut').innerHTML='<div class="ok">✅ تم حفظ يوم '+esc(date)+'.</div>';
+  renderAll();
+}
+function avg(arr,f){if(!arr.length)return 0; return arr.reduce(function(s,x){return s+num(x[f])},0)/arr.length}
+function lastN(n){return data().slice(-n)}
+function renderAlerts(){
+  var d=data(); var el=document.getElementById('alerts');
+  if(!d.length){el.innerHTML='<div class="note">لا تسجيلات بعد — سجّل يومك من تبويب «تسجيل اليوم» وستظهر التنبيهات هنا.</div>';return}
+  var g=goals(); var out=[];
+  var l3=lastN(3);
+  if(l3.length===3&&l3.every(function(x){return num(x.sleep)<6}))out.push('😴 <b>نومك أقل من 6 ساعات 3 أيام متتالية</b> — حاول تنام بدري الليلة، وقلل الشاشات قبل النوم بساعة.');
+  if(l3.length===3&&l3.every(function(x){return num(x.energy)<=2}))out.push('🔋 <b>طاقتك منخفضة (2 أو أقل) 3 أيام متتالية</b> — راجع نومك وشرب الماء، ولو استمرت راجع طبيباً.');
+  if(l3.length===3&&l3.every(function(x){return num(x.water)<4}))out.push('💧 <b>شرب الماء أقل من 4 أكواب 3 أيام متتالية</b> — هدفك '+g.water+' أكواب؛ خلي زجاجة ماء جنبك طول اليوم.');
+  var today=d[d.length-1];
+  if(num(today.sleep)<g.sleep-1)out.push('🌙 أمس نمت '+fmt(today.sleep)+' ساعة فقط (هدفك '+g.sleep+') — عوض الليلة بنوم أبكر.');
+  if(num(today.steps)<g.steps*0.5)out.push('🚶 خطواتك أمس '+num(today.steps)+' فقط — أقل من نصف هدفك ('+g.steps+'). مشية 20 دقيقة تفرق.');
+  var symCount={}; d.forEach(function(x){x.symptoms.split(/،|,/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(s){symCount[s]=(symCount[s]||0)+1})});
+  Object.keys(symCount).forEach(function(s){if(symCount[s]>=3)out.push('⚠️ عرض متكرر: «'+esc(s)+'» ظهر '+symCount[s]+' مرات في تسجيلاتك — لو استمر أو زاد، راجع طبيباً.')});
+  el.innerHTML=out.length?out.map(function(x){return '<div class="alert">'+x+'</div>'}).join(''):'<div class="ok">✅ لا تنبيهات مقلقة من آخر تسجيلاتك — استمر! (التنبيهات مبنية على أرقامك فقط.)</div>';
+}
+function renderDays(){
+  var d=data();
+  document.getElementById('days').innerHTML=d.length?d.slice().reverse().map(function(x){
+    return '<div class="item"><b>'+esc(x.date)+'</b> — 😴 '+fmt(x.sleep)+'س • 🚶 '+num(x.steps)+' خطوة • 💧 '+num(x.water)+' كوب • 🔋 طاقة '+num(x.energy)+'/5 • 🏃 '+num(x.active)+' دقيقة'+(x.symptoms?'<br>أعراض: '+esc(x.symptoms):'')+(x.note?'<br><small>'+esc(x.note)+'</small>':'')+'</div>';
+  }).join(''):'لا أيام مسجلة بعد.';
+}
+function renderPatterns(){
+  var d=data(); var el=document.getElementById('patterns');
+  if(!d.length){el.innerHTML='سجّل أياماً أولاً لترى أنماطك.';return}
+  var g=goals();
+  var html='<p>بناءً على <b>'+d.length+'</b> يوماً مسجلاً:</p>';
+  html+='<p>😴 متوسط النوم: <b>'+fmt(avg(d,'sleep'))+' ساعة</b> (الهدف '+g.sleep+') • 🚶 متوسط الخطوات: <b>'+fmt(avg(d,'steps'))+'</b> (الهدف '+g.steps+') • 💧 متوسط الماء: <b>'+fmt(avg(d,'water'))+' كوب</b> (الهدف '+g.water+') • 🔋 متوسط الطاقة: <b>'+fmt(avg(d,'energy'))+'/5</b></p>';
+  var lowE=d.filter(function(x){return num(x.energy)<=2});
+  var hiE=d.filter(function(x){return num(x.energy)>=4});
+  if(lowE.length&&hiE.length){
+    html+='<p>🔍 في أيام الطاقة المنخفضة كان متوسط نومك <b>'+fmt(avg(lowE,'sleep'))+' ساعة</b>، مقابل <b>'+fmt(avg(hiE,'sleep'))+' ساعة</b> في أيام الطاقة العالية — النوم مرتبط بطاقتك في تسجيلاتك.</p>';
+  }
+  var symCount={}; d.forEach(function(x){x.symptoms.split(/،|,/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(s){symCount[s]=(symCount[s]||0)+1})});
+  var top=Object.keys(symCount).sort(function(a,b){return symCount[b]-symCount[a]}).slice(0,3);
+  if(top.length)html+='<p>⚠️ أكثر الأعراض تكراراً: '+top.map(function(s){return esc(s)+' ('+symCount[s]+' مرات)'}).join('، ')+'.</p>';
+  el.innerHTML=html;
+  var l14=lastN(14);
+  var maxS=Math.max.apply(null,l14.map(function(x){return num(x.steps)}).concat([1]));
+  document.getElementById('charts').innerHTML=l14.map(function(x){
+    return '<div>'+esc(x.date)+' — نوم '+fmt(x.sleep)+'س • خطوات '+num(x.steps)+'<div class="bar"><i style="width:'+Math.round(num(x.steps)/maxS*100)+'%"></i></div>طاقة '+num(x.energy)+'/5 <div class="bar gold"><i style="width:'+(num(x.energy)/5*100)+'%"></i></div></div>';
+  }).join('')||'لا بيانات.';
+}
+function renderGoalProg(){
+  var g=goals();
+  document.getElementById('gSleep').value=g.sleep; document.getElementById('gSteps').value=g.steps;
+  document.getElementById('gWater').value=g.water; document.getElementById('gActive').value=g.active;
+  var d=data(); var el=document.getElementById('goalProg');
+  if(!d.length){el.innerHTML='';return}
+  var t=d[d.length-1];
+  function row(label,val,goal,unit){var p=goal?Math.min(100,Math.round(val/goal*100)):0;return '<div>'+label+': '+fmt(val)+' / '+goal+' '+unit+' ('+p+'%)<div class="bar"><i style="width:'+p+'%"></i></div></div>'}
+  el.innerHTML='<h3>تقدم آخر يوم مسجل ('+esc(t.date)+')</h3>'+row('😴 النوم',t.sleep,g.sleep,'ساعة')+row('🚶 الخطوات',t.steps,g.steps,'خطوة')+row('💧 الماء',t.water,g.water,'كوب')+row('🏃 النشاط',t.active,g.active,'دقيقة');
+}
+function ask(){
+  var q=document.getElementById('q').value.trim(); var d=data();
+  var el=document.getElementById('ans');
+  if(!d.length){el.innerHTML='<div class="note">لا أملك أرقاماً بعد — سجّل أيامك أولاً، وبعدها أجيبك من بياناتك.</div>';return}
+  var a='';
+  if(/نوم|نمت/.test(q)){a='متوسط نومك في تسجيلاتك ('+d.length+' يوم) هو <b>'+fmt(avg(d,'sleep'))+' ساعة</b>، وهدفك '+goals().sleep+' ساعات. '+(avg(d,'sleep')<goals().sleep?'أنت أقل من هدفك في المتوسط — جرّب تنام أبكر بنصف ساعة.':'أنت تحقق هدف نومك في المتوسط — ممتاز.');}
+  else if(/خطو|مشي/.test(q)){a='متوسط خطواتك <b>'+fmt(avg(d,'steps'))+'</b> خطوة، وهدفك '+goals().steps+'. '+(avg(d,'steps')<goals().steps?'أقل من هدفك — مشية يومية 30 دقيقة تقرّبك منه.':'تحقق هدفك في المتوسط.');}
+  else if(/مي[ةه]|ماء|شرب/.test(q)){a='متوسط شرب الماء <b>'+fmt(avg(d,'water'))+' كوب</b> يومياً، وهدفك '+goals().water+' أكواب. '+(avg(d,'water')<goals().water?'حاول توزع الأكواب على مدار اليوم.':'كافٍ حسب هدفك.');}
+  else if(/طاق/.test(q)){var lo=d.filter(function(x){return num(x.energy)<=2}); var hi=d.filter(function(x){return num(x.energy)>=4}); a='متوسط طاقتك <b>'+fmt(avg(d,'energy'))+'/5</b>. '+(lo.length&&hi.length?'في أيام الطاقة المنخفضة كان متوسط نومك '+fmt(avg(lo,'sleep'))+' ساعة مقابل '+fmt(avg(hi,'sleep'))+' ساعة في أيام الطاقة العالية — النوم عامل مؤثر عندك حسب تسجيلاتك.':'سجّل أياماً أكثر لأرى العلاقة بين طاقتك ونومك.');}
+  else if(/عرض|أعراض|صداع|ألم|تعب/.test(q)){var c={}; d.forEach(function(x){x.symptoms.split(/،|,/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(s){c[s]=(c[s]||0)+1})}); var k=Object.keys(c); a=k.length?'الأعراض المسجلة عندك: '+k.map(function(s){return esc(s)+' ('+c[s]+' مرات)'}).join('، ')+'. هذا تذكير من تسجيلاتك فقط — وليس تشخيصاً. لو تكرر عرض أو زاد، راجع طبيباً.':'لم تسجل أي أعراض في تسجيلاتك — ممتاز.';}
+  else{a='أستطيع الإجابة من أرقامك عن: النوم، الخطوات، الماء، الطاقة، والأعراض المسجلة. جرّب سؤالاً عن واحد منها.';}
+  el.innerHTML='<div class="card"><p>'+a+'</p><p><small>إجابة مبنية على تسجيلاتك أنت فقط — وليست استشارة طبية.</small></p></div>';
+}
+function renderAll(){renderAlerts(); renderDays(); renderPatterns(); renderGoalProg();}
+(function(){var d=document.getElementById('dDate'); d.value=new Date().toISOString().slice(0,10); renderAll();})();
+</script></body></html>

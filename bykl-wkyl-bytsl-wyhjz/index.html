@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>بيكل — وكيل بيتصل ويحجز</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;line-height:1.7}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+.chat{background:#eef3f6;border-radius:12px;padding:12px}
+.msg{background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;border:1px solid #dbe4ea}
+.msg.me{background:#e8f0e4;border-color:#c8dcc2}
+.msg b{color:#0B2B4A}
+label{font-weight:700;color:#0B2B4A;font-size:15px}
+</style></head><body>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>📞 بيكل — وكيل بيتصل ويحجز</h1><p>وكيلك يتفق مع وكيل صاحبك ويحجز لك — بعد موافقتك أولاً</p></header>
+<main>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> هذه النسخة صفحة مستقلة على جهازك — لا تتصل فعلياً بأي مطعم أو وكيل آخر، ولا تُجري مكالمات صوتية. هي تُجهّز لك رسالة التفاوض وسيناريو المكالمة وملخص الحجز، وأنت ترسلها أو تتصل بنفسك.</div>
+<div class="tabs">
+<button class="on" onclick="tab('t1',this)">🎯 مهمة جديدة</button>
+<button onclick="tab('t2',this)">🤝 التفاوض</button>
+<button onclick="tab('t3',this)">📋 ملخص الحجز</button>
+<button onclick="tab('t4',this)">🗂️ مهامي</button>
+</div>
+
+<div class="tabpane on" id="t1">
+<div class="card"><h3>🎯 أنشئ مهمة حجز</h3>
+<label>نوع المهمة</label>
+<select id="mType"><option>حجز مطعم</option><option>حجز طاولة / كافيه</option><option>حجز فندق</option><option>حجز تذاكر / فعالية</option><option>حجز موعد / خدمة</option><option>أخرى</option></select>
+<label>المكان أو النشاط</label>
+<input id="mPlace" placeholder="مثال: مطعم إيطالي في مدينة نصر">
+<div class="row">
+<div><label>التاريخ</label><input id="mDate" type="date"></div>
+<div><label>الوقت</label><input id="mTime" type="time"></div>
+<div><label>عدد الأشخاص</label><input id="mPeople" type="number" min="1" value="2"></div>
+</div>
+<label>الميزانية (اختياري)</label>
+<input id="mBudget" placeholder="مثال: حتى 500 جنيه للشخص">
+<label>شروطك</label>
+<textarea id="mCond" rows="2" placeholder="مثال: مكان هادئ، قريب من المترو، أكل حلال"></textarea>
+<label>وضع التنفيذ</label>
+<select id="mMode">
+<option value="approve">موافقة أولاً — لا يُنفَّذ شيء قبل أن توافق أنت</option>
+<option value="auto">تنفيذ ضمن الشروط — نفّذ بنفسي طالما داخل الشروط والميزانية</option>
+</select>
+<label>اسم صاحبك / وكيله (للتفاوض)</label>
+<input id="mFriend" placeholder="مثال: أحمد — وكيله">
+<button class="go" onclick="createMission()">إنشاء المهمة وبناء رسالة التفاوض</button>
+<div id="mOut"></div>
+</div>
+</div>
+
+<div class="tabpane" id="t2">
+<div class="card"><h3>🤝 التفاوض بين الوكيلين</h3>
+<p>الصق هنا رد وكيل صاحبك (أو رسالته)، وسيحلله بيكل ويقترح الرد المضاد حتى الاتفاق.</p>
+<div id="negLog" class="chat"></div>
+<label>رسالة وكيل الطرف الآخر (الصقها هنا)</label>
+<textarea id="reply" rows="3" placeholder="مثال: موافق على المطعم لكن الساعة 8 متأخرة، اقترح 7، والميزانية 400 للشخص"></textarea>
+<div class="row">
+<button class="go" onclick="analyzeReply()">حلّل الرد واقترح الرد المضاد</button>
+<button class="sec" onclick="buildFirstMsg()">أعد بناء رسالة البداية</button>
+</div>
+<div id="counterOut"></div>
+</div>
+</div>
+
+<div class="tabpane" id="t3">
+<div class="card"><h3>📋 ملخص الحجز</h3><div id="summary"></div>
+<button class="sec" onclick="copySummary()">📋 نسخ الملخص</button>
+<button class="sec" onclick="buildCallScript()">📞 تجهيز سيناريو المكالمة</button>
+<div id="callScript"></div>
+</div>
+</div>
+
+<div class="tabpane" id="t4">
+<div class="card"><h3>🗂️ مهامي المحفوظة</h3><div id="missions"></div></div>
+</div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط • لا مكالمات فعلية ولا حجوزات حقيقية من هذه الصفحة</footer>
+<script>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function cur(){return load('pickle_cur',null)}
+function setCur(m){save('pickle_cur',m)}
+function missions(){return load('pickle_missions',[])}
+function saveMissions(l){save('pickle_missions',l)}
+
+function buildFirstMsg(){
+  var m=cur(); if(!m){document.getElementById('counterOut').innerHTML='<div class="note">أنشئ مهمة أولاً من تبويب «مهمة جديدة».</div>';return ''}
+  var msg='مرحباً، أنا بيكل وكيل '+esc('بابا')+'. أتفاوض نيابة عنه عن: '+esc(m.type)+' — '+esc(m.place)+
+  (m.date?'، يوم '+esc(m.date):'')+(m.time?' الساعة '+esc(m.time):'')+'، لعدد '+esc(m.people)+' أشخاص'+
+  (m.budget?'، الميزانية: '+esc(m.budget):'')+(m.cond?'، الشروط: '+esc(m.cond):'')+
+  '. هل يناسبك هذا الاقتراح؟ إن كان لديك وقت أو مكان بديل، أخبرني وسنصل لاتفاق.';
+  return msg;
+}
+function createMission(){
+  var m={type:document.getElementById('mType').value,place:document.getElementById('mPlace').value.trim(),
+  date:document.getElementById('mDate').value,time:document.getElementById('mTime').value,
+  people:document.getElementById('mPeople').value,budget:document.getElementById('mBudget').value.trim(),
+  cond:document.getElementById('mCond').value.trim(),mode:document.getElementById('mMode').value,
+  friend:document.getElementById('mFriend').value.trim(),status:'قيد التفاوض',created:new Date().toLocaleString('ar-EG'),log:[]};
+  if(!m.place){alert('اكتب المكان أو النشاط أولاً');return}
+  setCur(m);
+  var list=missions(); list.unshift(m); saveMissions(list);
+  var msg=buildFirstMsg();
+  m.log.push({who:'بيكل',text:msg}); setCur(m); saveMissions(list);
+  document.getElementById('mOut').innerHTML='<div class="note"><b>تم إنشاء المهمة.</b><br>الوضع: '+(m.mode==='approve'?'موافقة أولاً — لن يُنفَّذ شيء قبل موافقتك':'تنفيذ ضمن الشروط')+'<br><br><b>رسالة التفاوض الجاهزة للإرسال لوكيل '+esc(m.friend||'صاحبك')+':</b><br>'+'<span id="firstMsg">'+esc(msg)+'</span><br><button class="sec" onclick="copyTxt(document.getElementById(\'firstMsg\').textContent)">نسخ الرسالة</button></div>';
+  renderNeg(); renderMissions(); renderSummary();
+}
+function copyTxt(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert('تم النسخ — الصقها في محادثتك مع وكيل الطرف الآخر')}
+function analyzeReply(){
+  var m=cur(); if(!m){alert('أنشئ مهمة أولاً');return}
+  var r=document.getElementById('reply').value.trim(); if(!r){alert('الصق رد الطرف الآخر أولاً');return}
+  m.log.push({who:m.friend||'وكيل الطرف الآخر',text:r});
+  var low=r;
+  var agreed=/موافق|تمام|أوافق|متفق|اوكي|OK|ok/i.test(low);
+  var refused=/لا |مش موافق|أرفض|مستحيل|مش هينفع|غير مناسب/.test(low);
+  var altTime=(low.match(/(\d{1,2})(?::\d{2})?\s*(مساء|صباحا|صباحاً|م|ص)?/)||[])[0]||null;
+  var altBudget=(low.match(/\d+\s*(جنيه|ج|ريال|دولار|درهم)/)||[])[0]||null;
+  var analysis='';
+  if(agreed&&!refused){analysis='✅ يبدو أن الطرف الآخر <b>موافق</b> على الاقتراح الأساسي.'; m.status='تم الاتفاق ✅';}
+  else if(refused){analysis='⛔ يبدو أن الطرف الآخر <b>يرفض</b> الاقتراح الحالي أو جزءاً منه.';}
+  else{analysis='🤔 الطرف الآخر <b>يقترح تعديلاً</b> أو يطلب تفاصيل أكثر — لم يرفض ولم يوافق صراحة.';}
+  if(altTime)analysis+='<br>⏰ ذُكر وقت بديل/مقترح: <b>'+esc(altTime)+'</b>';
+  if(altBudget)analysis+='<br>💰 ذُكرت ميزانية/سعر: <b>'+esc(altBudget)+'</b>';
+  var counter;
+  if(m.status==='تم الاتفاق ✅'){
+    counter='ممتاز، تم الاتفاق! إذن نثبّت: '+esc(m.type)+' — '+esc(m.place)+(m.date?' يوم '+esc(m.date):'')+(m.time?' الساعة '+esc(m.time):'')+'، '+esc(m.people)+' أشخاص'+(m.budget?'، الميزانية '+esc(m.budget):'')+'. '+(m.mode==='approve'?'سأعرض هذا على بابا للموافقة النهائية قبل تأكيد الحجز.':'هذا ضمن شروط بابا، فسأمضي في تأكيد الحجز.');
+  } else {
+    counter='شكراً لردك. اقتراحي المعدّل: نحتفظ بالمكان '+esc(m.place)+'، ونلتقي '+(altTime?'في الوقت الذي اقترحته ('+esc(altTime)+')':'في الوقت المقترح')+(altBudget?' وبميزانية '+esc(altBudget):(m.budget?' وبميزانية '+esc(m.budget):''))+'. '+(m.cond?'وشروط بابا: '+esc(m.cond)+'. ':'')+'إن وافقك هذا، نثبّت الاتفاق؛ وإن كان لديك بديل آخر للمكان أو اليوم، أخبرني به وسأعرضه على بابا.';
+  }
+  m.log.push({who:'بيكل (الرد المقترح)',text:counter});
+  setCur(m);
+  var list=missions(); if(list.length)list[0]=m; saveMissions(list);
+  document.getElementById('counterOut').innerHTML='<div class="card"><h3>🔍 تحليل الرد</h3><p>'+analysis+'</p><h3>💬 الرد المضاد المقترح</h3><p>'+esc(counter)+'</p><button class="sec" onclick="copyTxt(document.querySelector(\'#counterOut p:last-of-type\').textContent)">نسخ الرد المضاد</button></div>';
+  document.getElementById('reply').value='';
+  renderNeg(); renderMissions(); renderSummary();
+}
+function renderNeg(){
+  var m=cur(); var el=document.getElementById('negLog');
+  if(!m||!m.log.length){el.innerHTML='<div class="msg">لا يوجد تفاوض بعد — أنشئ مهمة وستظهر رسائل التفاوض هنا.</div>';return}
+  el.innerHTML=m.log.map(function(x){return '<div class="msg'+(x.who.indexOf('بيكل')===0?' me':'')+'"><b>'+esc(x.who)+':</b><br>'+esc(x.text)+'</div>'}).join('')+
+  '<div class="msg"><b>الحالة:</b> '+esc(m.status)+'</div>';
+}
+function renderSummary(){
+  var m=cur(); var el=document.getElementById('summary');
+  if(!m){el.innerHTML='لا توجد مهمة حالية.';return}
+  el.innerHTML='<div class="item"><b>'+esc(m.type)+'</b> — '+esc(m.place)+'<br>📅 '+(esc(m.date)||'بدون تاريخ')+' ⏰ '+(esc(m.time)||'بدون وقت')+' 👥 '+esc(m.people)+' أشخاص<br>💰 '+(esc(m.budget)||'بلا ميزانية محددة')+'<br>📌 الشروط: '+(esc(m.cond)||'لا شروط')+'<br>👤 الطرف الآخر: '+(esc(m.friend)||'غير محدد')+'<br>⚙️ الوضع: '+(m.mode==='approve'?'موافقة أولاً':'تنفيذ ضمن الشروط')+'<br>📍 الحالة: <b>'+esc(m.status)+'</b></div>'+
+  '<div class="note">هذا ملخص اتفاق أعده بيكل من محادثة التفاوض. الحجز نفسه لا يتم من هذه الصفحة — أكّده بنفسك مع المكان (اتصال أو تطبيق الحجز).</div>';
+}
+function copySummary(){
+  var m=cur(); if(!m)return;
+  copyTxt('ملخص حجز — '+m.type+' — '+m.place+' — '+(m.date||'')+' '+(m.time||'')+' — '+m.people+' أشخاص — '+(m.budget||'')+' — الحالة: '+m.status);
+}
+function buildCallScript(){
+  var m=cur(); if(!m){alert('أنشئ مهمة أولاً');return}
+  document.getElementById('callScript').innerHTML='<div class="card"><h3>📞 سيناريو المكالمة (لأن القناة الصوتية غير متاحة في هذه النسخة)</h3><p>«السلام عليكم، معك بيكل وكيل بابا. أريد تأكيد حجز: '+esc(m.type)+' في '+esc(m.place)+(m.date?' يوم '+esc(m.date):'')+(m.time?' الساعة '+esc(m.time):'')+' لعدد '+esc(m.people)+' أشخاص'+(m.budget?'، في حدود ميزانية '+esc(m.budget):'')+(m.cond?'، مع ملاحظة: '+esc(m.cond):'')+'. هل الحجز متاح؟ وما المطلوب لتأكيده؟»</p><p><small>اتصل بنفسك بهذا السيناريو، أو أرسله كرسالة نصية للمكان.</small></p></div>';
+}
+function renderMissions(){
+  var l=missions();
+  document.getElementById('missions').innerHTML=l.length?l.map(function(m,i){return '<div class="item"><b>'+esc(m.type)+'</b> — '+esc(m.place)+'<br><small>'+esc(m.created)+' — الحالة: '+esc(m.status)+'</small><br><button class="sec" onclick="loadMission('+i+')">فتح هذه المهمة</button></div>'}).join(''):'لا مهام محفوظة بعد.';
+}
+function loadMission(i){var m=missions()[i]; if(m){setCur(m); renderNeg(); renderSummary(); tab('t2',document.querySelectorAll('.tabs button')[1]);}}
+renderNeg(); renderMissions(); renderSummary();
+</script></body></html>

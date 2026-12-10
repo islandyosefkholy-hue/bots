@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متتبع مواقع الفدية — حبظلم</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
+header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header a{color:#C9A227;text-decoration:none;font-weight:700}
+header h1{font-size:20px;margin:4px 0;color:#fff}
+header h1 span{color:#C9A227}
+.badge{display:inline-block;background:#C9A227;color:#0B2B4A;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
+button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+button.green{background:#1e7a34}
+button.red{background:#a02020}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#e8e0cf;color:#0B2B4A}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.warn{background:#fdecea;border:1px solid #e0a0a0;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
+.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
+small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.risk-high{color:#a02020;font-weight:700}.risk-med{color:#b26a00;font-weight:700}.risk-low{color:#1e7a34;font-weight:700}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.tag.red{background:#fdecea;color:#a02020}.tag.amber{background:#fff3d6;color:#7a4a00}.tag.green{background:#e2f3e5;color:#1e7a34}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid #e0d6c0;padding:7px;text-align:right}
+.mono{font-family:monospace;direction:ltr;text-align:left;word-break:break-all}
+footer{text-align:center;color:#666;padding:16px;font-size:13px}
+</style></head>
+<body><header><h1>متتبع مواقع الفدية <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — رابط فقط</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
+<main><p><span class="tag amber">بوتات الحماية 5 من 18</span> &nbsp; قائمة متابعة للشركات والنطاقات، مع قائمة أحدث الضحايا المعلنة وفحص يدوي دوري.</p>
+<div class="card"><h2>قائمة المتابعة</h2>
+<input id="watch" placeholder="شركة أو نطاق — مثال: acme.com">
+<button onclick="addWatch()">أضف للمتابعة</button><div id="list"></div></div>
+<div class="card"><h2>أحدث الضحايا المعلنة (مصادر عامة)</h2>
+<p><small>القائمة أدناه روابط لمصادر عامة موثوقة تنشر أخبار هجمات الفدية؛ البوت لا يتصل بمواقع العصابات ولا بالويب العميق، ولا يعرض قائمة ضحايا «حية» من مصدر غير موثوق. افتح المصادر وتحقق بنفسك.</small></p>
+<ul>
+<li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">CISA — تنبيهات هجمات الفدية</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/ransomware/" target="_blank" rel="noopener">BleepingComputer — أخبار الفدية</a></li>
+<li><a href="https://www.theregister.com/security/ransomware/" target="_blank" rel="noopener">The Register — الفدية</a></li>
+<li><a href="https://ransomware.live/" target="_blank" rel="noopener">Ransomware.live — متتبع عام للضحايا المعلنة</a></li>
+</ul></div>
+<div class="card"><h2>فحص يدوي</h2>
+<p>لكل عنصر في قائمة المتابعة: ابحث عن اسمه في المصادر أعلاه، ثم سجّل النتيجة.</p>
+<button onclick="markAllChecked()">سجّل فحص اليوم لكل القائمة</button></div>
+<div class="note">حدود صادقة: هذه الصفحة تعمل بالكامل على جهازك (متصفحك فقط) ولا تتصل بأي خادم خاص بنا، ولا بالويب العميق. أي فحص «مباشر» هنا هو تحليل محلي أو رابط لخدمة عامة موثوقة تفتحها بنفسك؛ لا نعرض نتيجة حية لم نتحقق منها فعلاً. بياناتك محفوظة في متصفحك فقط (localStorage) ويمكنك مسحها في أي وقت.</div></main><footer>بوتات الحماية — مجموعة منفصلة عن البوتات الرئيسية • حبظلم</footer>
+<script>
+function $(id){return document.getElementById(id)}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function today(){return new Date().toISOString().slice(0,10)}
+function showTab(id,btn){var t=document.querySelectorAll('.tab');for(var i=0;i<t.length;i++)t[i].classList.remove('on');var b=document.querySelectorAll('.tabs button');for(var j=0;j<b.length;j++)b[j].classList.remove('on');$(id).classList.add('on');if(btn)btn.classList.add('on')}
+function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('تم النسخ')},function(){prompt('انسخ النص:',t)})}else{prompt('انسخ النص:',t)}}
+
+
+var K='prot5';var st=load(K,{items:[]});
+function addWatch(){var v=$('watch').value.trim();if(!v)return;
+ if(st.items.some(function(x){return x.name===v})){alert('موجود بالفعل');return}
+ st.items.push({name:v,status:'لم يُفحص',d:today()});save(K,st);$('watch').value='';render()}
+function setStatus(i,s){st.items[i].status=s;st.items[i].d=today();save(K,st);render()}
+function delItem(i){if(confirm('حذف؟')){st.items.splice(i,1);save(K,st);render()}}
+function markAllChecked(){st.items.forEach(function(x){x.status='تم فحصه — لا ظهور';x.d=today()});save(K,st);render()}
+function render(){
+ $('list').innerHTML=st.items.length?st.items.map(function(x,i){
+  var cls=x.status.indexOf('ظهر')>=0?'tag red':'tag green';
+  return '<div class="item"><b>'+esc(x.name)+'</b> <span class="'+cls+'">'+esc(x.status)+'</span> <small>'+esc(x.d)+'</small><br>'
+  +'<button class="ghost" onclick="setStatus('+i+',\'تم فحصه — لا ظهور\')">لا ظهور</button>'
+  +'<button class="ghost" onclick="setStatus('+i+',\'ظهر كضحية — راجع المصادر\')">ظهر كضحية</button>'
+  +'<button class="red" onclick="delItem('+i+')">حذف</button></div>'}).join(''):'<small>قائمة المتابعة فارغة.</small>';
+}
+render();
+</script></body></html>

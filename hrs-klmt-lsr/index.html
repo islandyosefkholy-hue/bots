@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حارس كلمات السر — حبظلم</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
+header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header a{color:#C9A227;text-decoration:none;font-weight:700}
+header h1{font-size:20px;margin:4px 0;color:#fff}
+header h1 span{color:#C9A227}
+.badge{display:inline-block;background:#C9A227;color:#0B2B4A;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
+button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+button.green{background:#1e7a34}
+button.red{background:#a02020}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#e8e0cf;color:#0B2B4A}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.warn{background:#fdecea;border:1px solid #e0a0a0;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
+.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
+small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.risk-high{color:#a02020;font-weight:700}.risk-med{color:#b26a00;font-weight:700}.risk-low{color:#1e7a34;font-weight:700}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.tag.red{background:#fdecea;color:#a02020}.tag.amber{background:#fff3d6;color:#7a4a00}.tag.green{background:#e2f3e5;color:#1e7a34}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid #e0d6c0;padding:7px;text-align:right}
+.mono{font-family:monospace;direction:ltr;text-align:left;word-break:break-all}
+footer{text-align:center;color:#666;padding:16px;font-size:13px}
+</style></head>
+<body><header><h1>حارس كلمات السر <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — رابط فقط</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
+<main><p><span class="tag amber">بوتات الحماية 14 من 18</span> &nbsp; أضف حساباتك أو استورد ملف CSV من متصفحك، مع تنبيهات الضعيف والمكرر والمسرب ونسبة صحة — كلمات السر لا تُحفظ ولا تغادر جهازك أبداً.</p>
+<div class="warn"><b>كلمات السر لا تُحفظ هنا أبداً ولا تغادر جهازك.</b> نحن نحفظ فقط: اسم الحساب، ودرجة قوة كلمة سرك كما تقيّمها أنت، وما إذا كانت مسربة حسب فحصك أنت. عند الاستيراد من CSV نحذف عمود كلمة السر فور قراءته ولا نخزنه.</div>
+<div class="card"><h2>صحة كلمات سرك: <span id="health">—</span></h2><div class="bar"><i id="healthbar" style="width:0%"></i></div><div id="alerts"></div></div>
+<div class="card"><h2>أضف حساباً</h2>
+<div class="row"><input id="site" placeholder="الموقع — مثال: gmail.com"><input id="user" placeholder="اسم المستخدم (اختياري)"></div>
+<select id="strength"><option value="قوية">كلمة سر قوية وفريدة</option><option value="متوسطة">متوسطة</option><option value="ضعيفة">ضعيفة</option></select>
+<select id="leaked"><option value="غير مسربة">غير مسربة (حسب فحصي)</option><option value="مسربة">مسربة — يجب تغييرها</option></select>
+<button onclick="addAcc()">أضف الحساب</button></div>
+<div class="card"><h2>استيراد من متصفحك (CSV)</h2>
+<p><small>صدّر كلمات السر من متصفحك كملف CSV ثم اختره هنا. سنقرأ منه <b>الموقع واسم المستخدم فقط</b> ونحذف كلمات السر من الذاكرة فوراً دون حفظها.</small></p>
+<input id="csv" type="file" accept=".csv">
+<button onclick="importCsv()">استيراد (بدون كلمات السر)</button></div>
+<div class="card"><h2>حساباتي</h2><div id="accs"></div></div>
+<div class="note">حدود صادقة: هذه الصفحة تعمل بالكامل على جهازك (متصفحك فقط) ولا تتصل بأي خادم خاص بنا، ولا بالويب العميق. أي فحص «مباشر» هنا هو تحليل محلي أو رابط لخدمة عامة موثوقة تفتحها بنفسك؛ لا نعرض نتيجة حية لم نتحقق منها فعلاً. بياناتك محفوظة في متصفحك فقط (localStorage) ويمكنك مسحها في أي وقت.</div></main><footer>بوتات الحماية — مجموعة منفصلة عن البوتات الرئيسية • حبظلم</footer>
+<script>
+function $(id){return document.getElementById(id)}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function today(){return new Date().toISOString().slice(0,10)}
+function showTab(id,btn){var t=document.querySelectorAll('.tab');for(var i=0;i<t.length;i++)t[i].classList.remove('on');var b=document.querySelectorAll('.tabs button');for(var j=0;j<b.length;j++)b[j].classList.remove('on');$(id).classList.add('on');if(btn)btn.classList.add('on')}
+function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('تم النسخ')},function(){prompt('انسخ النص:',t)})}else{prompt('انسخ النص:',t)}}
+
+
+var K='prot14';var st=load(K,{accs:[]});
+function addAcc(){
+ var s=$('site').value.trim();if(!s){alert('اكتب اسم الموقع');return}
+ st.accs.push({site:s,user:$('user').value.trim(),str:$('strength').value,leak:$('leaked').value,d:today()});
+ save(K,st);$('site').value='';$('user').value='';render();
+}
+function delAcc(i){if(confirm('حذف الحساب؟')){st.accs.splice(i,1);save(K,st);render()}}
+function render(){
+ var n=st.accs.length;
+ var good=st.accs.filter(function(a){return a.str==='قوية'&&a.leak==='غير مسربة'}).length;
+ var hp=n?Math.round(good/n*100):100;
+ $('health').textContent=n?hp+'%':'—';
+ $('healthbar').style.width=hp+'%';
+ $('healthbar').style.background=hp>=80?'#1e7a34':hp>=50?'#b26a00':'#a02020';
+ var al=[];
+ st.accs.forEach(function(a){if(a.str==='ضعيفة')al.push('⚠ كلمة سر ضعيفة في '+a.site+' — غيّرها');if(a.leak==='مسربة')al.push('🚨 كلمة سر مسربة في '+a.site+' — غيّرها فوراً');});
+ var sites={};st.accs.forEach(function(a){sites[a.site]=(sites[a.site]||0)+1});
+ Object.keys(sites).forEach(function(s){if(sites[s]>1)al.push('⚠ حسابات مكررة لنفس الموقع '+s+' — راجعها');});
+ $('alerts').innerHTML=al.length?al.map(function(x){return '<div class="item">'+esc(x)+'</div>'}).join(''):'<small>لا تنبيهات حالياً.</small>';
+ $('accs').innerHTML=n?st.accs.map(function(a,i){
+  var cls=a.leak==='مسربة'?'tag red':a.str==='ضعيفة'?'tag amber':'tag green';
+  return '<div class="item"><b>'+esc(a.site)+'</b> '+(a.user?'<span class="mono">'+esc(a.user)+'</span> ':'')+'<span class="'+cls+'">'+esc(a.str)+' • '+esc(a.leak)+'</span> <small>'+esc(a.d)+'</small> <button class="red" onclick="delAcc('+i+')">حذف</button></div>'}).join(''):'<small>لم تضف حسابات بعد.</small>';
+}
+function importCsv(){
+ var f=$('csv').files[0];if(!f){alert('اختر ملف CSV أولاً');return}
+ var r=new FileReader();
+ r.onload=function(){
+  var lines=String(r.result).split(/\r?\n/);var added=0;
+  lines.slice(1).forEach(function(line){
+   if(!line.trim())return;
+   var parts=line.split(',');var site=(parts[0]||'').replace(/"/g,'').trim();var user=(parts[1]||'').replace(/"/g,'').trim();
+   if(site){st.accs.push({site:site,user:user,str:'غير معروفة — قيّمها بنفسك',leak:'غير مسربة',d:today()});added++}
+  });
+  save(K,st);render();
+  alert('تم استيراد '+added+' حساباً (الموقع واسم المستخدم فقط). كلمات السر لم تُحفظ — حُذفت من الذاكرة فور قراءة الملف.');
+ };
+ r.readAsText(f);
+}
+render();
+</script></body></html>

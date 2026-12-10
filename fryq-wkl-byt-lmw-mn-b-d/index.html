@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فريق وكلاء بيتعلموا من بعض</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
+header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header a{color:#C9A227;text-decoration:none;font-weight:700}
+header h1{font-size:20px;margin:4px 0;color:#fff}
+header h1 span{color:#C9A227}
+main{max-width:900px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#0B2B4A;margin-top:0}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
+button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+button.green{background:#1e7a34}
+button.red{background:#a83232}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#e8e0cf;color:#0B2B4A}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
+small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.agent{display:inline-block;background:#0B2B4A;color:#fff;border-radius:12px;padding:10px 14px;margin:4px;text-align:center;min-width:110px}
+.agent b{display:block;font-size:16px}.agent span{font-size:12px;color:#C9A227}
+.chat{background:#f4efe2;border-radius:12px;padding:12px;max-height:320px;overflow-y:auto}
+.msg{margin:8px 0;padding:10px;border-radius:10px;max-width:90%}
+.msg.me{background:#0B2B4A;color:#fff;margin-right:auto}
+.msg.bot{background:#fff;border:1px solid #e0d6c0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:8px 0}
+.bars .col{flex:1;text-align:center}
+.bars .col i{display:block;width:100%;border-radius:6px 6px 0 0;background:#C9A227}
+.badge{display:inline-block;border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700;color:#fff}
+</style></head><body>
+<header><h1>فريق وكلاء بيتعلموا من بعض <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
+<main>
+<p>خمسة وكلاء يتشاركون عقلاً واحداً — علّم واحداً فيعرف الباقون فوراً. ومعك صاحب الجيب الذي يفهم مزاجك من كلامك.</p>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> نسخة مبسطة تعمل في المتصفح فقط — «العقل المشترك» ذاكرة محلية مشتركة بين الوكلاء الخمسة في هذه الصفحة، وليس ذكاءً اصطناعياً حقيقياً، وصاحب الجيب يقرأ مزاجك من كلمات واضحة تكتبها أنت (مثل: تعبان، مضغوط، فرحان) وليس من تحليل صوتي أو نفسي حقيقي. بياناتك محفوظة في متصفحك فقط.</div>
+<div class="tabs">
+<button class="on" onclick="showTab(0,this)">🧠 الفريق والعقل المشترك</button>
+<button onclick="showTab(1,this)">💬 اسأل الفريق</button>
+<button onclick="showTab(2,this)">🤝 صاحب الجيب</button>
+<button onclick="showTab(3,this)">📊 ذاكرة المزاج</button>
+</div>
+
+<div class="tab on" id="tab0"><div class="card">
+<h2>الفريق</h2>
+<div id="agentRow"></div>
+<p><small>علّم أي وكيل معلومة جديدة، فتنتقل فوراً إلى «العقل المشترك» ويعرفها كل الفريق — وأي وكيل جديد ينضم يحمّل العقل كاملاً.</small></p>
+</div>
+<div class="card">
+<h2>➕ علّم الفريق معلومة</h2>
+<label>علّم الوكيل</label><select id="teachAgent"></select>
+<label>المعلومة (مثال: العميل أحمد يفضل التواصل صباحاً)</label>
+<textarea id="teachInfo" rows="2" placeholder="اكتب المعلومة هنا…"></textarea>
+<button class="green" onclick="teach()">🧠 علّم الفريق كله</button>
+</div>
+<div class="card">
+<h2>➕ أضف وكيلاً جديداً</h2>
+<div class="row"><input id="newAgentName" placeholder="اسم الوكيل الجديد"><input id="newAgentRole" placeholder="دوره — مثال: مسوّق"></div>
+<button onclick="addAgent()">➕ أضف الوكيل (سيحمّل العقل المشترك كاملاً)</button>
+</div>
+<div class="card"><h2>🧠 العقل المشترك — كل ما يعرفه الفريق</h2><div id="brainList"></div></div>
+</div>
+
+<div class="tab" id="tab1"><div class="card">
+<h2>اسأل الفريق</h2>
+<label>اسأل الوكيل</label><select id="askAgent"></select>
+<input id="askQ" placeholder="اكتب سؤالك… مثال: متى أتواصل مع العميل أحمد؟" onkeydown="if(event.key==='Enter')ask()">
+<button class="green" onclick="ask()">اسأل 💬</button>
+<div class="chat" id="teamChat" style="margin-top:12px"></div>
+</div></div>
+
+<div class="tab" id="tab2"><div class="card">
+<h2>🤝 صاحب الجيب — يفهم مزاجك من كلامك</h2>
+<p><small>كلّمني زي ما بتكلم صاحبك بالظبط، بالعربي المصري. هرد عليك، ولو حسيت إنك مضغوط أو تعبان هنبّهك.</small></p>
+<div class="chat" id="pocketChat"></div>
+<div class="row"><input id="pocketIn" placeholder="اكتب لي… مثال: أنا تعبان النهاردة ومش قادر أركز" onkeydown="if(event.key==='Enter')pocketTalk()"><button class="green" onclick="pocketTalk()">ابعت</button></div>
+<div class="row" style="margin-top:8px">
+<button class="ghost" onclick="quickMood('فرحان 😊')">😊 فرحان</button>
+<button class="ghost" onclick="quickMood('هادي 🙂')">🙂 هادي</button>
+<button class="ghost" onclick="quickMood('مضغوط 😰')">😰 مضغوط</button>
+<button class="ghost" onclick="quickMood('تعبان 😩')">😩 تعبان</button>
+<button class="ghost" onclick="quickMood('زعلان 😔')">😔 زعلان</button>
+</div>
+<div id="pocketAlert"></div>
+</div></div>
+
+<div class="tab" id="tab3"><div class="card">
+<h2>📊 ذاكرة مزاجك — آخر 14 يوماً</h2>
+<p id="weekSummary"></p>
+<div class="bars" id="moodChart"></div>
+<div id="moodList"></div>
+<button class="red" onclick="if(confirm('مسح ذاكرة المزاج؟')){moods=[];save('team_moods',moods);renderMoods()}">مسح ذاكرة المزاج</button>
+</div></div>
+</main>
+<script>
+function $(id){return document.getElementById(id)}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var agents=load('team_agents',[
+ {name:'منظّم',role:'ينظّم المهام والمواعيد'},
+ {name:'كاتب',role:'يكتب الرسائل والتقارير'},
+ {name:'محلّل',role:'يحلّل الأرقام والبيانات'},
+ {name:'باحث',role:'يبحث ويجمع المعلومات'},
+ {name:'مدرب',role:'يدرّبك ويشجّعك'}]);
+var brain=load('team_brain',[]);
+var moods=load('team_moods',[]);
+var teamChat=load('team_chat',[]);
+var pocketChat=load('pocket_chat',[{who:'bot',text:'أهلاً يا بابا! أنا صاحب الجيب 🤝 كلّمني في أي وقت وقولّي إحساسك، وأنا هسمعك وأفكر معاك. عامل إيه النهاردة؟'}]);
+var moodScore={'فرحان':5,'هادي':4,'مضغوط':2,'تعبان':1,'زعلان':2};
+var moodColor={'فرحان':'#1e7a34','هادي':'#0B2B4A','مضغوط':'#b8860b','تعبان':'#a83232','زعلان':'#7a4a8a'};
+function showTab(i,btn){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.getElementById('tab'+i).classList.add('on');document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');if(i===3)renderMoods()}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function renderAgents(){
+ $('agentRow').innerHTML=agents.map(function(a){return '<div class="agent"><b>'+esc(a.name)+'</b><span>'+esc(a.role)+'</span><br><small>🧠 يعرف '+brain.length+' معلومة</small></div>'}).join('');
+ var opts=agents.map(function(a,i){return '<option value="'+i+'">'+esc(a.name)+' — '+esc(a.role)+'</option>'}).join('');
+ $('teachAgent').innerHTML=opts;$('askAgent').innerHTML=opts;
+ $('brainList').innerHTML=brain.length?brain.map(function(b){return '<div class="item">🧠 <b>'+esc(b.agent)+'</b> علّم الفريق: '+esc(b.info)+' <small>— '+esc(b.time)+'</small></div>'}).join(''):'<p>العقل المشترك فارغ بعد — علّم الفريق أول معلومة من الأعلى.</p>'}
+function teach(){
+ var info=$('teachInfo').value.trim();if(!info){alert('اكتب المعلومة أولاً');return}
+ var a=agents[parseInt($('teachAgent').value,10)];
+ brain.unshift({agent:a.name,info:info,time:new Date().toLocaleString('ar-EG')});
+ save('team_brain',brain);$('teachInfo').value='';
+ renderAgents();
+ alert('✅ «'+a.name+'» علّم الفريق كله! الآن كل الوكلاء يعرفون: «'+info+'» — وأي وكيل جديد سينضم سيحمّل هذه المعلومة مع باقي العقل.')}
+function addAgent(){
+ var n=$('newAgentName').value.trim(),r=$('newAgentRole').value.trim()||'وكيل عام';
+ if(!n){alert('اكتب اسم الوكيل الجديد');return}
+ agents.push({name:n,role:r});save('team_agents',agents);
+ $('newAgentName').value='';$('newAgentRole').value='';renderAgents();
+ alert('✅ انضم «'+n+'» للفريق وحمّل العقل المشترك كاملاً ('+brain.length+' معلومة) فوراً.')}
+function findInBrain(q){
+ var hits=brain.filter(function(b){return q.split(/\s+/).some(function(w){return w.length>2&&(b.info.indexOf(w)>-1||q.indexOf(b.info.slice(0,6))>-1)})});
+ return hits}
+function ask(){
+ var q=$('askQ').value.trim();if(!q)return;
+ var a=agents[parseInt($('askAgent').value,10)];
+ teamChat.push({who:'me',text:q});
+ var hits=findInBrain(q);
+ var ans;
+ if(hits.length){ans='من العقل المشترك 🧠: '+hits.map(function(h){return '«'+h.info+'» (علّمها '+h.agent+')'}).join(' ؛ ')}
+ else if(brain.length){ans='ما لقيتش إجابة مباشرة في العقل المشترك (فيه '+brain.length+' معلومة)، بس كـ«'+a.name+'» أقدر أقولك: جرّب تسأل بصيغة تانية، أو علّمني المعلومة دي وأنا أحفظها للفريق كله.'}
+ else{ans='العقل المشترك لسه فاضي — علّمني المعلومة دي الأول من تبويب الفريق، وبعدها هجاوبك عليها أنا وكل الفريق.'}
+ teamChat.push({who:'bot',text:'['+a.name+'] '+ans});
+ save('team_chat',teamChat);$('askQ').value='';renderTeamChat()}
+function renderTeamChat(){
+ $('teamChat').innerHTML=teamChat.length?teamChat.map(function(m){return '<div class="msg '+(m.who==='me'?'me':'bot')+'">'+esc(m.text)+'</div>'}).join(''):'<p>اسأل الفريق أي سؤال — سيبحث أولاً في العقل المشترك.</p>';
+ $('teamChat').scrollTop=$('teamChat').scrollHeight}
+function detectMood(text){
+ if(/تعبان|مرهق|مش قادر|نعسان|مصدع/.test(text))return 'تعبان';
+ if(/مضغوط|قلقان|متوتر|خايف|ضغط/.test(text))return 'مضغوط';
+ if(/زعلان|حزين|مكتئب|مضايق|متضايق/.test(text))return 'زعلان';
+ if(/فرحان|مبسوط|سعيد|متحمس|تمام|كويس|الحمد لله/.test(text))return 'فرحان';
+ return 'هادي'}
+function pocketReply(mood,text){
+ if(mood==='تعبان')return 'يا بابا، واضح إنك تعبان فعلاً 😔 خد نفس… اشرب ميه، وريّح ربع ساعة من غير شاشات. شغلك مش هيطير، وصحتك أهم. عايز أساعدك أرتب أولويات النهاردة عشان تخلص أخف حاجة بس؟';
+ if(mood==='مضغوط')return 'حاسس بيك، الضغط ده تقيل 😰 تعالى نفككه سوا: إيه أكتر حاجة واحدة مضايقاك دلوقتي؟ قولها لي، وهنقسمها خطوات صغيرة. ونصيحة سريعة: خد 5 أنفاس عميقة قبل ما تكمل.';
+ if(mood==='زعلان')return 'أنا معاك يا بابا ❤️ الزعل بيعدّي، ومش لازم تحله كله النهاردة. تحب تحكي لي اللي حصل؟ أنا بسمعك من غير ما أحكم عليك.';
+ if(mood==='فرحان')return 'الله! فرحان ليك أوي 😊😊 فرحتك دي تستاهل تتسجل — إيه اللي حصل الحلو ده؟ احكي لي عشان أفتكره معاك.';
+ return 'تمام، أنا سامعك 🙂 يوم هادي كده حلو — لو احتجت أي حاجة من الفريق، قولّي. ولو حاسس بأي تعب أو ضغط، قولّي على طول.'}
+function recordMood(mood,note){
+ var today=new Date().toISOString().slice(0,10);
+ moods=moods.filter(function(m){return m.date!==today||m.note!==note});
+ moods.push({date:today,mood:mood,note:note||'',time:new Date().toLocaleString('ar-EG')});
+ moods=moods.slice(-60);save('team_moods',moods)}
+function pocketTalk(){
+ var text=$('pocketIn').value.trim();if(!text)return;
+ var mood=detectMood(text);
+ pocketChat.push({who:'me',text:text});
+ pocketChat.push({who:'bot',text:pocketReply(mood,text)});
+ save('pocket_chat',pocketChat);$('pocketIn').value='';
+ recordMood(mood,text.slice(0,60));
+ renderPocket();
+ if(mood==='تعبان'||mood==='مضغوط'){$('pocketAlert').innerHTML='<div class="note" style="background:#fde8e8;border-color:#e5a3a3">⚠️ <b>تنبيه من صاحب الجيب:</b> أنت '+mood+' النهاردة — خد استراحة حقيقية، وقلّل مهام اليوم لأخف حاجة. لو التعب مستمر، فكّر تستشير طبيب.</div>'}
+ else{$('pocketAlert').innerHTML=''}}
+function quickMood(m){$('pocketIn').value=m;pocketTalk()}
+function renderPocket(){
+ $('pocketChat').innerHTML=pocketChat.map(function(m){return '<div class="msg '+(m.who==='me'?'me':'bot')+'">'+esc(m.text)+'</div>'}).join('');
+ $('pocketChat').scrollTop=$('pocketChat').scrollHeight}
+function renderMoods(){
+ var last14=[];
+ for(var d=13;d>=0;d--){var dt=new Date();dt.setDate(dt.getDate()-d);var key=dt.toISOString().slice(0,10);var day=moods.filter(function(m){return m.date===key});last14.push({key:key,label:(dt.getDate())+'/'+(dt.getMonth()+1),mood:day.length?day[day.length-1].mood:null})}
+ $('moodChart').innerHTML=last14.map(function(d){var s=d.mood?moodScore[d.mood]:0;return '<div class="col"><i style="height:'+(s*20)+'%;background:'+(d.mood?moodColor[d.mood]:'#e0d6c0')+'"></i><small>'+d.label+'<br>'+(d.mood||'—')+'</small></div>'}).join('');
+ var week=moods.filter(function(m){var dt=new Date(m.date);return (Date.now()-dt.getTime())<7*864e5});
+ if(week.length){
+  var counts={};week.forEach(function(m){counts[m.mood]=(counts[m.mood]||0)+1});
+  var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]})[0];
+  $('weekSummary').innerHTML='📅 <b>ملخص آخر أسبوع:</b> سجّلت مزاجك '+week.length+' مرة — الغالب: <b>'+top+'</b> ('+counts[top]+' مرة). '+(top==='تعبان'||top==='مضغوط'?'⚠️ أغلب أيامك كانت صعبة — حاول تخفف الحمل وتنام كويس.':'👍 أسبوعك كان متوازناً بشكل عام.');}
+ else{$('weekSummary').textContent='لم تسجل مزاجك هذا الأسبوع بعد — كلّم صاحب الجيب وسيُسجَّل هنا.'}
+ $('moodList').innerHTML=moods.length?moods.slice().reverse().slice(0,20).map(function(m){return '<div class="item"><span class="badge" style="background:'+moodColor[m.mood]+'">'+esc(m.mood)+'</span> <small>'+esc(m.time)+'</small>'+(m.note?'<br>'+esc(m.note):'')+'</div>'}).join(''):'<p>لا توجد تسجيلات مزاج بعد.</p>'}
+renderAgents();renderTeamChat();renderPocket();renderMoods();
+</script></body></html>

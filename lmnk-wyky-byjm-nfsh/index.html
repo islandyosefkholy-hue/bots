@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>ألماناك — ويكي بيجمع نفسه</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;line-height:1.7}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+label{font-weight:700;color:#0B2B4A;font-size:15px}
+.done{text-decoration:line-through;color:#888}
+</style></head><body>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>📚 ألماناك — ويكي بيجمع نفسه</h1><p>يجمّع إيميلاتك وتقويمك وملاحظاتك في ويكي شخصي وعملي — ويصحّيك وشغلك جاهز</p></header>
+<main>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> هذه النسخة صفحة مستقلة — <b>لا يوجد أي حساب متصل</b> (لا بريد ولا تقويم ولا ملاحظات). ألماناك هنا يبني الويكي فقط مما <b>تلصقه أنت</b> بنفسك في تبويب «التجميع». لا يدّعي قراءة أي حساب.</div>
+<div class="tabs">
+<button class="on" onclick="tab('t1',this)">📥 التجميع</button>
+<button onclick="tab('t2',this)">📖 ويكي شخصي</button>
+<button onclick="tab('t3',this)">💼 ويكي الشغل</button>
+<button onclick="tab('t4',this)">✅ المهام والمسودات</button>
+<button onclick="tab('t5',this)">🌅 إحاطة الصباح</button>
+</div>
+
+<div class="tabpane on" id="t1">
+<div class="card"><h3>📥 الصق مصادرك</h3>
+<label>المصدر</label>
+<select id="src"><option>بريد إلكتروني</option><option>تقويم / مواعيد</option><option>ملاحظات</option><option>رسالة واتساب</option><option>أخرى</option></select>
+<label>التصنيف</label>
+<select id="cat"><option value="personal">شخصي</option><option value="work">شغل</option></select>
+<label>النص (الصق الإيميل أو الموعد أو الملاحظة — سطر لكل بند)</label>
+<textarea id="raw" rows="8" placeholder="مثال:&#10;اجتماع مع د. مايسة يوم الأحد 10 يناير — عرض تقديمي 15 شريحة&#10;مهمة: أرسل ملخص التدريب قبل الخميس&#10;تذكير: موعد طبيب الأسنان 20 ديسمبر"></textarea>
+<button class="go" onclick="compile()">جمّع في الويكي</button>
+<button class="sec" onclick="clearAll()">مسح كل الويكي</button>
+<div id="compileOut"></div>
+</div>
+<div class="card"><h3>🔌 حالة الربط بالحسابات</h3>
+<p>📧 البريد: <b>غير متصل</b> — لا يمكن قراءة إيميلاتك من هذه الصفحة.</p>
+<p>📅 التقويم: <b>غير متصل</b> — الصق مواعيدك يدوياً أعلاه.</p>
+<p>📝 الملاحظات: <b>غير متصلة</b> — الصق ملاحظاتك يدوياً أعلاه.</p>
+<p>لربط حقيقي يلزم إعداد اتصال منفصل (خارج هذه الصفحة المستقلة).</p></div>
+</div>
+
+<div class="tabpane" id="t2">
+<div class="card"><h3>📖 الويكي الشخصي</h3><div id="wikiP"></div></div>
+</div>
+
+<div class="tabpane" id="t3">
+<div class="card"><h3>💼 ويكي الشغل</h3><div id="wikiW"></div></div>
+</div>
+
+<div class="tabpane" id="t4">
+<div class="card"><h3>✅ مهام مقترحة (من تجميعك)</h3><div id="tasks"></div></div>
+<div class="card"><h3>✍️ مسودات جاهزة</h3><div id="drafts"></div></div>
+</div>
+
+<div class="tabpane" id="t5">
+<div class="card"><h3>🌅 إحاطة الصباح</h3><div id="brief"></div>
+<button class="go" onclick="renderBrief()">توليد إحاطة اليوم</button>
+<button class="sec" onclick="copyBrief()">نسخ الإحاطة</button></div>
+<div class="card"><h3>🗒️ ملاحظة التجميع اليومية</h3><div id="dailyNote"></div></div>
+</div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط • لا حسابات متصلة</footer>
+<script>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function wiki(){return load('almanac_wiki',{personal:[],work:[]})}
+function saveWiki(w){save('almanac_wiki',w)}
+function tasks(){return load('almanac_tasks',[])}
+function saveTasks(t){save('almanac_tasks',t)}
+var TASK_WORDS=/مهمة|أرسل|اتصل|احجز|راجع|جهز|سلّم|سلم|ادفع|اشتر|اكتب|حضّر|حضر|تابع|ذكّر|ذكر|اعمل|لازم|يجب|موعد|اجتماع|مقابلة/;
+var DATE_RE=/(\d{1,2}\s*(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)|\d{1,2}\/\d{1,2}|\d{4}-\d{2}-\d{2}|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|غداً|غدا|اليوم|بكرة)/;
+function classify(line){
+  var d=(line.match(DATE_RE)||[])[0]||'';
+  var isTask=TASK_WORDS.test(line);
+  var isEvent=/اجتماع|موعد|مقابلة|امتحان|محاضرة|عرض|سفر|رحلة|مؤتمر/.test(line);
+  var kind=isTask?'مهمة':(isEvent?'موعد/حدث':'معلومة');
+  return {text:line,date:d,kind:kind};
+}
+function compile(){
+  var raw=document.getElementById('raw').value.trim();
+  if(!raw){alert('الصق نصاً أولاً');return}
+  var src=document.getElementById('src').value, cat=document.getElementById('cat').value;
+  var lines=raw.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+  var w=wiki(), t=tasks(), drafts=load('almanac_drafts',[]);
+  var added=0, newTasks=0;
+  lines.forEach(function(line){
+    var e=classify(line); e.src=src; e.at=new Date().toLocaleString('ar-EG');
+    w[cat].push(e); added++;
+    if(e.kind==='مهمة'){
+      t.push({text:e.text,date:e.date,done:false,from:src});
+      newTasks++;
+    }
+    if(e.kind==='موعد/حدث'){
+      drafts.push({title:'مسودة تذكير: '+e.text.slice(0,60), body:'تذكير: '+e.text+(e.date?' — التاريخ/اليوم: '+e.date:'')+'.\n\n(مسودة جاهزة أعدّها ألماناك من تجميعك — راجعها قبل الإرسال.)'});
+    }
+  });
+  saveWiki(w); saveTasks(t); save('almanac_drafts',drafts);
+  save('almanac_last_compile',{at:new Date().toLocaleString('ar-EG'),count:added,src:src});
+  document.getElementById('compileOut').innerHTML='<div class="note">✅ تم تجميع <b>'+added+'</b> بنداً في ويكي «'+(cat==='work'?'الشغل':'الشخصي')+'» من مصدر «'+esc(src)+'» — منها <b>'+newTasks+'</b> مهمة مقترحة.</div>';
+  document.getElementById('raw').value='';
+  renderAll();
+}
+function renderWiki(cat,el){
+  var list=wiki()[cat];
+  document.getElementById(el).innerHTML=list.length?list.slice().reverse().map(function(e){
+    return '<div class="item"><span class="badge">'+esc(e.kind)+'</span> <span class="badge">'+esc(e.src)+'</span>'+(e.date?' <span class="badge">📅 '+esc(e.date)+'</span>':'')+'<br>'+esc(e.text)+'<br><small>'+esc(e.at)+'</small></div>';
+  }).join(''):'الويكي فارغ بعد — الصق مصادرك في تبويب «التجميع».';
+}
+function renderTasks(){
+  var t=tasks();
+  document.getElementById('tasks').innerHTML=t.length?t.map(function(x,i){
+    return '<div class="item"><input type="checkbox" style="width:auto" '+(x.done?'checked':'')+' onchange="toggleTask('+i+',this.checked)"> <span class="'+(x.done?'done':'')+'">'+esc(x.text)+'</span>'+(x.date?' <span class="badge">📅 '+esc(x.date)+'</span>':'')+' <small>من: '+esc(x.from)+'</small></div>';
+  }).join(''):'لا مهام مقترحة بعد.';
+  var d=load('almanac_drafts',[]);
+  document.getElementById('drafts').innerHTML=d.length?d.map(function(x,i){
+    return '<div class="item"><b>'+esc(x.title)+'</b><br><pre style="white-space:pre-wrap;font-family:inherit">'+esc(x.body)+'</pre><button class="sec" onclick="copyDraft('+i+')">نسخ المسودة</button></div>';
+  }).join(''):'لا مسودات جاهزة بعد.';
+}
+function toggleTask(i,v){var t=tasks(); t[i].done=v; saveTasks(t); renderTasks();}
+function copyDraft(i){var d=load('almanac_drafts',[])[i]; if(navigator.clipboard)navigator.clipboard.writeText(d.body); alert('تم نسخ المسودة');}
+function renderBrief(){
+  var w=wiki(), t=tasks();
+  var today=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var open=t.filter(function(x){return !x.done});
+  var all=w.personal.concat(w.work);
+  var dated=all.filter(function(e){return e.date});
+  var html='<p><b>صباح الخير يا بابا ☀️ — '+esc(today)+'</b></p>';
+  html+='<p>📚 في ويكيك <b>'+all.length+'</b> بنداً ('+w.personal.length+' شخصي، '+w.work.length+' شغل).</p>';
+  html+='<p>✅ مهام مفتوحة: <b>'+open.length+'</b>'+(open.length?' — أولها: '+esc(open[0].text):' — لا مهام مفتوحة، يومك خفيف.')+'</p>';
+  if(dated.length){html+='<p>📅 مواعيد/أحداث مسجلة: '+dated.slice(0,5).map(function(e){return esc(e.text)}).join(' • ')+'</p>';}
+  else{html+='<p>📅 لا مواعيد مسجلة بتواريخ — الصق مواعيدك في «التجميع» وستظهر هنا.</p>';}
+  html+='<p><small>هذه الإحاطة مبنية فقط مما لصقته في ألماناك — لا تقويم متصل.</small></p>';
+  document.getElementById('brief').innerHTML=html;
+  var lc=load('almanac_last_compile',null);
+  document.getElementById('dailyNote').innerHTML=lc?'<p>آخر تجميع: <b>'+lc.count+'</b> بنداً من «'+esc(lc.src)+'» — '+esc(lc.at)+'.</p><p>إجمالي البنود في الويكي: '+all.length+' • مهام مكتملة: '+t.filter(function(x){return x.done}).length+' من '+t.length+'.</p>':'<p>لم يتم أي تجميع بعد اليوم.</p>';
+}
+function copyBrief(){var t=document.getElementById('brief').innerText; if(navigator.clipboard)navigator.clipboard.writeText(t); alert('تم نسخ الإحاطة');}
+function clearAll(){if(!confirm('مسح كل الويكي والمهام والمسودات؟'))return; saveWiki({personal:[],work:[]}); saveTasks([]); save('almanac_drafts',[]); save('almanac_last_compile',null); renderAll();}
+function renderAll(){renderWiki('personal','wikiP'); renderWiki('work','wikiW'); renderTasks(); renderBrief();}
+renderAll();
+</script></body></html>

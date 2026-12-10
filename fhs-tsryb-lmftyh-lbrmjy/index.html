@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاحص تسريب المفاتيح البرمجية — حبظلم</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
+header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header a{color:#C9A227;text-decoration:none;font-weight:700}
+header h1{font-size:20px;margin:4px 0;color:#fff}
+header h1 span{color:#C9A227}
+.badge{display:inline-block;background:#C9A227;color:#0B2B4A;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
+button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+button.green{background:#1e7a34}
+button.red{background:#a02020}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#e8e0cf;color:#0B2B4A}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.warn{background:#fdecea;border:1px solid #e0a0a0;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
+.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
+small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.risk-high{color:#a02020;font-weight:700}.risk-med{color:#b26a00;font-weight:700}.risk-low{color:#1e7a34;font-weight:700}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.tag.red{background:#fdecea;color:#a02020}.tag.amber{background:#fff3d6;color:#7a4a00}.tag.green{background:#e2f3e5;color:#1e7a34}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid #e0d6c0;padding:7px;text-align:right}
+.mono{font-family:monospace;direction:ltr;text-align:left;word-break:break-all}
+footer{text-align:center;color:#666;padding:16px;font-size:13px}
+</style></head>
+<body><header><h1>فاحص تسريب المفاتيح البرمجية <span>— حبظلم</span></h1><span><a class="badge" href="../bwt-lmbrmj-lkml/">مرتبط بـ «الشبح» — رابط فقط</a> &nbsp; <a href="../index.html">← كل البوتات</a></span></header>
+<main><p><span class="tag amber">بوتات الحماية 18 من 18</span> &nbsp; افحص كوداً ملصوقاً أو مستودعاً عاماً: أكثر من 30 نمط مفاتيح (AWS وGitHub وStripe وOpenAI...) — التسريبات تظهر مقنّعة فقط، مع خطوات الإبطال لكل مزود.</p>
+<div class="warn"><b>أي مفتاح يظهر هنا يُعرض مقنّعاً فقط</b> (أوله وآخره)، ولا يُحفظ كاملاً أبداً. إذا وجدت مفتاحاً حقيقياً مسرباً: أبطله فوراً من لوحة المزود، ثم احذف النسخة المسربة من الكود.</div>
+<div class="card"><h2>افحص كوداً</h2>
+<textarea id="code" rows="8" dir="ltr" placeholder="الصق الكود هنا..."></textarea>
+<button onclick="scanCode()">افحص الكود</button>
+<button class="ghost" onclick="clearCode()">مسح الكود</button>
+<div id="findings"></div></div>
+<div class="card"><h2>فحص مستودع عام</h2>
+<p><small>الصق رابط مستودع GitHub عام — البوت لا يستطيع قراءة المستودع مباشرة من صفحة ثابتة. افتح المستودع، وابحث فيه عن كلمة «key» أو «secret» أو «token» من تبويب البحث، ثم الصق أي مقطع مشبوه في الفاحص أعلاه. أو استخدم أدوات الفحص المخصصة مثل <a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener">Gitleaks</a> و<a href="https://github.com/trufflesecurity/trufflehog" target="_blank" rel="noopener">TruffleHog</a>.</small></p>
+<input id="repo" dir="ltr" placeholder="https://github.com/user/repo">
+<button onclick="repoHint()">إرشادات فحص المستودع</button><div id="repoOut"></div></div>
+<div class="card"><h2>خطوات الإبطال حسب المزود</h2><table>
+<tr><th>المزود</th><th>ماذا تفعل</th></tr>
+<tr><td>AWS</td><td>وحدة IAM ← مفاتيح الوصول ← إلغاء تنشيط ثم حذف المفتاح، وراجع CloudTrail</td></tr>
+<tr><td>GitHub</td><td>الإعدادات ← Developer settings ← Personal access tokens ← إبطال الرمز</td></tr>
+<tr><td>Stripe</td><td>لوحة Stripe ← Developers ← API keys ← تدوير/إبطال المفتاح</td></tr>
+<tr><td>OpenAI</td><td>platform.openai.com ← API keys ← حذف المفتاح وإصدار بديل</td></tr>
+<tr><td>Slack</td><td>لوحة التطبيق ← OAuth &amp; Permissions ← إبطال الرموز</td></tr>
+<tr><td>Google Cloud</td><td>وحدة IAM ← Service accounts ← المفاتيح ← حذف المفتاح</td></tr>
+</table></div>
+<div class="note">حدود صادقة: هذه الصفحة تعمل بالكامل على جهازك (متصفحك فقط) ولا تتصل بأي خادم خاص بنا، ولا بالويب العميق. أي فحص «مباشر» هنا هو تحليل محلي أو رابط لخدمة عامة موثوقة تفتحها بنفسك؛ لا نعرض نتيجة حية لم نتحقق منها فعلاً. بياناتك محفوظة في متصفحك فقط (localStorage) ويمكنك مسحها في أي وقت.</div></main><footer>بوتات الحماية — مجموعة منفصلة عن البوتات الرئيسية • حبظلم</footer>
+<script>
+function $(id){return document.getElementById(id)}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function today(){return new Date().toISOString().slice(0,10)}
+function showTab(id,btn){var t=document.querySelectorAll('.tab');for(var i=0;i<t.length;i++)t[i].classList.remove('on');var b=document.querySelectorAll('.tabs button');for(var j=0;j<b.length;j++)b[j].classList.remove('on');$(id).classList.add('on');if(btn)btn.classList.add('on')}
+function download(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('تم النسخ')},function(){prompt('انسخ النص:',t)})}else{prompt('انسخ النص:',t)}}
+
+
+var PATTERNS=[
+ ['AWS Access Key',/AKIA[0-9A-Z]{16}/g],
+ ['AWS Secret (عام)',/aws_secret_access_key\s*=\s*['"][^'"]{20,}['"]/gi],
+ ['GitHub Token (ghp_)',/ghp_[A-Za-z0-9]{36}/g],
+ ['GitHub Token (gho_)',/gho_[A-Za-z0-9]{36}/g],
+ ['GitHub Token (github_pat_)',/github_pat_[A-Za-z0-9_]{20,}/g],
+ ['Stripe Live Key',/sk_live_[A-Za-z0-9]{16,}/g],
+ ['Stripe Test Key',/sk_test_[A-Za-z0-9]{16,}/g],
+ ['Stripe Publishable',/pk_live_[A-Za-z0-9]{16,}/g],
+ ['OpenAI Key',/sk-[A-Za-z0-9]{20,}/g],
+ ['Slack Bot Token',/xoxb-[0-9A-Za-z-]{10,}/g],
+ ['Slack User Token',/xoxp-[0-9A-Za-z-]{10,}/g],
+ ['Slack Webhook',/https:\/\/hooks\.slack\.com\/services\/[A-Za-z0-9\/]{10,}/g],
+ ['Google API Key',/AIza[0-9A-Za-z\-_]{35}/g],
+ ['Google OAuth Client',/[0-9]+-[0-9A-Za-z_]{32}\.apps\.googleusercontent\.com/g],
+ ['Firebase URL',/https:\/\/[a-z0-9-]+\.firebaseio\.com/g],
+ ['Private Key (RSA)',/-----BEGIN (RSA |EC |OPENSSH |)PRIVATE KEY-----/g],
+ ['JWT Token',/eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g],
+ ['Twilio Key',/SK[0-9a-fA-F]{32}/g],
+ ['SendGrid Key',/SG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}/g],
+ ['Mailgun Key',/key-[0-9a-zA-Z]{32}/g],
+ ['Heroku Key',/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g],
+ ['NPM Token',/npm_[A-Za-z0-9]{36}/g],
+ ['PyPI Token',/pypi-[A-Za-z0-9_-]{50,}/g],
+ ['Discord Token',/[MN][A-Za-z0-9]{23}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27}/g],
+ ['Telegram Bot Token',/[0-9]{8,10}:[A-Za-z0-9_-]{35}/g],
+ ['SSH Private Key Path',/-----BEGIN OPENSSH PRIVATE KEY-----/g],
+ ['Password in code',/(password|passwd|pwd)\s*[:=]\s*['"][^'"]{4,}['"]/gi],
+ ['Database URL with password',/(mongodb|postgres|mysql):\/\/[^:\s]+:[^@\s]+@/gi],
+ ['Bearer Token',/Bearer\s+[A-Za-z0-9\-._~+\/]{20,}/g],
+ ['Generic API Key',/(api[_-]?key|apikey|secret[_-]?key)\s*[:=]\s*['"][A-Za-z0-9\-_]{16,}['"]/gi],
+ ['Age/Secret assignment',/SECRET\s*=\s*['"][^'"]{8,}['"]/g]
+];
+function mask(s){if(s.length<=10)return '****';return s.slice(0,4)+'****'+s.slice(-4)}
+function scanCode(){
+ var code=$('code').value;if(!code.trim()){alert('الصق كوداً أولاً');return}
+ var found=[];
+ PATTERNS.forEach(function(p){
+  var re=new RegExp(p[1].source,p[1].flags);var m;
+  while((m=re.exec(code))!==null){found.push({type:p[0],val:mask(m[0])});if(found.length>50)break}
+ });
+ if(!found.length){$('findings').innerHTML='<div class="item"><span class="risk-low">لم نجد أي نمط مفتاح معروف في هذا الكود.</span><br><small>هذا لا يضمن خلو الكود من أسرار — الأنماط المعروفة 30+ فقط، وقد توجد أسرار بصيغ أخرى.</small></div>';return}
+ var counts={};found.forEach(function(f){counts[f.type]=(counts[f.type]||0)+1});
+ var rows=Object.keys(counts).map(function(t){
+  var ex=found.find(function(f){return f.type===t});
+  return '<div class="item">🚨 <b>'+esc(t)+'</b> — '+counts[t]+' مرة — مثال مقنّع: <span class="mono">'+esc(ex.val)+'</span></div>'}).join('');
+ $('findings').innerHTML='<p><b>وجدنا '+found.length+' تطابقاً محتملاً في '+Object.keys(counts).length+' نوعاً.</b> أبطل كل مفتاح حقيقي فوراً من لوحة مزوده (الجدول أدناه)، واحذف المفتاح من الكود ومن سجل Git.</p>'+rows;
+}
+function clearCode(){$('code').value='';$('findings').innerHTML=''}
+function repoHint(){
+ var r=$('repo').value.trim();
+ $('repoOut').innerHTML='<div class="item">للفحص اليدوي: افتح المستودع'+(r?' <a href="'+esc(r)+'" target="_blank" rel="noopener">هنا</a>':'')+' ← استخدم بحث GitHub عن: <span class="mono">key, secret, token, password, AKIA, sk_live</span> ← الصق أي مقطع مشبوه في الفاحص أعلاه.<br>للفحص الآلي: ثبّت Gitleaks أو TruffleHog على جهازك وشغّلهما على نسخة المستودع.</div>';
+}
+</script></body></html>

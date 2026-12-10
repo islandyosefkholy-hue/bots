@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوت يحضر اجتماعاتك بدالك</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
+header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header a{color:#C9A227;text-decoration:none;font-weight:700}
+header h1{font-size:20px;margin:4px 0;color:#fff}
+header h1 span{color:#C9A227}
+main{max-width:880px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#0B2B4A;margin-top:0}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
+button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
+button.green{background:#1e7a34}
+button.red{background:#a83232}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:#e8e0cf;color:#0B2B4A}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.warn{background:#fde8e8;border:1px solid #e5a3a3;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
+.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
+small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+pre{background:#0B2B4A;color:#eaf2f7;border-radius:10px;padding:14px;white-space:pre-wrap;font-family:inherit;line-height:1.8}
+.check{margin:6px 0}.check input{width:auto;margin-left:6px}
+</style></head><body>
+<header><h1>بوت يحضر اجتماعاتك بدالك <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
+<main>
+<p>أجهّزك للاجتماع قبل ما تدخل، وأحلّله لك بعد ما يخلص.</p>
+<div class="warn">⛔ <b>حدّ واضح:</b> هذا البوت <b>لا ينضم إلى الاجتماع ولا يستمع إليه مباشرة</b> — لا مكالمات ولا تسجيل حي. التحضير قبل الاجتماع والتحليل بعده فقط، بناءً على ما تكتبه أنت.</div>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> نسخة مبسطة تعمل في المتصفح فقط — التحضير والتحليل قوالب ذكية تعتمد على ما تكتبه، وليست فهماً حياً لاجتماع حقيقي. بياناتك محفوظة في متصفحك فقط.</div>
+<div class="tabs">
+<button class="on" onclick="showTab(0,this)">🎯 تحضير اجتماع</button>
+<button onclick="showTab(1,this)">📋 اجتماعاتي</button>
+<button onclick="showTab(2,this)">📝 تحليل بعد الاجتماع</button>
+<button onclick="showTab(3,this)">📜 التقارير</button>
+</div>
+
+<div class="tab on" id="tab0"><div class="card">
+<h2>حضّر اجتماعاً جديداً</h2>
+<label>عنوان الاجتماع</label><input id="mTitle" placeholder="مثال: اجتماع مع العميل أحمد — عرض الأسعار">
+<label>مع من؟</label><input id="mWith" placeholder="مثال: أحمد — مدير المشتريات">
+<label>هدف الاجتماع (ماذا تريد أن يخرج به؟)</label><textarea id="mGoal" rows="2" placeholder="مثال: الاتفاق على سعر نهائي وتوقيع العقد هذا الأسبوع"></textarea>
+<label>أسئلتك (سؤال في كل سطر)</label><textarea id="mQs" rows="3" placeholder="ما السعر النهائي؟&#10;متى يبدأ التنفيذ؟&#10;ما شروط الدفع؟"></textarea>
+<label>حدودك — ما الذي لا تقبل به؟ (حد في كل سطر)</label><textarea id="mLimits" rows="3" placeholder="لا أقبل خصماً أكثر من 10%&#10;لا أقبل الدفع بعد التسليم بأكثر من 30 يوماً"></textarea>
+<label>معلومات خلفية تساعدك (اختياري)</label><textarea id="mBg" rows="2" placeholder="مثال: العميل تأخر في الرد 3 أيام، والمنافس عرض سعراً أقل"></textarea>
+<button class="green" onclick="prepMeeting()">🎯 جهّز لي خطة الاجتماع</button>
+<div id="prepOut"></div>
+</div></div>
+
+<div class="tab" id="tab1"><div class="card"><h2>اجتماعاتي</h2><div id="meetList"></div></div></div>
+
+<div class="tab" id="tab2"><div class="card">
+<h2>تحليل بعد الاجتماع</h2>
+<label>اختر الاجتماع</label><select id="anMeet"></select>
+<label>الصق محضر الاجتماع أو ملاحظاتك (ما قيل، ما تم الاتفاق عليه، ما لم يُحسم)</label>
+<textarea id="anNotes" rows="8" placeholder="الصق هنا نص المحضر أو ملاحظاتك بعد الاجتماع…"></textarea>
+<button class="green" onclick="analyze()">📝 حلّل الاجتماع</button>
+<div id="anOut"></div>
+</div></div>
+
+<div class="tab" id="tab3"><div class="card"><h2>تقارير الاجتماعات</h2><div id="repList"></div>
+<button class="red" onclick="if(confirm('مسح التقارير؟')){reports=[];save('meet_reports',reports);renderReports()}">مسح التقارير</button></div></div>
+</main>
+<script>
+function $(id){return document.getElementById(id)}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var meetings=load('meet_list',[]),reports=load('meet_reports',[]);
+function showTab(i,btn){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.getElementById('tab'+i).classList.add('on');document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');if(i===1)renderMeetings();if(i===2)renderAnSelect();if(i===3)renderReports()}
+function lines(v){return v.split('\n').map(function(s){return s.trim()}).filter(Boolean)}
+function prepMeeting(){
+ var t=$('mTitle').value.trim(),w=$('mWith').value.trim(),g=$('mGoal').value.trim(),qs=lines($('mQs').value),lim=lines($('mLimits').value),bg=$('mBg').value.trim();
+ if(!t||!g){$('prepOut').innerHTML='<p>❌ اكتب عنوان الاجتماع وهدفه على الأقل.</p>';return}
+ var m={title:t,with:w,goal:g,qs:qs,limits:lim,bg:bg,time:new Date().toLocaleString('ar-EG')};
+ meetings.unshift(m);save('meet_list',meetings);
+ var opening='أهلاً '+(w||'بكم')+'، شكراً على وقتكم. هدفي من اجتماعنا اليوم: '+g+'.';
+ var qText=qs.length?qs.map(function(q,i){return (i+1)+'. صياغة مهذبة: «'+q+'» — اسأله بعد الافتتاح مباشرة، واستمع للإجابة كاملة قبل الرد.'}).join('\n'):'لم تسجل أسئلة — أضف أسئلتك في النموذج أعلاه.';
+ var replies=lim.length?lim.map(function(l){return '• إذا طُلب منك ما يخالف حدّك «'+l+'»، قل: «أقدّر طلبك، لكن هذا خارج ما أستطيع الالتزام به الآن — هل نبحث عن بديل يحقق هدفنا معاً؟»'}).join('\n'):'لم تسجل حدوداً — حدّد حدودك أولاً حتى لا توافق على ما لا تريده.';
+ var closing='قبل الختام تأكد من: 1) تلخيص ما تم الاتفاق عليه بصوت عالٍ، 2) تحديد المسؤول عن كل خطوة، 3) تحديد موعد الخطوة التالية، 4) إرسال ملخص مكتوب خلال 24 ساعة.';
+ var plan='خطة اجتماع: '+t+'\nمع: '+(w||'—')+'\nالتاريخ: '+m.time+'\n\n🎯 الهدف:\n'+g+'\n\n👋 الافتتاح المقترح:\n'+opening+'\n\n❓ أسئلتك (بصياغة مهذبة):\n'+qText+'\n\n🛡️ ردود تحفظ حدودك:\n'+replies+'\n\n✅ قائمة الختام:\n'+closing+(bg?'\n\n📌 خلفية تذكّرها:\n'+bg:'');
+ window._lastPrep=plan;
+ $('prepOut').innerHTML='<h3>✅ خطة الاجتماع جاهزة</h3><pre>'+esc(plan)+'</pre><button onclick="copyText(window._lastPrep)">📋 نسخ الخطة</button> <button onclick="downloadText(window._lastPrep,\'خطة-اجتماع.txt\')">⬇️ تنزيل الخطة</button>';
+}
+function renderMeetings(){
+ var el=$('meetList');
+ if(!meetings.length){el.innerHTML='<p>لا توجد اجتماعات بعد.</p>';return}
+ el.innerHTML=meetings.map(function(m,i){return '<div class="item"><b>'+esc(m.title)+'</b> <small>— '+esc(m.time)+'</small><br>مع: '+esc(m.with||'—')+'<br>🎯 الهدف: '+esc(m.goal)+'<br>❓ أسئلة: '+(m.qs.length?esc(m.qs.join(' | ')):'—')+'<br>🛡️ حدود: '+(m.limits.length?esc(m.limits.join(' | ')):'—')+'<br><button class="red" onclick="delMeeting('+i+')">🗑️ حذف</button></div>'}).join('')}
+function delMeeting(i){if(confirm('حذف الاجتماع؟')){meetings.splice(i,1);save('meet_list',meetings);renderMeetings()}}
+function renderAnSelect(){$('anMeet').innerHTML=meetings.map(function(m,i){return '<option value="'+i+'">'+esc(m.title)+'</option>'}).join('')||'<option value="">— لا توجد اجتماعات —</option>'}
+function analyze(){
+ var i=parseInt($('anMeet').value,10),notes=$('anNotes').value.trim();
+ if(isNaN(i)||!meetings[i]){$('anOut').innerHTML='<p>❌ اختر اجتماعاً أولاً.</p>';return}
+ if(!notes){$('anOut').innerHTML='<p>❌ الصق محضر الاجتماع أو ملاحظاتك أولاً.</p>';return}
+ var m=meetings[i];
+ var text=notes;
+ function hasAny(words){return words.some(function(w){return text.indexOf(w)>-1})}
+ var decisions=[],promises=[],followups=[];
+ text.split('\n').forEach(function(line){
+  var l=line.trim();if(!l)return;
+  if(/اتفق|اتفقنا|تم الاتفاق|قرار|سنفعل|سيتم|وافق/.test(l))decisions.push(l);
+  else if(/سأ|سوف|أعد|وعد|سأرسل|سأتصل|سأجهز|سأراجع/.test(l))promises.push(l);
+  else if(/؟|\?|نحتاج|مطلوب|يفضل|لم يُحسم|لم نتفق|مؤجل/.test(l))followups.push(l);});
+ if(!decisions.length)decisions.push('لم يظهر في ملاحظاتك قرار صريح — راجع المحضر وحدّد القرارات يدوياً.');
+ if(!promises.length)promises.push('لم تظهر وعود صريحة في ملاحظاتك — تأكد ممن وعد بماذا.');
+ if(!followups.length)followups.push('لا توجد نقاط عالقة ظاهرة — تأكد أن كل الأسئلة أُجيبت.');
+ var limitsCheck=m.limits.length?m.limits.map(function(l){return '• حدّك «'+l+'» — راجع المحضر: هل تم تجاوزه؟ إن كان نعم، اكتب اعتراضك في رسالة المتابعة فوراً.'}).join('\n'):'لم تكن هناك حدود مسجلة لهذا الاجتماع.';
+ var msg='أهلاً '+(m.with||'')+'،\nشكراً على اجتماعنا اليوم بخصوص «'+m.title+'».\n\nما تم الاتفاق عليه:\n'+decisions.map(function(d){return '• '+d}).join('\n')+'\n\nالخطوات التالية:\n'+followups.map(function(f){return '• '+f}).join('\n')+'\n\nسأرسل تحديثاً فور إنجاز خطوتي. تحياتي.';
+ var report='تقرير اجتماع: '+m.title+'\nالتاريخ: '+new Date().toLocaleString('ar-EG')+'\n\n✅ القرارات:\n'+decisions.map(function(d){return '• '+d}).join('\n')+'\n\n🤝 الوعود:\n'+promises.map(function(p){return '• '+p}).join('\n')+'\n\n📌 نقاط المتابعة:\n'+followups.map(function(f){return '• '+f}).join('\n')+'\n\n🛡️ مراجعة الحدود:\n'+limitsCheck+'\n\n💬 رسالة المتابعة الجاهزة:\n'+msg;
+ window._lastReport=report;window._lastMsg=msg;
+ reports.unshift({title:m.title,time:new Date().toLocaleString('ar-EG'),report:report});save('meet_reports',reports);
+ $('anOut').innerHTML='<h3>✅ تقرير الاجتماع</h3><pre>'+esc(report)+'</pre><button onclick="copyText(window._lastReport)">📋 نسخ التقرير</button> <button onclick="copyText(window._lastMsg)">💬 نسخ رسالة المتابعة فقط</button> <button onclick="downloadText(window._lastReport,\'تقرير-اجتماع.txt\')">⬇️ تنزيل التقرير</button>';
+}
+function renderReports(){
+ var el=$('repList');
+ if(!reports.length){el.innerHTML='<p>لا توجد تقارير بعد.</p>';return}
+ el.innerHTML=reports.map(function(r){return '<div class="item"><b>'+esc(r.title)+'</b> <small>— '+esc(r.time)+'</small><pre>'+esc(r.report)+'</pre></div>'}).join('')}
+function copyText(t){if(t&&navigator.clipboard)navigator.clipboard.writeText(t);alert('تم النسخ ✅')}
+function downloadText(t,fn){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=fn;a.click()}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+renderMeetings();renderAnSelect();renderReports();
+</script></body></html>

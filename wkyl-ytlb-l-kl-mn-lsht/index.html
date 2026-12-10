@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>وكيل يطلب الأكل من الشات</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;line-height:1.7}
+.topbar{background:#0B2B4A;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#C9A227;text-decoration:none;font-weight:bold}
+header{background:#0B2B4A;color:#fff;padding:26px 18px 18px;text-align:center;border-bottom:4px solid #C9A227}
+header h1{margin:0;font-size:26px}header p{color:#e8d9a0;margin:8px 0 0}
+main{max-width:820px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#fff;border:1px solid #C9A227;color:#0B2B4A;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#0B2B4A;color:#fff}
+.card{background:#fff;border:1px solid #e0d6c0;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0;color:#0B2B4A}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
+button.go{background:#7a4a00;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 4px 6px 0}
+button.sec{background:#fff;border:1px solid #7a4a00;color:#7a4a00;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer}
+.note{background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.item{background:#faf7ef;border:1px solid #e8e0cc;border-radius:10px;padding:12px;margin:8px 0}
+.badge{display:inline-block;background:#0B2B4A;color:#C9A227;border-radius:14px;padding:3px 10px;font-size:13px;margin:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+footer{text-align:center;color:#888;font-size:13px;padding:20px}
+.tabpane{display:none}.tabpane.on{display:block}
+label{font-weight:700;color:#0B2B4A;font-size:15px}
+.chat{background:#e7f0e4;border-radius:12px;padding:12px}
+.msg{background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;border:1px solid #dbe4ea}
+.msg.me{background:#dcf8c6;border-color:#bfe3a8}
+.big{font-size:26px;font-weight:800;color:#0B2B4A}
+</style></head><body>
+<div class="topbar"><a href="../index.html">← كل البوتات</a><span>بوتاتي — حبظلم</span></div>
+<header><h1>🍔 وكيل يطلب الأكل من الشات</h1><p>قول «أنا جعان» — وهو يقترح ويجهّز الطلب، وأنت تؤكده بنفسك</p></header>
+<main>
+<div class="note">⚠️ <b>ملاحظة صادقة:</b> هذه النسخة صفحة مستقلة — <b>ليست متصلة بأي تطبيق توصيل</b> (لا طلبات ولا غيره)، ولا تطلب فعلياً ولا تدفع. هي تقترح أطباقاً من ذوقك المحفوظ، وتجهّز ملخص طلب جاهز للنسخ وروابط بحث عن المطاعم، وأنت تطلب بنفسك من التطبيق أو المطعم.</div>
+
+<div class="card"><h3>💬 الشات</h3>
+<div class="chat" id="chatLog"><div class="msg">أهلاً يا بابا 😋 أنا وكيل الأكل. قول <b>«أنا جعان»</b> أو <b>«عايز أكل سريع»</b> أو <b>«اقترح عليّا عشا»</b> — وهقترح عليك من ذوقك. الأول ظبط ذوقك ومدينتك من تبويب «ذوقي».</div></div>
+<div class="row"><input id="chatIn" placeholder="مثال: أنا جعان، عايز حاجة خفيفة" onkeydown="if(event.key==='Enter')sendChat()"><button class="go" style="flex:0 0 auto" onclick="sendChat()">إرسال</button></div>
+</div>
+
+<div class="tabs">
+<button class="on" onclick="tab('t1',this)">🍽️ الاقتراحات</button>
+<button onclick="tab('t2',this)">🛒 السلة والطلب</button>
+<button onclick="tab('t3',this)">❤️ ذوقي</button>
+<button onclick="tab('t4',this)">🕘 طلباتي السابقة</button>
+</div>
+
+<div class="tabpane on" id="t1">
+<div class="card"><h3>🍽️ اقتراحات على ذوقك</h3>
+<div class="row">
+<button class="go" onclick="suggest('any')">أنا جعان — اقترح</button>
+<button class="sec" onclick="suggest('fast')">سريع</button>
+<button class="sec" onclick="suggest('healthy')">صحي/خفيف</button>
+<button class="sec" onclick="suggest('family')">عائلي</button>
+</div>
+<div id="sugg"></div></div>
+</div>
+
+<div class="tabpane" id="t2">
+<div class="card"><h3>🛒 سلتك</h3><div id="cart"></div>
+<div id="cartTotal"></div>
+<label>ملاحظات للطلب (اختياري)</label><input id="ordNote" placeholder="مثال: بدون بصل، صوص زيادة">
+<div class="row">
+<button class="go" onclick="prepareOrder()">تجهيز ملخص الطلب</button>
+<button class="sec" onclick="clearCart()">إفراغ السلة</button>
+</div>
+<div id="orderOut"></div>
+</div>
+</div>
+
+<div class="tabpane" id="t3">
+<div class="card"><h3>❤️ ذوقي ومدينتي</h3>
+<label>مدينتك</label><input id="pCity" placeholder="مثال: القاهرة — مدينة نصر">
+<label>أكلاتك المفضلة (افصل بفاصلة)</label><input id="pLikes" placeholder="مثال: مشويات، بيتزا، كشري">
+<label>أكلات لا تحبها (افصل بفاصلة)</label><input id="pDislikes" placeholder="مثال: سمك">
+<label>حساسية / ممنوعات (مهم!)</label><input id="pAllergy" placeholder="مثال: حساسية من المكسرات — أو اتركها فارغة">
+<label>الميزانية المعتادة للوجبة (جنيه)</label><input id="pBudget" type="number" min="0" placeholder="150">
+<button class="go" onclick="savePrefs()">حفظ ذوقي</button>
+<div id="prefOut"></div></div>
+</div>
+
+<div class="tabpane" id="t4">
+<div class="card"><h3>🕘 طلباتي السابقة</h3><div id="history"></div></div>
+</div>
+</main>
+<footer>نسخة مستقلة — تحفظ بياناتك على جهازك فقط • لا طلب فعلي ولا دفع من هذه الصفحة</footer>
+<script>
+function tab(id,btn){document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(n){return Number(n).toLocaleString('ar-EG')}
+function prefs(){return load('food_prefs',{city:'',likes:[],dislikes:[],allergy:'',budget:0})}
+function cart(){return load('food_cart',[])}
+function saveCart(c){save('food_cart',c)}
+function history(){return load('food_history',[])}
+var MENU=[
+{name:'كشري',cat:'مصري',price:60,tags:['سريع','شعبي'],desc:'طبق مصري مشبع وسريع.'},
+{name:'فراخ مشوية + رز',cat:'مشويات',price:140,tags:['عائلي'],desc:'وجبة مشبعة وصحية نسبياً.'},
+{name:'بيتزا مارجريتا',cat:'إيطالي',price:180,tags:['سريع','عائلي'],desc:'كلاسيكية وتناسب العائلة.'},
+{name:'برجر لحم + بطاطس',cat:'سريع',price:160,tags:['سريع'],desc:'وجبة سريعة ومشبعة.'},
+{name:'شاورما فراخ',cat:'شرقي',price:90,tags:['سريع'],desc:'سريعة ولذيذة.'},
+{name:'سلطة سيزار + فراخ مشوية',cat:'صحي',price:130,tags:['صحي','خفيف'],desc:'خفيفة وصحية.'},
+{name:'سمك مشوي + رز صيادية',cat:'بحري',price:200,tags:['عائلي'],desc:'وجبة بحرية كاملة.'},
+{name:'مكرونة بالصلصة والفراخ',cat:'إيطالي',price:120,tags:['عائلي'],desc:'محبوبة للعائلة والأطفال.'},
+{name:'فول وطعمية',cat:'مصري',price:40,tags:['سريع','خفيف'],desc:'فطار/عشا مصري خفيف ورخيص.'},
+{name:'شوربة عدس + خبز',cat:'صحي',price:70,tags:['صحي','خفيف'],desc:'دافئة وخفيفة على المعدة.'},
+{name:'كباب وكفتة مشوية',cat:'مشويات',price:220,tags:['عائلي'],desc:'لعزومة أو وجبة عائلية.'},
+{name:'ساندوتش جبنة وخضار',cat:'صحي',price:55,tags:['صحي','خفيف','سريع'],desc:'خفيف وسريع.'},
+{name:'مندي فراخ',cat:'خليجي',price:170,tags:['عائلي'],desc:'رز ولحم/فراخ بنكهة المندي.'},
+{name:'باستا ألفريدو',cat:'إيطالي',price:150,tags:['عائلي'],desc:'كريمية ومحبوبة.'},
+{name:'فتة شاورما',cat:'شرقي',price:110,tags:['سريع'],desc:'مشبعة وسريعة.'}
+];
+function allergyBlocked(dish){
+  var p=prefs(); if(!p.allergy)return false;
+  var a=p.allergy;
+  if(/مكسرات/.test(a)&&/مكسرات/.test(dish.name))return true;
+  if(/سمك|بحري|مأكولات بحرية/.test(a)&&dish.cat==='بحري')return true;
+  if(/جلوتين|قمح|خبز/.test(a)&&/خبز|بيتزا|باستا|مكرونة|ساندوتش/.test(dish.name))return true;
+  if(/لبن|لاكتوز|ألبان/.test(a)&&/جبنة|ألفريدو|بيتزا/.test(dish.name))return true;
+  return false;
+}
+function scoreDish(d){
+  var p=prefs(); var s=0;
+  p.likes.forEach(function(l){if(d.name.indexOf(l)>-1||d.cat.indexOf(l)>-1)s+=3});
+  p.dislikes.forEach(function(l){if(d.name.indexOf(l)>-1||d.cat.indexOf(l)>-1)s-=5});
+  if(p.budget&&d.price<=p.budget)s+=1;
+  if(p.budget&&d.price>p.budget*1.5)s-=2;
+  return s;
+}
+function dishCard(d){
+  var city=prefs().city||'مدينتك';
+  var q=encodeURIComponent(d.name+' مطعم '+city);
+  return '<div class="item"><b>'+esc(d.name)+'</b> <span class="badge">'+esc(d.cat)+'</span> <span class="badge">'+fmt(d.price)+' جنيه تقريباً</span><br>'+esc(d.desc)+'<br><button class="sec" onclick="addToCart(\''+esc(d.name)+'\','+d.price+')">➕ أضف للسلة</button> <a href="https://www.google.com/maps/search/'+q+'" target="_blank">📍 ابحث عن مطاعم قريبة</a> <a href="https://www.talabat.com/egypt" target="_blank">🛵 افتح طلبات</a></div>';
+}
+function suggest(kind){
+  var p=prefs();
+  var list=MENU.filter(function(d){return !allergyBlocked(d)});
+  if(kind==='fast')list=list.filter(function(d){return d.tags.indexOf('سريع')>-1});
+  if(kind==='healthy')list=list.filter(function(d){return d.tags.indexOf('صحي')>-1||d.tags.indexOf('خفيف')>-1});
+  if(kind==='family')list=list.filter(function(d){return d.tags.indexOf('عائلي')>-1});
+  list.sort(function(a,b){return scoreDish(b)-scoreDish(a)});
+  list=list.slice(0,4);
+  var warn=p.allergy?'<div class="note">⚠️ استبعدت الأطباق التي قد تتعارض مع حساسيتك المسجلة: «'+esc(p.allergy)+'» — راجع المطعم دائماً قبل الطلب.</div>':'';
+  document.getElementById('sugg').innerHTML=warn+(list.length?list.map(dishCard).join(''):'لا اقتراحات مطابقة — جرّب نوعاً آخر أو عدّل ذوقك.')+
+  '<div class="note">الأسعار تقريبية جداً وقد تختلف من مطعم لآخر — تأكد من السعر في التطبيق قبل تأكيد الطلب.</div>';
+  pushChat('اقترحت عليك: '+list.map(function(d){return d.name}).join('، ')+'. اختر منها أو قل لي «خفيف» أو «عائلي» لأقترح غيرها.',false);
+}
+function pushChat(text,me){var el=document.getElementById('chatLog'); el.innerHTML+='<div class="msg'+(me?' me':'')+'">'+esc(text)+'</div>'; el.scrollTop=el.scrollHeight;}
+function sendChat(){
+  var inp=document.getElementById('chatIn'); var t=inp.value.trim(); if(!t)return;
+  pushChat(t,true); inp.value='';
+  var low=t;
+  if(/جعان|جوعان|جوع|عايز أكل|عاوز أكل|اقترح|عشا|غدا|فطار/.test(low)){suggest('any');}
+  else if(/سريع/.test(low)){suggest('fast');}
+  else if(/صحي|خفيف|دايت|رجيم/.test(low)){suggest('healthy');}
+  else if(/عائلي|عيلة|عزومة/.test(low)){suggest('family');}
+  else if(/سلتي|السلة|الطلب/.test(low)){tab('t2',document.querySelectorAll('.tabs button')[1]); renderCart(); pushChat('فتحت لك السلة — راجعها في تبويب «السلة والطلب».',false);}
+  else{pushChat('تمام 👍 قول «أنا جعان» وأقترح عليك، أو اختر نوعاً: سريع / صحي / عائلي.',false);}
+}
+function addToCart(name,price){var c=cart(); var ex=c.find(function(x){return x.name===name}); if(ex)ex.qty++; else c.push({name:name,price:price,qty:1}); saveCart(c); renderCart(); pushChat('أضفت «'+name+'» للسلة. 🛒',false);}
+function renderCart(){
+  var c=cart();
+  document.getElementById('cart').innerHTML=c.length?c.map(function(x,i){
+    return '<div class="item"><b>'+esc(x.name)+'</b> — '+fmt(x.price)+' × '+x.qty+' = '+fmt(x.price*x.qty)+' جنيه <button class="sec" onclick="chQty('+i+',1)">+</button> <button class="sec" onclick="chQty('+i+',-1)">−</button> <button class="sec" onclick="rmItem('+i+')">حذف</button></div>';
+  }).join(''):'سلتك فارغة — أضف أطباقاً من الاقتراحات.';
+  var tot=c.reduce(function(s,x){return s+x.price*x.qty},0);
+  document.getElementById('cartTotal').innerHTML=c.length?'<p>الإجمالي التقريبي: <span class="big">'+fmt(tot)+'</span> جنيه (بدون توصيل — يحدده المطعم/التطبيق)</p>':'';
+}
+function chQty(i,d){var c=cart(); c[i].qty+=d; if(c[i].qty<=0)c.splice(i,1); saveCart(c); renderCart();}
+function rmItem(i){var c=cart(); c.splice(i,1); saveCart(c); renderCart();}
+function clearCart(){saveCart([]); renderCart();}
+function prepareOrder(){
+  var c=cart(); if(!c.length){alert('السلة فارغة');return}
+  var p=prefs(); var tot=c.reduce(function(s,x){return s+x.price*x.qty},0);
+  var lines=c.map(function(x){return '• '+x.name+' × '+x.qty+' — '+fmt(x.price*x.qty)+' جنيه'}).join('\n');
+  var note=document.getElementById('ordNote').value.trim();
+  var summary='طلب أكل — '+new Date().toLocaleString('ar-EG')+'\nالمدينة: '+(p.city||'غير محددة')+'\n'+lines+'\nالإجمالي التقريبي: '+fmt(tot)+' جنيه (بدون توصيل)\n'+(note?'ملاحظات: '+note+'\n':'')+(p.allergy?'⚠️ حساسية/ممنوعات: '+p.allergy+' — أخبر المطعم.\n':'')+'(ملخص أعده الوكيل — الطلب نفسه يتم من تطبيق التوصيل أو بالاتصال بالمطعم.)';
+  document.getElementById('orderOut').innerHTML='<div class="card"><h3>📋 ملخص الطلب الجاهز</h3><pre style="white-space:pre-wrap;font-family:inherit">'+esc(summary)+'</pre><button class="sec" onclick="copyOrder()">📋 نسخ الملخص</button> <a class="sec" style="text-decoration:none;padding:10px 16px" href="https://www.talabat.com/egypt" target="_blank">🛵 افتح طلبات لإتمام الطلب</a></div>';
+  var h=history(); h.unshift({at:new Date().toLocaleString('ar-EG'),items:c.map(function(x){return x.name+' × '+x.qty}).join('، '),total:tot}); save('food_history',h); renderHistory();
+  window._lastOrder=summary;
+}
+function copyOrder(){if(navigator.clipboard&&window._lastOrder)navigator.clipboard.writeText(window._lastOrder); alert('تم نسخ ملخص الطلب');}
+function savePrefs(){
+  var p={city:document.getElementById('pCity').value.trim(),
+  likes:document.getElementById('pLikes').value.split(/،|,/).map(function(s){return s.trim()}).filter(Boolean),
+  dislikes:document.getElementById('pDislikes').value.split(/،|,/).map(function(s){return s.trim()}).filter(Boolean),
+  allergy:document.getElementById('pAllergy').value.trim(),
+  budget:num(document.getElementById('pBudget').value)};
+  save('food_prefs',p);
+  document.getElementById('prefOut').innerHTML='<div class="note">✅ تم حفظ ذوقك — الاقتراحات القادمة ستعتمد عليه.</div>';
+}
+function num(x){return Number(x)||0}
+function loadPrefs(){
+  var p=prefs();
+  document.getElementById('pCity').value=p.city||'';
+  document.getElementById('pLikes').value=(p.likes||[]).join('، ');
+  document.getElementById('pDislikes').value=(p.dislikes||[]).join('، ');
+  document.getElementById('pAllergy').value=p.allergy||'';
+  document.getElementById('pBudget').value=p.budget||'';
+}
+function renderHistory(){
+  var h=history();
+  document.getElementById('history').innerHTML=h.length?h.map(function(x){return '<div class="item"><b>'+esc(x.at)+'</b><br>'+esc(x.items)+'<br>الإجمالي التقريبي: '+fmt(x.total)+' جنيه <small>(ملخص فقط — لم يُطلب فعلياً من هذه الصفحة)</small></div>'}).join(''):'لا طلبات سابقة بعد.';
+}
+loadPrefs(); renderCart(); renderHistory(); suggest('any');
+</script></body></html>
