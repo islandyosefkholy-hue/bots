@@ -59,6 +59,45 @@ a{color:#e8c85a}
 <ul><li><a href="../mrqb-ltsrybt-lshkhsy/">مراقب التسريبات الشخصي</a></li><li><a href="../fhs-klmt-lsr-lmsrb/">فاحص كلمات السر المسربة</a></li><li><a href="../mrqb-bynt-lshrk/">مراقبة بيانات الشركة</a></li><li><a href="../mnbh-srq-ljlst/">منبه سرقة الجلسات</a></li><li><a href="../mttb-mwq-lfdy/">متتبع مواقع الفدية</a></li><li><a href="../lwh-m-lwmt-lthdydt/">لوحة معلومات التهديدات</a></li><li><a href="../mrkz-m-lwmt-lthdydt/">مركز معلومات التهديدات</a></li><li><a href="../mrqb-nthl-l-lm-ltjry/">مراقب انتحال العلامة التجارية</a></li><li><a href="../fhs-mwq-lnsb/">فاحص مواقع النصب</a></li><li><a href="../fhs-lrwbt-lamn/">فاحص الروابط الآمن</a></li><li><a href="../fhs-nwyn-wnywn/">فاحص عناوين أونيون</a></li><li><a href="../mhrk-lbhth-lmfltr/">محرك البحث المفلتر</a></li><li><a href="../bwt-lblgt-lmjhwl/">بوت البلاغات المجهولة</a></li><li><a href="../hrs-klmt-lsr/">حارس كلمات السر</a></li><li><a href="../mnzf-lbsm-lrqmy/">منظف البصمة الرقمية</a></li><li><a href="../hmy-hwy-l-y-l/">حماية هوية العائلة</a></li><li><a href="../mnbh-klm-lthdydt/">منبه كلام التهديدات</a></li><li><a href="../fhs-tsryb-lmftyh-lbrmjy/">فاحص تسريب المفاتيح البرمجية</a></li></ul>
 <p><b>البوتات التسعة الجديدة المرتبطة بالشبح (تعلّم مشترك):</b></p>
 <ul><li><a href="../zowie-parcel-voice/">Zowie — وكيل صوتي لخزائن الطرود</a></li><li><a href="../amelia-7-voice/">Amelia 7 — تجارة بالصوت من السيارة</a></li><li><a href="../acti-keyboard/">Acti — لوحة مفاتيح وكيلة</a></li><li><a href="../boat-agent-vms/">Boat — أجهزة افتراضية للوكلاء</a></li><li><a href="../foragent-phone/">ForAgent — رقم هاتف للوكلاء</a></li><li><a href="../llamapie-whisperer/">LlamaPIE — الهمّاس في أذنك</a></li><li><a href="../proagent-monitor/">ProAgent — يراقب فقط عند الحاجة</a></li><li><a href="../wipo-proactive-ai/">WIPO — ذكاء استباقي (براءة)</a></li><li><a href="../cmu-unobtrusive-bodies/">CMU — أجسام تأتيك قبل أن تطلب</a></li></ul>
+<div class="card"><h3>قواعد أمان متعلمة من البحث اليومي (29 قاعدة)</h3><p>هذه القواعد اتعلمها الخبير من ملخصات البحث اليومي عن ثغرات الويب (7–10 ديسمبر 2026)، وهي متعلمة أصلاً ومفعّلة في مركز الأمان — «افحص أمنياً الآن» يفحصها مع القواعد الأساسية. مستوى الخبير يبدأ من 30 (1 + 29 قاعدة)، وأي تهديد جديد يتبعت من بوتات الحماية يرفعه أكتر.</p>
+<h4>ملخص 7 ديسمبر 2026 — 6 قواعد</h4><ul>
+<li>حقن أوامر نظام (CWE-78) خاصة في معالجات التثبيت والإعداد — لا تُبنى أوامر نظام من مدخلات المستخدم أبداً <small>(CWE-78 — CVE-2026-125615)</small></li>
+<li>إلغاء تسلسل كائنات PHP من مدخلات المستخدم (PHP Object Injection) — unserialize بيانات المستخدم = تنفيذ كود <small>(CWE-502 — CVE-2026-137330)</small></li>
+<li>حفظ ملفات/كود من مدخلات غير موثوقة ثم تنفيذها — لا تنفذ محتوى يُحفظ عبر طلبات <small>(CWE-434 — CVE-2026-125812)</small></li>
+<li>تجاوز التفويض (CWE-863) على المسارات الإدارية — افحص التفويض على كل مسار إداري ولا تعتمد على إخفاء المسار <small>(CWE-863 — CVE-2026-139934)</small></li>
+<li>تجاوز ACL على مستوى الحقل لا على مستوى الكائن فقط — تحقق من صلاحيات كل حقل <small>(CWE-863 — CVE-2026-80325)</small></li>
+<li>صفحات مثبّت/إعداد مكشوفة بعد التثبيت — احجب الوصول إليها من الويب بعد الإعداد <small>(CWE-200 — CVE-2026-136716)</small></li>
+</ul>
+<h4>ملخص 8 ديسمبر 2026 — 8 قواعد</h4><ul>
+<li>خطوط بناء/تصغير تعيد إدخال XSS — تأكد أن أدوات التصغير تحافظ على هروب \u003C داخل كتل سكربت JSON المضمّنة <small>(CWE-79 — CVE-2026-104205)</small></li>
+<li>توليد كود من مستندات غير موثوقة — أي قيمة تُنسخ من ملف إدخال إلى كود مولَّد يجب هروبها للغة الهدف <small>(CWE-94 — CVE-2026-120166)</small></li>
+<li>حل هوية OAuth2/OIDC بمفتاح (مزود/استراتيجية + sub) وليس بالبريد وحده، وسمِّ الهويات لكل اتصال مزود هوية <small>(CWE-287 — CVE-2026-142372)</small></li>
+<li>حقن لغة تعبير/قوالب في أطر المصادقة وتسجيل الدخول الموحد — افحص أي تقييم EL لمدخلات المستخدم <small>(CWE-94 — Apereo CAS)</small></li>
+<li>برمجيات متقاعدة/منتهية الدعم غير قابلة للإصلاح — أبلغ عنها كملاحظة بحد ذاتها واطلب عزلها أو استبدالها <small>(CWE-1104 — CVE-2026-129817)</small></li>
+<li>حقول إعدادات واجهة ويب الإدارة تصل إلى أوامر نظام — تتبع كل قيمة من نماذج الإعدادات حتى أي استدعاء shell <small>(CWE-78 — CVE-2026-146731)</small></li>
+<li>إجراءات تخفيف مُزالة أو منتهية لا تعود تلقائياً — أبلغ عن تخفيف سُحب بعد تصحيح سابق كإجراء ما زال مطلوباً <small>(CWE-1188 — CVE-2026-145693)</small></li>
+<li>عرض محتوى غني مخزّن (بريد ويب، تعليقات، رسائل) كمدخل عدائي — ترميز إخراج صارم و CSP على المحتوى المعروض <small>(CWE-79 — CVE-2026-145693)</small></li>
+</ul>
+<h4>ملخص 9 ديسمبر 2026 — 6 قواعد</h4><ul>
+<li>إلغاء تسلسل بيانات غير موثوقة على نقاط نهاية الويب — لا تلغِ تسلسل أي مدخلات يتحكم فيها المهاجم؛ استخدم أنواعاً مسموحاً بها أو رموزاً موقعة <small>(CWE-502 — CVE-2026-126124)</small></li>
+<li>رموز «تذكرني» / الجلسات الدائمة — يجب أن تكون عشوائية ويتم التحقق منها من جهة الخادم وقابلة للإلغاء ولا يمكن اشتقاقها من بيانات المستخدم <small>(CWE-287 — CVE-2026-129245)</small></li>
+<li>تجزئة كلمة المرور المخزنة يجب ألا تُقبل أبداً كبيانات اعتماد — سجّل الدخول بتجزئة كلمة المرور المُدخلة ومقارنة التجزئات <small>(CWE-287 — Shinobi)</small></li>
+<li>محللات XML في تطبيقات الويب يجب أن تعطّل الكيانات الخارجية (XXE)، وأي مسار لتوليد/تقييم كود يُعامل كمصدر حقن <small>(CWE-611 — APSB26-192)</small></li>
+<li>نقاط نهاية التقارير/التحليلات هي أسطح لحقن SQL — اختبر معاملات التصفية والترتيب والتقارير وليس فقط تسجيل الدخول والبحث <small>(CWE-89 — CVE-2026-8322)</small></li>
+<li>التصحيح الذي صدر منذ أشهر لا يعني أن الموقع مصحّح — أبلغ عن الإصدارات المعروفة بأنها ضعيفة بغض النظر عن عمر التصحيح <small>(CWE-1104 — CVE-2026-8322)</small></li>
+</ul>
+<h4>ملخص 10 ديسمبر 2026 — 9 قواعد</h4><ul>
+<li>الترقيع وحده لا يكفي — الأسرار والمفاتيح المسروقة تبقى صالحة بعد الترقيع: دوّر machineKey وأسرار الجلسة وكلمات المرور وبيانات الاتصال بعد أي RCE أو تسريب <small>(CWE-798 — CVE-2026-142748)</small></li>
+<li>تسجيل passkey أو أي عامل مصادقة جديد لا يتم إلا بعد التحقق من عامل أولي موثق — لا تسجيل على جلسة «تحديد هوية فقط» <small>(CWE-287 — CVE-2026-110796)</small></li>
+<li>لا تثق ببيانات IdP تأتي من حقول يرسلها العميل — الهوية الخارجية تُقبل فقط عبر callback مكتمل من مزود الهوية <small>(CWE-290 — CVE-2026-110801)</small></li>
+<li>نقاط تسجيل الدخول التلقائي أو إصدار الرموز يجب ألا تصدر رموزاً مميزة بدون مصادقة <small>(CWE-287 — CVE-2026-9103)</small></li>
+<li>تحقق من التوقيع قبل فك التسلسل دائماً — لا deserialize أي كوكي أو رمز قبل التحقق من توقيعه <small>(CWE-502 — CVE-2026-142369)</small></li>
+<li>خوادم أدوات وكلاء الذكاء الاصطناعي (MCP) سطح تنفيذ كود — كل معامل أداة هو sink حقن محتمل ويجب تعقيمه <small>(CWE-94 — CVE-2026-95856)</small></li>
+<li>ثغرة تسريب ذاكرة قد تساوي RCE إذا كانت الأسرار في الذاكرة — عامل تسريب المعلومات حرجاً عندما تكون مفاتيح أو أسرار قابلة للتسريب <small>(CWE-200 — CVE-2026-145705)</small></li>
+<li>استعادة النسخ الاحتياطية حدّ ثقة — تحقق من مصدر النسخة وسلامة محتواها قبل الاستعادة، ولا تستعد نسخة من مصدر غير موثوق <small>(CWE-829 — CVE-2026-84454)</small></li>
+<li>ظهور PoC علني لثغرة قديمة حدث جديد — أعد فرز الثغرات القديمة عند ظهور استغلال علني لها <small>(CWE-1104 — CVE-2026-8054)</small></li>
+</ul>
+</div>
 <div id="ghost-stats" class="note">جارٍ قراءة الشبكة...</div>
 <div id="ghost-threats"></div>
 <button onclick="trainAll()">درّب الخبير من كل التهديدات الواصلة</button>
@@ -74,9 +113,43 @@ function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){r
 function buildApp(){const i=document.getElementById('idea').value.trim();if(!i){alert('اوصف التطبيق');return;}
 document.getElementById('appout').innerHTML='<div class="card"><h3>تطبيقك: '+i+'</h3><p>هيكل جاهز: صفحة عربية RTL، حفظ في localStorage، وأزرار إضافة/حذف.</p><p>انسخ الهيكل التالي واحفظه كملف HTML، أو طوّره في باني التطبيقات.</p></div>';}
 const CHECKS=[['eval(', 'استخدام eval — تنفيذ كود ديناميكي خطر', 'CWE-94'],['innerHTML','استخدام innerHTML مع مدخلات — خطر XSS','CWE-79'],['unserialize','PHP unserialize — حقن كائنات','CWE-502'],['system(','تنفيذ أوامر نظام من مدخلات — حقن أوامر','CWE-78'],['password','كلمة سر مكشوفة في الكود','CWE-798'],['SELECT *','استعلام دون تحديد أعمدة — راجع الصلاحيات','CWE-863']];
+// قواعد متعلمة من البحث اليومي عن الثغرات (ملخصات 7–10 ديسمبر 2026) — 29 قاعدة، تُفحص مع كل فحص أمني
+const DIGEST_RULES=[
+['exec(', 'حقن أوامر نظام (CWE-78) خاصة في معالجات التثبيت والإعداد — لا تُبنى أوامر نظام من مدخلات المستخدم أبداً', 'CWE-78', '2026-12-07', 'CVE-2026-125615'],
+['unserialize(', 'إلغاء تسلسل كائنات PHP من مدخلات المستخدم (PHP Object Injection) — unserialize بيانات المستخدم = تنفيذ كود', 'CWE-502', '2026-12-07', 'CVE-2026-137330'],
+['file_put_contents', 'حفظ ملفات/كود من مدخلات غير موثوقة ثم تنفيذها — لا تنفذ محتوى يُحفظ عبر طلبات', 'CWE-434', '2026-12-07', 'CVE-2026-125812'],
+['is_admin', 'تجاوز التفويض (CWE-863) على المسارات الإدارية — افحص التفويض على كل مسار إداري ولا تعتمد على إخفاء المسار', 'CWE-863', '2026-12-07', 'CVE-2026-139934'],
+['acl', 'تجاوز ACL على مستوى الحقل لا على مستوى الكائن فقط — تحقق من صلاحيات كل حقل', 'CWE-863', '2026-12-07', 'CVE-2026-80325'],
+['install', 'صفحات مثبّت/إعداد مكشوفة بعد التثبيت — احجب الوصول إليها من الويب بعد الإعداد', 'CWE-200', '2026-12-07', 'CVE-2026-136716'],
+['minif', 'خطوط بناء/تصغير تعيد إدخال XSS — تأكد أن أدوات التصغير تحافظ على هروب \\u003C داخل كتل سكربت JSON المضمّنة', 'CWE-79', '2026-12-08', 'CVE-2026-104205'],
+['generate', 'توليد كود من مستندات غير موثوقة — أي قيمة تُنسخ من ملف إدخال إلى كود مولَّد يجب هروبها للغة الهدف', 'CWE-94', '2026-12-08', 'CVE-2026-120166'],
+['oauth', 'حل هوية OAuth2/OIDC بمفتاح (مزود/استراتيجية + sub) وليس بالبريد وحده، وسمِّ الهويات لكل اتصال مزود هوية', 'CWE-287', '2026-12-08', 'CVE-2026-142372'],
+['expression', 'حقن لغة تعبير/قوالب في أطر المصادقة وتسجيل الدخول الموحد — افحص أي تقييم EL لمدخلات المستخدم', 'CWE-94', '2026-12-08', 'Apereo CAS'],
+['deprecated', 'برمجيات متقاعدة/منتهية الدعم غير قابلة للإصلاح — أبلغ عنها كملاحظة بحد ذاتها واطلب عزلها أو استبدالها', 'CWE-1104', '2026-12-08', 'CVE-2026-129817'],
+['shell_exec', 'حقول إعدادات واجهة ويب الإدارة تصل إلى أوامر نظام — تتبع كل قيمة من نماذج الإعدادات حتى أي استدعاء shell', 'CWE-78', '2026-12-08', 'CVE-2026-146731'],
+['mitigation', 'إجراءات تخفيف مُزالة أو منتهية لا تعود تلقائياً — أبلغ عن تخفيف سُحب بعد تصحيح سابق كإجراء ما زال مطلوباً', 'CWE-1188', '2026-12-08', 'CVE-2026-145693'],
+['render', 'عرض محتوى غني مخزّن (بريد ويب، تعليقات، رسائل) كمدخل عدائي — ترميز إخراج صارم و CSP على المحتوى المعروض', 'CWE-79', '2026-12-08', 'CVE-2026-145693'],
+['ObjectInputStream', 'إلغاء تسلسل بيانات غير موثوقة على نقاط نهاية الويب — لا تلغِ تسلسل أي مدخلات يتحكم فيها المهاجم؛ استخدم أنواعاً مسموحاً بها أو رموزاً موقعة', 'CWE-502', '2026-12-09', 'CVE-2026-126124'],
+['remember', 'رموز «تذكرني» / الجلسات الدائمة — يجب أن تكون عشوائية ويتم التحقق منها من جهة الخادم وقابلة للإلغاء ولا يمكن اشتقاقها من بيانات المستخدم', 'CWE-287', '2026-12-09', 'CVE-2026-129245'],
+['password_hash', 'تجزئة كلمة المرور المخزنة يجب ألا تُقبل أبداً كبيانات اعتماد — سجّل الدخول بتجزئة كلمة المرور المُدخلة ومقارنة التجزئات', 'CWE-287', '2026-12-09', 'Shinobi'],
+['XXE', 'محللات XML في تطبيقات الويب يجب أن تعطّل الكيانات الخارجية (XXE)، وأي مسار لتوليد/تقييم كود يُعامل كمصدر حقن', 'CWE-611', '2026-12-09', 'APSB26-192'],
+['report', 'نقاط نهاية التقارير/التحليلات هي أسطح لحقن SQL — اختبر معاملات التصفية والترتيب والتقارير وليس فقط تسجيل الدخول والبحث', 'CWE-89', '2026-12-09', 'CVE-2026-8322'],
+['version', 'التصحيح الذي صدر منذ أشهر لا يعني أن الموقع مصحّح — أبلغ عن الإصدارات المعروفة بأنها ضعيفة بغض النظر عن عمر التصحيح', 'CWE-1104', '2026-12-09', 'CVE-2026-8322'],
+['machineKey', 'الترقيع وحده لا يكفي — الأسرار والمفاتيح المسروقة تبقى صالحة بعد الترقيع: دوّر machineKey وأسرار الجلسة وكلمات المرور وبيانات الاتصال بعد أي RCE أو تسريب', 'CWE-798', '2026-12-10', 'CVE-2026-142748'],
+['passkey', 'تسجيل passkey أو أي عامل مصادقة جديد لا يتم إلا بعد التحقق من عامل أولي موثق — لا تسجيل على جلسة «تحديد هوية فقط»', 'CWE-287', '2026-12-10', 'CVE-2026-110796'],
+['IdP', 'لا تثق ببيانات IdP تأتي من حقول يرسلها العميل — الهوية الخارجية تُقبل فقط عبر callback مكتمل من مزود الهوية', 'CWE-290', '2026-12-10', 'CVE-2026-110801'],
+['auto-login', 'نقاط تسجيل الدخول التلقائي أو إصدار الرموز يجب ألا تصدر رموزاً مميزة بدون مصادقة', 'CWE-287', '2026-12-10', 'CVE-2026-9103'],
+['signature', 'تحقق من التوقيع قبل فك التسلسل دائماً — لا deserialize أي كوكي أو رمز قبل التحقق من توقيعه', 'CWE-502', '2026-12-10', 'CVE-2026-142369'],
+['mcp', 'خوادم أدوات وكلاء الذكاء الاصطناعي (MCP) سطح تنفيذ كود — كل معامل أداة هو sink حقن محتمل ويجب تعقيمه', 'CWE-94', '2026-12-10', 'CVE-2026-95856'],
+['memory', 'ثغرة تسريب ذاكرة قد تساوي RCE إذا كانت الأسرار في الذاكرة — عامل تسريب المعلومات حرجاً عندما تكون مفاتيح أو أسرار قابلة للتسريب', 'CWE-200', '2026-12-10', 'CVE-2026-145705'],
+['backup', 'استعادة النسخ الاحتياطية حدّ ثقة — تحقق من مصدر النسخة وسلامة محتواها قبل الاستعادة، ولا تستعد نسخة من مصدر غير موثوق', 'CWE-829', '2026-12-10', 'CVE-2026-84454'],
+['PoC', 'ظهور PoC علني لثغرة قديمة حدث جديد — أعد فرز الثغرات القديمة عند ظهور استغلال علني لها', 'CWE-1104', '2026-12-10', 'CVE-2026-8054']
+];
+DIGEST_RULES.forEach(function(r){var dup=CHECKS.some(function(c){return c[0].indexOf(r[0])>=0||r[0].indexOf(c[0])>=0;});if(!dup)CHECKS.push([r[0],r[1]+' ('+r[2]+' — '+r[4]+')','DIGEST']);});
+const DIGEST_LOG=['2026-12-07 — تعلّم الخبير 6 قواعد من ملخص ثغرات 7 ديسمبر 2026 (Azure APIM CVE-2026-139934، PingIDM، WP Rocket، Movable Type، vBulletin، Drupal).','2026-12-08 — تعلّم الخبير 8 قواعد من ملخص ثغرات 8 ديسمبر 2026 (Exchange OWA CVE-2026-145693، SAP، D-Link، OAuth2، خطوط البناء).','2026-12-09 — تعلّم الخبير 6 قواعد من ملخص ثغرات 9 ديسمبر 2026 (Ivanti ITSM CVE-2026-126124، SharePoint، GeoServer، Shinobi، Adobe).','2026-12-10 — تعلّم الخبير 9 قواعد من ملخص ثغرات 10 ديسمبر 2026 (NemesIIS CVE-2026-142748، IIS2Bleed، Zitadel، MCP، PoC علني).'];
 function audit(){const c=document.getElementById('code').value;const found=CHECKS.filter(x=>c.includes(x[0]));
 let score=100-found.length*15;if(score<0)score=0;
-document.getElementById('auditres').innerHTML='<div class="card"><b>النتيجة: '+score+'/100</b> — '+(score>=80?'آمن غالباً':score>=50?'متوسط الخطر':'خطر حرج')+'<ul>'+(found.length?found.map(f=>'<li>'+f[1]+' ('+f[2]+')</li>').join(''):'<li>لا ثغرات واضحة من القواعد الست الأساسية.</li>')+'</ul></div>';}
+document.getElementById('auditres').innerHTML='<div class="card"><b>النتيجة: '+score+'/100</b> — '+(score>=80?'آمن غالباً':score>=50?'متوسط الخطر':'خطر حرج')+'<ul>'+(found.length?found.map(f=>'<li>'+f[1]+' ('+f[2]+')</li>').join(''):'<li>لا ثغرات واضحة من قواعد الفحص ('+CHECKS.length+' قاعدة).</li>')+'</ul></div>';}
 function harden(){const c=document.getElementById('code').value;const h=c.replace(/eval\(/g,'// أزيل eval: ').replace(/innerHTML/g,'textContent');
 document.getElementById('hardres').innerHTML='<div class="card"><b>الكود المحصّن:</b><textarea rows="6">'+h.replace(/</g,'&lt;')+'</textarea><p>سجل التغييرات: أزيل eval، واستبدل innerHTML بـ textContent حيث أمكن. راجع الباقي يدوياً.</p></div>';}
 </script>
@@ -92,14 +165,15 @@ function ghostRuleFrom(t){
 function renderGhost(){
  var g=ghostLoad();
  var pend=g.threats.filter(function(t){return t.status==='pending';}).length;
+ var lvl=g.expert_level+DIGEST_RULES.length, learned=g.rules.length+DIGEST_RULES.length;
  var el=document.getElementById('ghost-stats');
- if(el)el.innerHTML='مستوى الخبير: <span class="badge">'+g.expert_level+'</span> — تهديدات واصلة: '+g.threats.length+' (بانتظار التدريب: '+pend+') — قواعد متعلمة: '+g.rules.length+' — تنبيهات مرسلة: '+g.alerts.length+(g.threats.length?'':'<br><small>الشبكة فارغة بعد — ابعت أول تهديد أو درس من أي بوت حماية أو من البوتات التسعة.</small>');
+ if(el)el.innerHTML='مستوى الخبير: <span class="badge">'+lvl+'</span> — تهديدات واصلة: '+g.threats.length+' (بانتظار التدريب: '+pend+') — قواعد متعلمة: '+learned+' (منها 29 من البحث اليومي) — تنبيهات مرسلة: '+g.alerts.length+(g.threats.length?'':'<br><small>التهديدات الجديدة من البوتات فارغة بعد — ابعت أول تهديد أو درس من أي بوت حماية أو من البوتات التسعة. أما قواعد البحث اليومي الـ 29 فمتعلمة أصلاً.</small>');
  var th=document.getElementById('ghost-threats');
  if(th)th.innerHTML=g.threats.length?'<h3>تهديدات ودروس واصلة</h3>'+g.threats.map(function(t,i){return '<div class="card"><b>'+ghostEsc(t.bot)+'</b> — '+ghostEsc(t.kind==='lesson'?'درس':'تهديد')+' — '+ghostEsc(t.date)+'<br>'+ghostEsc(t.detail)+'<br><small>'+(t.status==='learned'?'✓ اتعلمت وتحولت لقاعدة':'بانتظار التدريب')+'</small> '+(t.status==='pending'?'<button onclick="trainOne('+i+')">درّب الخبير على ده</button>':'')+'</div>';}).join(''):'<p>لا توجد تهديدات أو دروس واصلة بعد.</p>';
  var lg=document.getElementById('ghostlog');
- if(lg)lg.innerHTML='<h3>سجل التدريب المشترك</h3>'+(g.log.length?g.log.map(function(x){return '<div class="item">'+ghostEsc(x)+'</div>';}).join(''):'<p>فارغ بعد.</p>');
+ if(lg)lg.innerHTML='<h3>سجل التدريب المشترك</h3>'+DIGEST_LOG.map(function(x){return '<div class="item">'+ghostEsc(x)+'</div>';}).join('')+(g.log.length?g.log.map(function(x){return '<div class="item">'+ghostEsc(x)+'</div>';}).join(''):'');
  var rl=document.getElementById('ghost-rules');
- if(rl)rl.innerHTML=g.rules.length?'<div class="card"><b>قواعد أمان متعلمة من الشبح ('+g.rules.length+') — تُفحص مع كل فحص أمني:</b><ul>'+g.rules.map(function(r){return '<li>'+ghostEsc(r.desc)+' <small>('+ghostEsc(r.date)+')</small></li>';}).join('')+'</ul></div>':'';
+ if(rl)rl.innerHTML='<div class="card"><b>قواعد أمان متعلمة ('+learned+') — تُفحص مع كل فحص أمني:</b><ul>'+DIGEST_RULES.map(function(r){return '<li>'+ghostEsc(r[1])+' <small>('+ghostEsc(r[3])+' — '+ghostEsc(r[4])+')</small></li>';}).join('')+g.rules.map(function(r){return '<li>'+ghostEsc(r.desc)+' <small>('+ghostEsc(r.date)+')</small></li>';}).join('')+'</ul></div>';
  var sel=document.getElementById('alert-to');
  if(sel&&sel.options.length<=1){
   var bots=['mrqb-ltsrybt-lshkhsy','fhs-klmt-lsr-lmsrb','mrqb-bynt-lshrk','mnbh-srq-ljlst','mttb-mwq-lfdy','lwh-m-lwmt-lthdydt','mrkz-m-lwmt-lthdydt','mrqb-nthl-l-lm-ltjry','fhs-mwq-lnsb','fhs-lrwbt-lamn','fhs-nwyn-wnywn','mhrk-lbhth-lmfltr','bwt-lblgt-lmjhwl','hrs-klmt-lsr','mnzf-lbsm-lrqmy','hmy-hwy-l-y-l','mnbh-klm-lthdydt','fhs-tsryb-lmftyh-lbrmjy','zowie-parcel-voice','amelia-7-voice','acti-keyboard','boat-agent-vms','foragent-phone','llamapie-whisperer','proagent-monitor','wipo-proactive-ai','cmu-unobtrusive-bodies'];
