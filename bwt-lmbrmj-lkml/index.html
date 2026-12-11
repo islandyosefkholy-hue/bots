@@ -59,7 +59,7 @@ a{color:#e8c85a}
 <ul><li><a href="../mrqb-ltsrybt-lshkhsy/">مراقب التسريبات الشخصي</a></li><li><a href="../fhs-klmt-lsr-lmsrb/">فاحص كلمات السر المسربة</a></li><li><a href="../mrqb-bynt-lshrk/">مراقبة بيانات الشركة</a></li><li><a href="../mnbh-srq-ljlst/">منبه سرقة الجلسات</a></li><li><a href="../mttb-mwq-lfdy/">متتبع مواقع الفدية</a></li><li><a href="../lwh-m-lwmt-lthdydt/">لوحة معلومات التهديدات</a></li><li><a href="../mrkz-m-lwmt-lthdydt/">مركز معلومات التهديدات</a></li><li><a href="../mrqb-nthl-l-lm-ltjry/">مراقب انتحال العلامة التجارية</a></li><li><a href="../fhs-mwq-lnsb/">فاحص مواقع النصب</a></li><li><a href="../fhs-lrwbt-lamn/">فاحص الروابط الآمن</a></li><li><a href="../fhs-nwyn-wnywn/">فاحص عناوين أونيون</a></li><li><a href="../mhrk-lbhth-lmfltr/">محرك البحث المفلتر</a></li><li><a href="../bwt-lblgt-lmjhwl/">بوت البلاغات المجهولة</a></li><li><a href="../hrs-klmt-lsr/">حارس كلمات السر</a></li><li><a href="../mnzf-lbsm-lrqmy/">منظف البصمة الرقمية</a></li><li><a href="../hmy-hwy-l-y-l/">حماية هوية العائلة</a></li><li><a href="../mnbh-klm-lthdydt/">منبه كلام التهديدات</a></li><li><a href="../fhs-tsryb-lmftyh-lbrmjy/">فاحص تسريب المفاتيح البرمجية</a></li></ul>
 <p><b>البوتات التسعة الجديدة المرتبطة بالشبح (تعلّم مشترك):</b></p>
 <ul><li><a href="../zowie-parcel-voice/">Zowie — وكيل صوتي لخزائن الطرود</a></li><li><a href="../amelia-7-voice/">Amelia 7 — تجارة بالصوت من السيارة</a></li><li><a href="../acti-keyboard/">Acti — لوحة مفاتيح وكيلة</a></li><li><a href="../boat-agent-vms/">Boat — أجهزة افتراضية للوكلاء</a></li><li><a href="../foragent-phone/">ForAgent — رقم هاتف للوكلاء</a></li><li><a href="../llamapie-whisperer/">LlamaPIE — الهمّاس في أذنك</a></li><li><a href="../proagent-monitor/">ProAgent — يراقب فقط عند الحاجة</a></li><li><a href="../wipo-proactive-ai/">WIPO — ذكاء استباقي (براءة)</a></li><li><a href="../cmu-unobtrusive-bodies/">CMU — أجسام تأتيك قبل أن تطلب</a></li></ul>
-<div class="card"><h3>قواعد أمان متعلمة من البحث اليومي (37 قاعدة)</h3><p>هذه القواعد اتعلمها الخبير من ملخصات البحث اليومي عن ثغرات الويب (7–11 ديسمبر 2026)، وهي متعلمة أصلاً ومفعّلة في مركز الأمان — «افحص أمنياً الآن» يفحصها مع القواعد الأساسية. مستوى الخبير يبدأ من 38 (1 + 37 قاعدة)، وأي تهديد جديد يتبعت من بوتات الحماية يرفعه أكتر.</p>
+<div class="card"><h3>قواعد أمان متعلمة من البحث اليومي (44 قاعدة)</h3><p>هذه القواعد اتعلمها الخبير من ملخصات البحث اليومي عن ثغرات الويب (7–11 ديسمبر 2026)، وهي متعلمة أصلاً ومفعّلة في مركز الأمان — «افحص أمنياً الآن» يفحصها مع القواعد الأساسية. مستوى الخبير يبدأ من 45 (1 + 44 قاعدة)، وأي تهديد جديد يتبعت من بوتات الحماية يرفعه أكتر.</p>
 <h4>ملخص 7 ديسمبر 2026 — 6 قواعد</h4><ul>
 <li>حقن أوامر نظام (CWE-78) خاصة في معالجات التثبيت والإعداد — لا تُبنى أوامر نظام من مدخلات المستخدم أبداً <small>(CWE-78 — CVE-2026-125615)</small></li>
 <li>إلغاء تسلسل كائنات PHP من مدخلات المستخدم (PHP Object Injection) — unserialize بيانات المستخدم = تنفيذ كود <small>(CWE-502 — CVE-2026-137330)</small></li>
@@ -106,6 +106,15 @@ a{color:#e8c85a}
 <li>قيم رؤوس HTTP (User-Agent / IP) مدخلات مستخدم — لا تخزنها وتعرضها خاماً في لوحات الإدارة؛ وأي حقل يُخزن ثم يُعرض في لوحة المسؤول يجب هروبه عند العرض لا عند الإدخال فقط <small>(CWE-79 — CVE-2026-137052)</small></li>
 <li>استخراج الأرشيفات المرفوعة في مجلدات معزولة فقط — لا تستخرج أرشيفاً في مجلد مشترك (ثيمات/ملفات عامة) أبداً <small>(CWE-434 — CVE-2026-142540)</small></li>
 <li>حقن SQL من الدرجة الثانية — القيم المخزنة التي تُعاد إدخالها في SQL (مثلاً عند استعادة نسخة احتياطية) تُعامل كمدخلات غير موثوقة تماماً وتُمرر عبر معاملات مُعدّة <small>(CWE-89 — CVE-2026-128108)</small></li>
+</ul>
+<h4>تحديث صباح 11 ديسمبر 2026 — 7 قواعد</h4><ul>
+<li>وسائط GraphQL (relatedTo / filter / sort) لا تصل إلى SQL إلا عبر معاملات مُعدّة — أي وسيط GraphQL مدخل مستخدم كامل، ونقطة GraphQL العامة سطح هجوم مكشوف <small>(CWE-89 — CVE-2026-149920)</small></li>
+<li>الدور/الصلاحيات في نماذج التسجيل تُحدَّد من الخادم فقط — أي حقل يأتي من العميل يحدد الدور يُعامل كثغرة تصعيد صلاحيات <small>(CWE-862 — CVE-2026-97653)</small></li>
+<li>في أي عملية جماعية (forward / حذف / نقل) تحقق من الصلاحية على كل عنصر في القائمة، لا على أول عنصر فقط <small>(CWE-863 — CVE-2026-146613)</small></li>
+<li>طبّع مفاتيح الملفات في المعاينة/التحويل وقيّدها داخل مجلد الرفع — مسار غير مُطبَّع = كتابة ملف تعسفية ثم تنفيذ كود <small>(CWE-22 — CVE-2026-146608)</small></li>
+<li>redirect_uri في OAuth بقائمة مسموحة وstate موقَّع — state غير موقَّع يسرّب أكواد المصادقة وid_tokens <small>(CWE-601 — CVE-2026-146635)</small></li>
+<li>تحقق من ملكية المورد لنفس المنظمة عند كل ربط/تعديل — صلاحية استدعاء الدالة لا تعني صلاحية على أي مورد يُمرَّر لها <small>(CWE-863 — CVE-2026-149967)</small></li>
+<li>ضوابط الوصول المبنية على IP تُطبَّق على IPv4 وIPv6 معاً — مستمع dual-stack يفتح مساراً موازياً يتجاوز القائمة <small>(CWE-863 — CVE-2026-149991)</small></li>
 </ul>
 </div>
 <div id="ghost-stats" class="note">جارٍ قراءة الشبكة...</div>
@@ -161,11 +170,19 @@ const DIGEST_RULES=[
 ['debug_assert', 'فحوص السعة المكتوبة كـ debug_assert لا تحمي في الإنتاج — أي فحص أمان يُحذف في نسخ release يُعامل كأنه غير موجود', 'CWE-1104', '2026-12-11', 'CVE-2026-120505'],
 ['HTTP_USER_AGENT', 'قيم رؤوس HTTP (User-Agent / IP) مدخلات مستخدم — لا تخزنها وتعرضها خاماً في لوحات الإدارة؛ وأي حقل يُخزن ثم يُعرض في لوحة المسؤول يجب هروبه عند العرض لا عند الإدخال فقط', 'CWE-79', '2026-12-11', 'CVE-2026-137052'],
 ['extractTo', 'استخراج الأرشيفات المرفوعة في مجلدات معزولة فقط — لا تستخرج أرشيفاً في مجلد مشترك (ثيمات/ملفات عامة) أبداً', 'CWE-434', '2026-12-11', 'CVE-2026-142540'],
-['restore', 'حقن SQL من الدرجة الثانية — القيم المخزنة التي تُعاد إدخالها في SQL (مثلاً عند استعادة نسخة احتياطية) تُعامل كمدخلات غير موثوقة تماماً وتُمرر عبر معاملات مُعدّة', 'CWE-89', '2026-12-11', 'CVE-2026-128108']
+['restore', 'حقن SQL من الدرجة الثانية — القيم المخزنة التي تُعاد إدخالها في SQL (مثلاً عند استعادة نسخة احتياطية) تُعامل كمدخلات غير موثوقة تماماً وتُمرر عبر معاملات مُعدّة', 'CWE-89', '2026-12-11', 'CVE-2026-128108'],
+['relatedTo', 'وسائط GraphQL (relatedTo / filter / sort) لا تصل إلى SQL إلا عبر معاملات مُعدّة — أي وسيط GraphQL مدخل مستخدم كامل، ونقطة GraphQL العامة سطح هجوم مكشوف', 'CWE-89', '2026-12-11', 'CVE-2026-149920'],
+['who_can_see', 'الدور/الصلاحيات في نماذج التسجيل تُحدَّد من الخادم فقط — أي حقل يأتي من العميل يحدد الدور يُعامل كثغرة تصعيد صلاحيات', 'CWE-862', '2026-12-11', 'CVE-2026-97653'],
+['msg__forward', 'في أي عملية جماعية (forward / حذف / نقل) تحقق من الصلاحية على كل عنصر في القائمة، لا على أول عنصر فقط', 'CWE-863', '2026-12-11', 'CVE-2026-146613'],
+['content__office', 'طبّع مفاتيح الملفات في المعاينة/التحويل وقيّدها داخل مجلد الرفع — مسار غير مُطبَّع = كتابة ملف تعسفية ثم تنفيذ كود', 'CWE-22', '2026-12-11', 'CVE-2026-146608'],
+['frontendRedirectURI', 'redirect_uri في OAuth بقائمة مسموحة وstate موقَّع — state غير موقَّع يسرّب أكواد المصادقة وid_tokens', 'CWE-601', '2026-12-11', 'CVE-2026-146635'],
+['createTarget', 'تحقق من ملكية المورد لنفس المنظمة عند كل ربط/تعديل — صلاحية استدعاء الدالة لا تعني صلاحية على أي مورد يُمرَّر لها', 'CWE-863', '2026-12-11', 'CVE-2026-149967'],
+['IPSecurityPolicy', 'ضوابط الوصول المبنية على IP تُطبَّق على IPv4 وIPv6 معاً — مستمع dual-stack يفتح مساراً موازياً يتجاوز القائمة', 'CWE-863', '2026-12-11', 'CVE-2026-149991']
 ];
 DIGEST_RULES.forEach(function(r){var dup=CHECKS.some(function(c){return c[0].indexOf(r[0])>=0||r[0].indexOf(c[0])>=0;});if(!dup)CHECKS.push([r[0],r[1]+' ('+r[2]+' — '+r[4]+')','DIGEST']);});
 const DIGEST_LOG=['2026-12-07 — تعلّم الخبير 6 قواعد من ملخص ثغرات 7 ديسمبر 2026 (Azure APIM CVE-2026-139934، PingIDM، WP Rocket، Movable Type، vBulletin، Drupal).','2026-12-08 — تعلّم الخبير 8 قواعد من ملخص ثغرات 8 ديسمبر 2026 (Exchange OWA CVE-2026-145693، SAP، D-Link، OAuth2، خطوط البناء).','2026-12-09 — تعلّم الخبير 6 قواعد من ملخص ثغرات 9 ديسمبر 2026 (Ivanti ITSM CVE-2026-126124، SharePoint، GeoServer، Shinobi، Adobe).','2026-12-10 — تعلّم الخبير 9 قواعد من ملخص ثغرات 10 ديسمبر 2026 (NemesIIS CVE-2026-142748، IIS2Bleed، Zitadel، MCP، PoC علني).',
-'2026-12-11 — تعلّم الخبير 8 قواعد من ملخص ثغرات 11 ديسمبر 2026 (Fortinet CVE-2026-147577، TeamCity CVE-2026-136858، PAN-OS SAML CVE-2026-0342، orjson، Citrix، Stored XSS، كتابة ملفات).'];
+'2026-12-11 — تعلّم الخبير 8 قواعد من ملخص ثغرات 11 ديسمبر 2026 (Fortinet CVE-2026-147577، TeamCity CVE-2026-136858، PAN-OS SAML CVE-2026-0342، orjson، Citrix، Stored XSS، كتابة ملفات).',
+'2026-12-11 — تعلّم الخبير 7 قواعد من تحديث صباح 11 ديسمبر 2026 (Craft CMS GraphQL CVE-2026-149920، Pangolin CVE-2026-149967، Ocelot CVE-2026-149991، Frontend Admin CVE-2026-97653، DooTask، SuperTokens).'];
 function audit(){const c=document.getElementById('code').value;const found=CHECKS.filter(x=>c.includes(x[0]));
 let score=100-found.length*15;if(score<0)score=0;
 document.getElementById('auditres').innerHTML='<div class="card"><b>النتيجة: '+score+'/100</b> — '+(score>=80?'آمن غالباً':score>=50?'متوسط الخطر':'خطر حرج')+'<ul>'+(found.length?found.map(f=>'<li>'+f[1]+' ('+f[2]+')</li>').join(''):'<li>لا ثغرات واضحة من قواعد الفحص ('+CHECKS.length+' قاعدة).</li>')+'</ul></div>';}
@@ -186,7 +203,7 @@ function renderGhost(){
  var pend=g.threats.filter(function(t){return t.status==='pending';}).length;
  var lvl=g.expert_level+DIGEST_RULES.length, learned=g.rules.length+DIGEST_RULES.length;
  var el=document.getElementById('ghost-stats');
- if(el)el.innerHTML='مستوى الخبير: <span class="badge">'+lvl+'</span> — تهديدات واصلة: '+g.threats.length+' (بانتظار التدريب: '+pend+') — قواعد متعلمة: '+learned+' (منها 37 من البحث اليومي) — تنبيهات مرسلة: '+g.alerts.length+(g.threats.length?'':'<br><small>التهديدات الجديدة من البوتات فارغة بعد — ابعت أول تهديد أو درس من أي بوت حماية أو من البوتات التسعة. أما قواعد البحث اليومي الـ 37 فمتعلمة أصلاً.</small>');
+ if(el)el.innerHTML='مستوى الخبير: <span class="badge">'+lvl+'</span> — تهديدات واصلة: '+g.threats.length+' (بانتظار التدريب: '+pend+') — قواعد متعلمة: '+learned+' (منها 44 من البحث اليومي) — تنبيهات مرسلة: '+g.alerts.length+(g.threats.length?'':'<br><small>التهديدات الجديدة من البوتات فارغة بعد — ابعت أول تهديد أو درس من أي بوت حماية أو من البوتات التسعة. أما قواعد البحث اليومي الـ 44 فمتعلمة أصلاً.</small>');
  var th=document.getElementById('ghost-threats');
  if(th)th.innerHTML=g.threats.length?'<h3>تهديدات ودروس واصلة</h3>'+g.threats.map(function(t,i){return '<div class="card"><b>'+ghostEsc(t.bot)+'</b> — '+ghostEsc(t.kind==='lesson'?'درس':'تهديد')+' — '+ghostEsc(t.date)+'<br>'+ghostEsc(t.detail)+'<br><small>'+(t.status==='learned'?'✓ اتعلمت وتحولت لقاعدة':'بانتظار التدريب')+'</small> '+(t.status==='pending'?'<button onclick="trainOne('+i+')">درّب الخبير على ده</button>':'')+'</div>';}).join(''):'<p>لا توجد تهديدات أو دروس واصلة بعد.</p>';
  var lg=document.getElementById('ghostlog');
