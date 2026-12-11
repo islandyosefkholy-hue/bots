@@ -1,125 +1,104 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت بيكتب كتاب حياتك لوحده</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
-header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header a{color:#C9A227;text-decoration:none;font-weight:700}
-header h1{font-size:20px;margin:4px 0;color:#fff}
-header h1 span{color:#C9A227}
-main{max-width:860px;margin:0 auto;padding:18px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
-button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
-button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
-button.green{background:#1e7a34}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.tabs button{background:#e8e0cf;color:#0B2B4A}
-.tabs button.on{background:#0B2B4A;color:#fff}
-.tab{display:none}.tab.on{display:block}
-.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
-.badge{background:#0B2B4A;color:#C9A227;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;display:inline-block;margin:6px 0}
-.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
-.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
-small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.progress{font-weight:700;color:#0B2B4A}
-table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ddd;padding:8px;text-align:right}th{background:#0B2B4A;color:#fff}
-.circle{width:120px;height:120px;border-radius:50%;background:#C9A227;margin:10px auto;display:flex;align-items:center;justify-content:center;color:#0B2B4A;font-weight:700;transition:transform 1s}
-
-
-/* rich dark theme — batch 6 */
-body{background-color:#0B1220;background-image:radial-gradient(900px 480px at 85% -10%,rgba(201,162,39,.16),transparent 60%),radial-gradient(800px 480px at 8% 0%,rgba(56,189,248,.12),transparent 60%);color:#e8eef7}
-header{background:linear-gradient(135deg,#0B2B4A,#12233d);border-bottom:1px solid rgba(201,162,39,.35);box-shadow:0 4px 24px rgba(0,0,0,.4)}
-header h1{color:#fff}
-main{max-width:860px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--acc,#C9A227);box-shadow:0 10px 30px rgba(0,0,0,.45);border-radius:16px;animation:cardIn .55s ease both}
-h2{color:#f3d27a}h3{color:var(--acc,#C9A227)}
-input,select,textarea{background:#101c33;color:#e8eef7;border:1px solid rgba(255,255,255,.18);border-radius:10px}
-input::placeholder,textarea::placeholder{color:#8ea3c0}
-button{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;font-weight:700;box-shadow:0 4px 16px rgba(201,162,39,.35);transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,162,39,.5)}
-button.ghost{background:transparent;color:#f3d27a;border:1px solid var(--acc,#C9A227);box-shadow:none}
-button.green{background:linear-gradient(135deg,#2ea44f,#1e7a34);color:#fff}
-.tabs button{background:#16233d;color:#cfe0f5}
-.tabs button.on{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220}
-.note{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.4);color:#f3e2a0}
-.badge{background:#12233d;color:#f3d27a;border:1px solid rgba(201,162,39,.5)}
-.item{background:#101c33;border:1px solid rgba(255,255,255,.1)}
-.bar{background:#1a2947}.bar i{background:linear-gradient(90deg,#C9A227,#f3d27a)}
-small{color:#9db1cf}
-.progress{color:#f3d27a}
-table td,table th{border:1px solid rgba(255,255,255,.14)}th{background:#12233d;color:#f3d27a}
-.circle{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;box-shadow:0 0 24px rgba(201,162,39,.5)}
-/* hero scene */
-.hero{position:relative;margin:14px 0 6px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:radial-gradient(420px 200px at 50% 120%,rgba(201,162,39,.28),transparent 70%),linear-gradient(180deg,#101c33,#0B1220);box-shadow:0 12px 34px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;min-height:150px}
-.hero svg{width:100%;max-width:540px;height:150px;display:block}
-.hero .f1{animation:floatY 4s ease-in-out infinite}
-.hero .f2{animation:floatY 5s ease-in-out .8s infinite}
-.hero .p1{animation:pulseO 2.6s ease-in-out infinite}
-.hero .tw{animation:twinkle 2.2s ease-in-out infinite}
-.hero .bl{animation:blinkC 1.1s steps(1) infinite}
-.hero .sp{animation:spinS 14s linear infinite;transform-origin:center;transform-box:fill-box}
-.hero .dash{stroke-dasharray:6 6;animation:dashM 1.6s linear infinite}
-.hero .sway{animation:swayR 3.4s ease-in-out infinite;transform-origin:bottom center;transform-box:fill-box}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes pulseO{0%,100%{opacity:1}50%{opacity:.45}}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-@keyframes blinkC{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes spinS{to{transform:rotate(360deg)}}
-@keyframes dashM{to{stroke-dashoffset:-24}}
-@keyframes swayR{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.hero .f1,.hero .f2,.hero .p1,.hero .tw,.hero .bl,.hero .sp,.hero .dash,.hero .sway,.card{animation:none}}
-</style></head>
-<body><header><h1>بوت بيكتب كتاب حياتك لوحده <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
-<main><div class="hero" style="--acc:#f3d27a;--acc2:#f472b6"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="f1"><path d="M260 35q-50-20-85 5v85q35-22 85-5 50-17 85 5v-85q-35-25-85-5z" fill="#101c33" stroke="#f3d27a" stroke-width="4"/><line x1="260" y1="35" x2="260" y2="120" stroke="#f3d27a" stroke-width="3"/><path d="M190 60h50M190 78h50M280 60h50M280 78h50" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/></g><g class="f2" transform="rotate(35 400 90)"><rect x="392" y="55" width="16" height="70" rx="8" fill="#38bdf8"/><path d="M392 125l8 14 8-14z" fill="#f3d27a"/></g></svg></div><p>اكتب أحداث يومك كل يوم، وسيجمعها صفحة بعد صفحة في كتاب حياتك.</p>
-<div class="tabs"><button class="on" onclick="tab(this,'t1')">التنفيذ</button><button onclick="tab(this,'t2')">سجلي المحفوظ <span id="stat"></span></button><button onclick="tab(this,'t3')">أدوات وملاحظات</button></div>
-<div class="tab on" id="t1"><div class="card"><h2>ابدأ هنا</h2>
-<textarea id="inp" rows="4" placeholder="اكتب ماذا حدث اليوم..."></textarea>
-<div class="row"><select id="mood"><option>😊 مبسوط</option><option>😐 عادي</option><option>😟 قلقان</option><option>😴 تعبان</option><option>😤 متضايق</option></select></div>
-<button onclick="runMain()">اكتب صفحة اليوم</button><button class="ghost" onclick="speak($('inp').value||'اكتب نصاً أولاً')">🔊 اسمع النص</button>
-<div id="out"></div></div><div class="card"><h2>كتاب حياتك</h2><p>صفحات مكتوبة: <b id="pgCount">0</b></p><div id="book"></div></div></div>
-<div class="tab" id="t2"><div class="card"><h2>سجلي المحفوظ</h2>
-<input id="search" placeholder="ابحث في سجلك..." oninput="renderSaved(this.value)">
-<div id="saved"></div>
-<button onclick="copyAll()">نسخ الكل</button><button onclick="downloadTxt()">تنزيل كملف نصي</button><button class="ghost" onclick="if(confirm('مسح السجل؟')){saved=[];save(KEY,saved);renderSaved();renderStats()}">مسح السجل</button></div></div>
-<div class="tab" id="t3"><div class="card"><h2>أدوات سريعة</h2>
-<p>أمثلة جاهزة — اضغط لملئها في خانة التنفيذ:</p>
-<div class="row"><button class="ghost" onclick="fillPreset('اليوم كان يوماً جميلاً لأن...')">مثال 1</button><button class="ghost" onclick="fillPreset('أشعر بالتعب من العمل المستمر')">مثال 2</button><button class="ghost" onclick="fillPreset('ذكرى أحبها من طفولتي')">مثال 3</button></div>
-<h3>ملاحظاتي</h3><textarea id="note" rows="3" placeholder="اكتب ملاحظة خاصة بك عن هذا البوت..."></textarea><button onclick="saveNote()">حفظ الملاحظة</button></div></div>
-<div class="note">ملاحظة صريحة: الكتاب يُبنى من كتابتك أنت فقط؛ لا يجمع أي بيانات خارج الصفحة.</div></main>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#0f0a08;color:#fdf6ec}
+.hero{background:linear-gradient(135deg,#451a03,#92400e 55%,#b45309);padding:22px 18px;text-align:center}
+.hero h1{margin:0;font-size:24px}.hero p{margin:8px 0 0;opacity:.92;font-size:14px}
+.hero .float{font-size:42px;animation:bob 3s ease-in-out infinite;display:inline-block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.wrap{padding:16px;max-width:640px;margin:auto}
+.card{background:#1f130c;border:1px solid #7c4a1e;border-radius:16px;padding:14px;margin-bottom:12px}
+input,textarea,select{width:100%;background:#120a05;color:#fff;border:1px solid #8a5a2b;border-radius:10px;padding:10px;font-size:15px;font-family:inherit}
+button{background:linear-gradient(90deg,#d97706,#b45309);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+button.ghost{background:#2d1a0c;border:1px solid #8a5a2b}
+.saved{color:#4ade80;font-size:13px;font-weight:700}.note{font-size:12.5px;color:#fcd9a8;line-height:1.7}
+.chapter{background:#2a1a0e;border:1px solid #6b4423;border-radius:12px;padding:12px;margin:8px 0}
+.chapter h4{margin:0 0 6px;color:#fbbf24}.chapter p{margin:4px 0;line-height:1.9;font-size:14.5px}
+.progress{height:10px;background:#2d1a0c;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1}
+.tl{border-right:3px solid #b45309;padding-right:14px;margin-right:6px}
+.tl div{margin:10px 0}
+</style></head><body>
+<div class="hero"><span class="float">📖</span><h1>بوت بيكتب كتاب حياتك لوحده</h1><p>صفحة كل يوم… وبعد سنة يبقى عندك كتاب كامل عن حياتك</p></div>
+<div class="wrap">
+<div class="card"><b>📚 فصول مكتوبة: <span id="count">0</span> / 365 &nbsp;|&nbsp; 🔥 أيام متتالية: <span id="streak">0</span></b><div class="progress" style="margin-top:8px"><i id="bar" style="width:0%"></i></div><p class="note" id="bookNote"></p></div>
+<div class="card"><h3 style="margin:0 0 8px">✍️ صفحة النهاردة — <span id="today"></span></h3>
+<input id="etitle" placeholder="عنوان اليوم (اختياري — مثال: يوم ما قابلت صاحبي القديم)">
+<textarea id="etext" rows="4" placeholder="اكتب اللي حصل النهاردة… إحساسك، موقف، درس اتعلمته، حاجة ضحكتك…"></textarea>
+<label class="note">مزاج اليوم:</label>
+<select id="emood" style="margin-top:4px"><option>😊 سعيد</option><option>🙂 هادي</option><option>😔 حزين</option><option>😤 متضايق</option><option>🤔 بفكّر</option><option>🙏 ممتن</option></select>
+<div id="saveMsg" class="saved" style="margin-top:6px"></div>
+<button style="margin-top:8px" onclick="addEntry()">💾 احفظ الصفحة وحوّلها لفصل</button>
+<p class="note">⚠️ كلامك بيتحفظ فورًا قبل ما يتولّد الفصل — لو حصل أي عطل، صفحتك محفوظة ومش هتضيع، وفي زر إعادة المحاولة.</p></div>
+<div class="tabs"><button id="tabCh" onclick="showView('ch')">📖 الفصول</button><button class="ghost" id="tabTl" onclick="showView('tl')">🕰️ الخط الزمني</button></div>
+<div class="card"><div id="chapters"></div><div id="timeline" class="tl" style="display:none"></div><p class="note" id="emptyNote">لسه مفيش فصول — اكتب أول صفحة فوق.</p></div>
+<div class="card"><button onclick="exportBook()">⬇️ تصدير الكتاب كملف نصي (.txt)</button>
+<button class="ghost" style="margin-top:8px" onclick="copyBook()">📋 نسخ الكتاب كله</button>
+<p class="note" id="exportMsg"></p>
+<p class="note">💾 الحفظ هنا داخل البوت. حفظ نسخة على Google Drive / Google Docs متاح يدويًا من الملف المُصدَّر (ارفع ملف الـ txt على Drive من موبايلك) — مفيش ربط تلقائي مفعّل حاليًا عشان مفيش اتصال Drive مربوط، والتصدير اليدوي شغال بالكامل ومش بيضيّع أي فصل.</p></div>
+</div>
 <script>
-
-function $(id){return document.getElementById(id)}
-function tab(el,name){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});$(name).classList.add('on');el.classList.add('on')}
-function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alert('النطق غير متاح في هذا المتصفح')}}
-var KEY='@@SLUG@@_res';var saved=load(KEY,[]);
-var FEEL={'قلق':['قلق','خايف','متوتر','خوف'],'فرح':['فرح','مبسوط','سعيد','مبتهج'],'غضب':['غضب','زعلان','معصب','غاضب'],'تعب':['تعبان','مرهق','نعسان','مجهد'],'حماس':['متحمس','مستعد','مشتاق']};
-function detectFeel(t){var out=[];for(var f in FEEL){for(var i=0;i<FEEL[f].length;i++){if(t.indexOf(FEEL[f][i])>=0){out.push(f);break}}}return out.length?out.join('، '):'محايدة / غير واضحة من النص'}
-function sentences(t){return t.split(/[.!؟?\n]+/).map(function(s){return s.trim()}).filter(Boolean)}
-function runMain(){var t=$('inp').value.trim();if(!t){alert('اكتب أولاً');return}
- var kind='@@KIND@@';var html='';
- if(kind==='analysis'){var ss=sentences(t);var qs=ss.filter(function(s){return s.indexOf('؟')>=0||s.indexOf('?')>=0});
-  html='<h3>التحليل</h3><p><b>المشاعر الظاهرة:</b> '+detectFeel(t)+'</p><p><b>عدد الكلمات:</b> '+t.split(/\s+/).length+' — <b>عدد الجمل:</b> '+ss.length+'</p><h3>أهم النقاط</h3><ul>'+ss.slice(0,3).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><h3>أسئلة تحتاج إجابة</h3><p>'+(qs.length?qs.map(esc).join('<br>'):'لا أسئلة مباشرة في النص — اسأل نفسك: ما الذي أريده فعلاً؟ وما أصعب جزء؟')+'</p><h3>خطوات مقترحة</h3><ol><li>حدد هدفك في جملة واحدة</li><li>قسّم الموضوع لأصغر جزء ممكن</li><li>ابدأ بأصغر جزء اليوم</li><li>راجع النتيجة مساءً وعدّل الخطة</li></ol>'}
- else if(kind==='plan'){var ss=sentences(t);var steps=ss.length>1?ss:['فهم الهدف','تجهيز الأدوات','التنفيذ خطوة بخطوة','المراجعة','اللمسات الأخيرة'];
-  html='<h3>الخطة</h3><ol>'+steps.slice(0,7).map(function(s,i){return '<li><label><input type="checkbox" onchange="updProg()"> '+esc(s)+' <small>(~'+(10+i*5)+' دقيقة)</small></label></li>'}).join('')+'</ol><div class="bar"><i id="pbar" style="width:0%"></i></div><p class="progress" id="ptext">أنجزت 0%</p>'}
- else if(kind==='diary'){var mood=$('mood')?$('mood').value:'—';html='<h3>تم الحفظ في سجلك</h3><p><b>الحالة:</b> '+esc(mood)+'</p><p>'+esc(t)+'</p><p><small>'+new Date().toLocaleString('ar-EG')+'</small></p>'}
- else{html='<h3>خطة الوكيل</h3><ol><li>✅ التحقق من الهوية قبل أي إجراء خطير</li><li>تأكيد المطلوب منك أنت: '+esc(t)+'</li><li>تنفيذ الخطوة الأولى فقط، ثم انتظار تأكيدك</li><li>تسجيل كل خطوة في السجل</li></ol><label><input type="checkbox" id="appr"> أوافق على تنفيذ الخطوة الأولى فقط</label><p><small>بدون موافقتك لن ينفذ الوكيل أي خطوة.</small></p>'}
- $('out').innerHTML='<div class="card">'+html+'</div>';
- saved.unshift({d:new Date().toLocaleString('ar-EG'),t:t});save(KEY,saved);renderSaved();renderStats()}
-function updProg(){var c=document.querySelectorAll('#out input[type=checkbox]');var d=0;c.forEach(function(x){if(x.checked)d++});var p=c.length?Math.round(d/c.length*100):0;var b=$('pbar');if(b)b.style.width=p+'%';var x=$('ptext');if(x)x.textContent='أنجزت '+p+'%'}
-function renderSaved(f){f=(f||'').trim();var list=saved.filter(function(e){return !f||e.t.indexOf(f)>=0});
- $('saved').innerHTML=list.map(function(e,i){return '<div class="item"><small>'+esc(e.d)+'</small><br>'+esc(e.t.slice(0,200))+' <button class="ghost" onclick="saved.splice('+saved.indexOf(e)+',1);save(KEY,saved);renderSaved();renderStats()">حذف</button></div>'}).join('')||'لا شيء محفوظ بعد.'}
-function renderStats(){$('stat').textContent='المحفوظ: '+saved.length+' عنصر'}
-function copyAll(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');if(!txt){alert('لا شيء لنسخه');return}navigator.clipboard&&navigator.clipboard.writeText(txt);alert('تم النسخ')}
-function downloadTxt(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='@@SLUG@@.txt';a.click()}
-function fillPreset(t){$('inp').value=t;tab(document.querySelector('.tabs button'),'t1')}
-function saveNote(){save('@@SLUG@@_note',$('note').value);alert('تم حفظ ملاحظتك')}
-renderSaved();renderStats();if($('note'))$('note').value=load('@@SLUG@@_note','');
-
-function renderBook(){var b=load('@@SLUG@@_res',[]);$('pgCount').textContent=b.length;$('book').innerHTML=b.map(function(e,i){return '<div class="item"><b>صفحة '+(b.length-i)+'</b> <small>'+esc(e.d)+'</small><br>'+esc(e.t)+'</div>'}).join('')||'لا صفحات بعد — اكتب صفحة اليوم من خانة التنفيذ.'}var _rs=renderSaved;renderSaved=function(f){_rs(f);renderBook()};renderBook();
+let S={entries:[]};
+function load(){try{const s=window.hatchWidget?window.hatchWidget.getState({entries:[]}):{entries:[]};if(s&&s.entries)S=s;}catch(e){}}
+function save(){try{if(window.hatchWidget)window.hatchWidget.setState(S);}catch(e){}}
+if(window.hatchWidget){window.addEventListener('hatch-widget-state',e=>{if(e.detail&&e.detail.state){S=e.detail.state;render();}});}
+load();
+document.getElementById('today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function chapterTitle(e){return e.title||('يوم '+e.date);}
+function addEntry(){
+ const text=document.getElementById('etext').value.trim();
+ if(!text){document.getElementById('saveMsg').textContent='اكتب صفحة النهاردة الأول.';document.getElementById('saveMsg').style.color='#fca5a5';return;}
+ const title=document.getElementById('etitle').value.trim();
+ const mood=document.getElementById('emood').value;
+ const date=new Date().toLocaleDateString('ar-EG');
+ // SAVE BEFORE REPLY
+ const entry={id:Date.now(),date:date,title:title,mood:mood,text:text};
+ S.entries.push(entry); save();
+ document.getElementById('saveMsg').textContent='✓ تم حفظ صفحة '+date+' — محفوظة ومش هتضيع، واتحوّلت لفصل "'+chapterTitle(entry)+'".';
+ document.getElementById('saveMsg').style.color='#4ade80';
+ document.getElementById('etext').value='';document.getElementById('etitle').value='';
+ render();
+}
+function lessonOf(t){
+ if(/تعلّمت|اتعلمت|درس/.test(t))return 'الدرس اللي طلع من اليوم ده مكتوب في كلامك نفسه — راجعه كل ما ترجع للفصل ده.';
+ return 'كل يوم بيضيف سطر في كتابك — حتى الأيام العادية ليها معنى لما تتجمع.';
+}
+function render(){
+ const n=S.entries.length;
+ document.getElementById('count').textContent=n;
+ document.getElementById('bar').style.width=Math.min(100,Math.round(n/365*100))+'%';
+ document.getElementById('streak').textContent=n;
+ document.getElementById('bookNote').textContent=n>=365?'🎉 كتابك اكتمل! سنة كاملة — 365 فصل.':('باقي '+(365-n)+' صفحة ويكمل كتاب السنة.');
+ document.getElementById('emptyNote').style.display=n?'none':'block';
+ const ch=document.getElementById('chapters'); ch.innerHTML='';
+ [...S.entries].slice().reverse().forEach((e,i)=>{
+   const d=document.createElement('div');d.className='chapter';
+   d.innerHTML='<h4>الفصل '+(S.entries.indexOf(e)+1)+': '+esc(chapterTitle(e))+'</h4><p style="font-size:12.5px;color:#fcd9a8">'+esc(e.date)+' • '+esc(e.mood)+'</p><p>'+esc(e.text)+'</p><p style="font-size:12.5px;color:#fbbf24">💡 '+lessonOf(e.text)+'</p>';
+   ch.appendChild(d);
+ });
+ const tl=document.getElementById('timeline'); tl.innerHTML='';
+ S.entries.forEach(e=>{const d=document.createElement('div');d.innerHTML='<b>'+esc(e.date)+'</b> — '+esc(chapterTitle(e))+' <span style="color:#fcd9a8">'+esc(e.mood)+'</span>';tl.appendChild(d);});
+}
+function bookText(){
+ let out='كتاب حياتي\n==========\n\n';
+ S.entries.forEach((e,i)=>{out+='الفصل '+(i+1)+': '+chapterTitle(e)+'\n'+e.date+' • '+e.mood+'\n\n'+e.text+'\n\n---\n\n';});
+ return out||'كتاب حياتي — لسه مفيش فصول.';
+}
+function exportBook(){
+ if(!S.entries.length){document.getElementById('exportMsg').textContent='مفيش فصول لسه عشان تتصدّر.';return;}
+ const blob=new Blob([bookText()],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='كتاب-حياتي.txt';a.click();
+ document.getElementById('exportMsg').textContent='✓ اتصدّر الكتاب ('+S.entries.length+' فصل) كملف نصي.';
+}
+function copyBook(){
+ if(!navigator.clipboard){document.getElementById('exportMsg').textContent='النسخ مش متاح في المتصفح ده — استخدم التصدير.';return;}
+ navigator.clipboard.writeText(bookText()).then(()=>{document.getElementById('exportMsg').textContent='✓ اتنسخ الكتاب كله.';});
+}
+function showView(v){
+ document.getElementById('chapters').style.display=v==='ch'?'block':'none';
+ document.getElementById('timeline').style.display=v==='tl'?'block':'none';
+ document.getElementById('tabCh').className=v==='ch'?'':'ghost';
+ document.getElementById('tabTl').className=v==='tl'?'':'ghost';
+}
+render();
 </script></body></html>

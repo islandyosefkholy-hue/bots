@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوت محقق الأحاديث</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#0d1117;color:#e8e4d8}
+.hero{background:radial-gradient(600px 200px at 50% -40px,#d4af37 0%,transparent 60%),linear-gradient(160deg,#1a2f23,#0d1117 60%);padding:26px 16px 18px;text-align:center;border-bottom:2px solid #d4af37}
+.hero .moon{font-size:44px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 12px #d4af37}50%{text-shadow:0 0 34px #ffd700}}
+h1{margin:6px 0 2px;color:#f5d76e;font-size:24px}
+.sub{color:#b8c4b0;font-size:13px}
+.note{background:#1c2a20;border:1px solid #3a5a44;border-radius:10px;margin:12px;padding:10px 12px;font-size:12.5px;line-height:1.8;color:#cfe3d2}
+.wrap{padding:0 12px 20px;max-width:640px;margin:0 auto}
+textarea{width:100%;min-height:64px;background:#161d27;color:#fff;border:1px solid #3a5a44;border-radius:10px;padding:10px;font-size:15px;font-family:inherit;resize:vertical}
+.btn{background:linear-gradient(135deg,#d4af37,#a8842a);color:#1a1405;border:none;border-radius:10px;padding:11px 22px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:#1c2a20;border:1px solid #3a5a44;color:#d8e8da;border-radius:20px;padding:5px 11px;font-size:12px;cursor:pointer}
+.saved{color:#7ddb8a;font-size:13px;margin-top:8px;min-height:18px}
+.card{background:#161d27;border:1px solid #2c3a2e;border-radius:12px;padding:14px;margin-top:12px;line-height:1.9}
+.badge{display:inline-block;border-radius:20px;padding:3px 14px;font-weight:700;font-size:14px}
+.sahih{background:#14532d;color:#86efac}.daif{background:#713f12;color:#fcd34d}.mawdu{background:#7f1d1d;color:#fca5a5}.unknown{background:#334155;color:#cbd5e1}
+.meta{font-size:13px;color:#9fb3a4;margin-top:6px}
+.hadith{font-size:17px;color:#f5e9c8;font-weight:600}
+.src{font-size:12.5px;color:#8fa392}
+.retry{background:#7f1d1d;color:#fff;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;margin-top:8px}
+.hist{font-size:12px;color:#8fa392;margin-top:16px}
+.hist b{color:#d4af37}
+.err{color:#fca5a5;font-size:13px}
+</style></head>
+<body>
+<div class="hero"><div class="moon">📜</div><h1>بوت محقق الأحاديث</h1><div class="sub">اكتب الحديث… وأقولك صحيح ولا ضعيف ولا موضوع — بالمصدر والراوي</div></div>
+<div class="wrap">
+<div class="note">⚠️ <b>مهم يا باشا:</b> البوت بيبحث في قاعدة بيانات مدمجة محدودة من الأحاديث المشهورة الموثّقة فقط، و<b>لا يخترع أي حكم أبدًا</b>. لو الحديث مش موجود عندي هقولك بصراحة إني مش متأكد، وأوجّهك لموقع <b>الدرر السنية (dorar.net)</b> للتحقق. الحكم هنا نقلٌ موثّق مش فتوى جديدة.</div>
+<textarea id="inp" placeholder="اكتب نص الحديث أو جزء منه… مثال: إنما الأعمال بالنيات"></textarea>
+<button class="btn" id="send">🔍 حقّق الحديث</button>
+<div class="saved" id="saved"></div>
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+<div class="hist" id="hist"></div>
+</div>
+<script>
+var DB=[
+{t:"إنما الأعمال بالنيات وإنما لكل امرئ ما نوى",k:["النيات","الأعمال","نوى"],g:"sahih",gl:"صحيح",r:"عمر بن الخطاب رضي الله عنه",s:"صحيح البخاري (1) — صحيح مسلم (1907)",n:"متفق عليه، وهو من أشهر الأحاديث وأصلٌ في النية."},
+{t:"من حسن إسلام المرء تركه ما لا يعنيه",k:["حسن إسلام","ما لا يعنيه","تركه"],g:"sahih",gl:"حسن / صحيح",r:"أبو هريرة رضي الله عنه",s:"سنن الترمذي (2317) — سنن ابن ماجه (3976)، حسّنه الألباني",n:"حسّنه الألباني في صحيح الترمذي."},
+{t:"لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",k:["يحب لأخيه","لا يؤمن"],g:"sahih",gl:"صحيح",r:"أنس بن مالك رضي الله عنه",s:"صحيح البخاري (13) — صحيح مسلم (45)",n:"متفق عليه."},
+{t:"الطهور شطر الإيمان",k:["الطهور","شطر الإيمان"],g:"sahih",gl:"صحيح",r:"أبو مالك الأشعري رضي الله عنه",s:"صحيح مسلم (223)",n:"رواه مسلم في صحيحه."},
+{t:"من كذب علي متعمدا فليتبوأ مقعده من النار",k:["كذب علي","فليتبوأ"],g:"sahih",gl:"صحيح متواتر",r:"جماعة من الصحابة",s:"صحيح البخاري (110) — صحيح مسلم (3)",n:"حديث متواتر رواه أكثر من ستين صحابيًا."},
+{t:"خيركم من تعلم القرآن وعلمه",k:["تعلم القرآن","خيركم"],g:"sahih",gl:"صحيح",r:"عثمان بن عفان رضي الله عنه",s:"صحيح البخاري (5027)",n:"رواه البخاري في صحيحه."},
+{t:"من صلى البردين دخل الجنة",k:["البردين","صلى البردين"],g:"sahih",gl:"صحيح",r:"أبو موسى الأشعري رضي الله عنه",s:"صحيح البخاري (574) — صحيح مسلم (635)",n:"البردان: الفجر والعصر. متفق عليه."},
+{t:"الدين النصيحة",k:["الدين النصيحة","النصيحة"],g:"sahih",gl:"صحيح",r:"تميم الداري رضي الله عنه",s:"صحيح مسلم (55)",n:"رواه مسلم في صحيحه."},
+{t:"إن الله يحب إذا عمل أحدكم عملا أن يتقنه",k:["يتقنه","أتقن","الإتقان"],g:"sahih",gl:"حسن",r:"عائشة رضي الله عنها",s:"رواه الطبراني في الأوسط والبيهقي في الشعب — حسّنه الألباني في صحيح الجامع (1880)",n:"حسّنه الألباني رحمه الله."},
+{t:"من غشنا فليس منا",k:["غشنا","الغش"],g:"sahih",gl:"صحيح",r:"أبو هريرة رضي الله عنه",s:"صحيح مسلم (102)",n:"رواه مسلم في صحيحه."},
+{t:"استوصوا بالنساء خيرا",k:["استوصوا بالنساء","النساء خيرا"],g:"sahih",gl:"صحيح",r:"أبو هريرة رضي الله عنه",s:"صحيح البخاري (5186) — صحيح مسلم (1468)",n:"متفق عليه."},
+{t:"من بنى لله مسجدا بنى الله له بيتا في الجنة",k:["بنى مسجدا","بيتا في الجنة"],g:"sahih",gl:"صحيح",r:"عثمان بن عفان رضي الله عنه",s:"صحيح البخاري (450) — صحيح مسلم (533)",n:"متفق عليه."},
+{t:"البر حسن الخلق",k:["البر حسن الخلق","حسن الخلق"],g:"sahih",gl:"صحيح",r:"النواس بن سمعان رضي الله عنه",s:"صحيح مسلم (2553)",n:"رواه مسلم في صحيحه."},
+{t:"اطلبوا العلم ولو في الصين",k:["ولو في الصين","اطلبوا العلم"],g:"daif",gl:"ضعيف",r:"أنس بن مالك رضي الله عنه",s:"رواه البيهقي وابن عدي — ضعّفه الألباني في ضعيف الجامع (906)",n:"الحديث بهذا اللفظ ضعيف، وطلب العلم ثابت بأدلة أخرى صحيحة."},
+{t:"حب الوطن من الإيمان",k:["حب الوطن"],g:"mawdu",gl:"موضوع (لا أصل له)",r:"—",s:"قال الألباني: موضوع — السلسلة الضعيفة (36)",n:"لا أصل له عن النبي ﷺ، وحب الوطن أمر فطري لا يحتاج لحديث."},
+{t:"الجنة تحت أقدام الأمهات",k:["تحت أقدام الأمهات","أقدام الأمهات"],g:"daif",gl:"ضعيف بهذا اللفظ",r:"—",s:"بهذا اللفظ ضعيف؛ والمعنى ثابت بحديث: «الزمها فإن الجنة تحت رجليها» — سنن النسائي (3104) حسّنه الألباني",n:"اللفظ المشهور ضعيف، لكن برّ الأم وعظيم أجرها ثابت بأحاديث صحيحة."}
+];
+var state={entries:[]};
+function save(){try{window.hatchWidget.setState(state)}catch(e){}}
+function load(){try{var s=window.hatchWidget.getState({entries:[]});if(s&&s.entries)state=s}catch(e){}}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function norm(s){return s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ًٌٍَُِّْـ]/g,"").replace(/\s+/g," ").trim()}
+function find(q){var nq=norm(q);var best=null,score=0;
+DB.forEach(function(h){var sc=0;var nt=norm(h.t);if(nt.indexOf(nq)>-1&&nq.length>3)sc+=10;if(nq.indexOf(nt)>-1)sc+=10;
+h.k.forEach(function(k){if(nq.indexOf(norm(k))>-1)sc+=3});
+if(sc>score){score=sc;best=h}});
+return score>0?best:null}
+function renderEntry(e){
+var h='<div class="card">';
+h+='<div class="hadith">«'+esc(e.input)+'»</div><div class="meta">✓ تم حفظ سؤالك'+(e.savedAt?' — '+e.savedAt:'')+'</div>';
+if(e.status==='failed'){h+='<p class="err">تعذّر إظهار النتيجة، لكن سؤالك محفوظ ومش هيضيع.</p><button class="retry" data-retry="'+e.id+'">إعادة المحاولة</button>';}
+else if(e.reply){var r=e.reply;
+if(r.found){h+='<p><span class="badge '+r.g+'">'+r.gl+'</span></p>';
+h+='<div class="hadith">«'+esc(r.t)+'»</div>';
+h+='<div class="meta">👤 الراوي: '+esc(r.r)+'<br>📚 المصدر: '+esc(r.s)+'<br>📝 '+esc(r.n)+'</div>';
+h+='<div class="src">المصدر الذي تم فحصه: قاعدة الأحاديث الموثقة المدمجة — '+esc(r.s)+'</div>';}
+else{h+='<p><span class="badge unknown">غير مؤكد — غير موجود في قاعدتي</span></p><p>مش لاقي الحديث ده في قاعدة البيانات المحدودة اللي عندي، و<b>مش هخمن حكم</b>. للتحقق الموثوق راجع موقع <b>الدرر السنية dorar.net</b> أو اسأل أهل العلم. جرب تكتب جزء أدق من نص الحديث.</p><div class="src">تم فحص: قاعدة الأحاديث المدمجة ('+DB.length+' حديثًا موثقًا) — لم يطابق أي حديث.</div>';}}
+return h+'</div>'}
+function render(){var out=document.getElementById('out');out.innerHTML=state.entries.slice().reverse().map(renderEntry).join('');
+var h=document.getElementById('hist');h.innerHTML=state.entries.length?('📚 سجل تحقيقاتك: <b>'+state.entries.length+'</b> حديث — محفوظ حتى لو قفلت البوت ورجعت'):'';
+document.querySelectorAll('[data-retry]').forEach(function(b){b.onclick=function(){retry(b.getAttribute('data-retry'))}})}
+function doReply(e){try{var r=find(e.input);e.reply=r?{found:true,t:r.t,g:r.g,gl:r.gl,r:r.r,s:r.s,n:r.n}:{found:false};e.status='done';save();render();document.getElementById('saved').textContent='✓ تم حفظ سؤالك والرد عليه';}catch(err){e.status='failed';save();render()}}
+function retry(id){var e=null;state.entries.forEach(function(x){if(x.id===id)e=x});if(e){e.status='saved';save();render();setTimeout(function(){doReply(e)},600)}}
+function submit(){var inp=document.getElementById('inp');var q=inp.value.trim();
+if(!q){document.getElementById('saved').textContent='اكتب نص الحديث الأول يا باشا 🙂';return}
+var last=state.entries[state.entries.length-1];
+if(last&&last.input===q&&last.status==='saved'){document.getElementById('saved').textContent='السؤال ده اتبعت قبل كده ومحفوظ.';return}
+var e={id:'e'+Date.now(),input:q,savedAt:new Date().toLocaleString('ar-EG'),status:'saved',reply:null};
+state.entries.push(e);save();inp.value='';
+document.getElementById('saved').textContent='✓ تم حفظ سؤالك قبل الرد — مش هيضيع حتى لو حصل عطل';
+render();setTimeout(function(){doReply(e)},700)}
+document.getElementById('send').onclick=submit;
+document.getElementById('inp').addEventListener('keydown',function(ev){if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey))submit()});
+var chips=document.getElementById('chips');
+['إنما الأعمال بالنيات','من غشنا فليس منا','حب الوطن من الإيمان','الجنة تحت أقدام الأمهات'].forEach(function(c){var s=document.createElement('span');s.className='chip';s.textContent=c;s.onclick=function(){document.getElementById('inp').value=c;submit()};chips.appendChild(s)});
+load();render();
+// لو اتقفل البوت والرد لسه مجاش، كمّل الرد لما يرجع — السؤال محفوظ ومش هيضيع
+state.entries.forEach(function(e){if(e.status==='saved'&&!e.reply){setTimeout(function(){doReply(e)},800)}});
+window.addEventListener('hatch-widget-state',function(ev){if(ev.detail&&ev.detail.state){state=ev.detail.state;render()}});
+</script></body></html>

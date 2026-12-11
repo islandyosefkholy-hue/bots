@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوت منبه الصلوات الذكي</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0a1a2e,#0f2b4d 45%,#123a5c);color:#eef4ff;min-height:100vh}
+.hero{text-align:center;padding:26px 16px 8px;overflow:hidden}
+.mosque{font-size:60px;display:inline-block;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,215,106,.4))}50%{filter:drop-shadow(0 0 22px rgba(255,215,106,.9))}}
+.hero h1{font-size:27px;color:#ffd76a;margin-top:6px}
+.hero p{color:#bcd6f5;font-size:15px;margin-top:6px}
+.next{max-width:760px;margin:14px auto 0;background:rgba(255,215,106,.12);border:1px solid #ffd76a;border-radius:14px;padding:14px;font-size:18px}
+.next b{color:#ffd76a}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,215,106,.35);border-radius:16px;padding:16px;margin-top:14px}
+label{display:block;margin-bottom:6px;color:#ffd76a;font-weight:bold}
+input,select{width:100%;background:#0a1a2e;color:#fff;border:1px solid #3a7dbf;border-radius:10px;padding:12px;font-size:16px;font-family:inherit}
+input:focus,select:focus{outline:2px solid #ffd76a}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{cursor:pointer;border:none;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:bold;font-family:inherit}
+.btn-main{background:linear-gradient(135deg,#ffd76a,#e8a020);color:#2a1c00;flex:1}
+.btn-ghost{background:transparent;border:1px solid #ffd76a;color:#ffd76a}
+.btn-small{padding:8px 14px;font-size:14px}
+.note{background:#2a1f08;border:1px solid #8a6d1f;color:#ffe9a8;border-radius:12px;padding:12px 14px;margin:14px auto;max-width:760px;font-size:13.5px;line-height:1.8}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:560px){.times{grid-template-columns:1fr}}
+.ptime{background:rgba(255,255,255,.06);border:1px solid rgba(255,215,106,.3);border-radius:12px;padding:12px;text-align:center}
+.ptime.next-p{background:rgba(255,215,106,.18);border-color:#ffd76a}
+.ptime .n{font-size:15px;color:#bcd6f5}
+.ptime .t{font-size:24px;color:#ffd76a;font-weight:bold;margin:4px 0}
+.ptime .done-mark{color:#8fd6a0;font-weight:bold}
+.ptime button{margin-top:6px;padding:6px 14px;font-size:13px}
+.src{font-size:13px;color:#9db8d6;margin-top:10px;line-height:1.7}
+.qibla{text-align:center}
+.compass{width:170px;height:170px;border-radius:50%;border:3px solid #ffd76a;margin:12px auto;position:relative;background:radial-gradient(circle,#123a5c,#0a1a2e)}
+.needle{position:absolute;left:50%;top:8px;width:4px;height:70px;background:#ffd76a;transform-origin:50% 77px;border-radius:4px}
+.needle::after{content:'▲';position:absolute;top:-22px;left:-8px;color:#ffd76a;font-size:18px}
+.center-dot{position:absolute;left:50%;top:50%;width:14px;height:14px;background:#ffd76a;border-radius:50%;transform:translate(-50%,-50%)}
+.chat{margin-top:16px}
+.msg{border-radius:14px;padding:14px;margin-bottom:12px;line-height:1.9;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.user{background:#123a5c;border:1px solid #3a7dbf}
+.msg.bot{background:rgba(255,255,255,.07);border:1px solid rgba(255,215,106,.4)}
+.saved{font-size:12px;color:#8fd6a0;margin-top:6px}
+.saved.fail{color:#ff9d9d}
+.log{font-size:14px;line-height:2}
+footer{text-align:center;color:#7fa3c8;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="mosque">🕌</div>
+  <h1>بوت منبه الصلوات الذكي</h1>
+  <p>مواقيت الصلاة من مصدر حقيقي، وتذكير قبل الصلاة بوقت مناسب لك، واتجاه القبلة من موقعك</p>
+  <div class="next" id="nextBox">⏳ اختار مدينتك عشان أجيب مواقيت اليوم.</div>
+</div>
+
+<div class="note">⚠️ <b>تنبيه صادق:</b> مواقيت الصلاة هنا تُجلب من خدمة <b>Aladhan Prayer Times API</b> (مصدر حقيقي ومعروف)، وليست مخترعة. لو مفيش إنترنت أو فشل الجلب، البوت هيقولك صراحة ويطلب منك تدخل المواقيت يدويًا — ولن يعرض أوقاتًا وهمية أبدًا.</div>
+
+<div class="wrap">
+  <div class="card">
+    <label for="city">🏙️ مدينتك:</label>
+    <input id="city" placeholder="مثال: القاهرة، مصر — أو المنصورة، مصر" value="القاهرة، مصر">
+    <div class="row">
+      <button class="btn-main" id="fetchBtn">📥 جلب مواقيت اليوم</button>
+      <button class="btn-ghost" id="manualBtn">✍️ إدخال يدوي</button>
+    </div>
+    <div id="manualBox" style="display:none;margin-top:12px">
+      <label>أدخل مواقيت اليوم (صيغة 24 ساعة، مثال 05:12):</label>
+      <div class="row">
+        <input id="m-fajr" placeholder="الفجر" style="flex:1;min-width:90px">
+        <input id="m-dhuhr" placeholder="الظهر" style="flex:1;min-width:90px">
+        <input id="m-asr" placeholder="العصر" style="flex:1;min-width:90px">
+        <input id="m-maghrib" placeholder="المغرب" style="flex:1;min-width:90px">
+        <input id="m-isha" placeholder="العشاء" style="flex:1;min-width:90px">
+      </div>
+      <button class="btn-main" id="saveManual" style="margin-top:10px">💾 حفظ المواقيت اليدوية</button>
+    </div>
+    <div class="src" id="srcLine"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="color:#ffd76a">🕐 مواقيت اليوم</h2>
+    <div class="times" id="timesBox"><p style="color:#9db8d6">لسه مفيش مواقيت — اجلبها من فوق.</p></div>
+    <div style="margin-top:14px">
+      <label for="remindMin">🔔 ذكّرني قبل الصلاة بـ:</label>
+      <select id="remindMin">
+        <option value="5">5 دقائق</option>
+        <option value="10" selected>10 دقائق</option>
+        <option value="15">15 دقيقة</option>
+        <option value="20">20 دقيقة</option>
+        <option value="30">30 دقيقة</option>
+      </select>
+      <div class="row">
+        <button class="btn-main" id="enableRemind">🔔 فعّل التذكير</button>
+        <button class="btn-ghost" id="disableRemind">إيقاف التذكير</button>
+      </div>
+      <div class="saved" id="remindState"></div>
+      <div class="src" id="learnBox"></div>
+    </div>
+  </div>
+
+  <div class="card qibla">
+    <h2 style="color:#ffd76a">🧭 اتجاه القبلة</h2>
+    <p style="color:#bcd6f5;font-size:14px">من موقعك الحالي — أدر جهازك حتى تشير الإبرة الذهبية لأعلى</p>
+    <div class="compass"><div class="needle" id="needle"></div><div class="center-dot"></div></div>
+    <div id="qiblaInfo" style="font-size:17px"></div>
+    <button class="btn-main" id="qiblaBtn" style="margin-top:10px">📍 احسب القبلة من موقعي</button>
+    <div class="src">الحساب بمعادلة الاتجاه العظيم (Great Circle) من إحداثياتك إلى الكعبة (21.4225° شمالًا، 39.8262° شرقًا).</div>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="card">
+    <b>📿 سجل صلواتك المحفوظ:</b>
+    <div class="log" id="logBox"></div>
+    <button class="btn-ghost btn-small" id="clearLog" style="margin-top:8px">مسح السجل</button>
+  </div>
+</div>
+<footer>بوت منبه الصلوات الذكي — المواقيت من Aladhan API، والقبلة من موقعك، والتذكير من تفضيلك.</footer>
+
+<script>
+'use strict';
+const PRAYERS=[{k:'Fajr',n:'الفجر'},{k:'Dhuhr',n:'الظهر'},{k:'Asr',n:'العصر'},{k:'Maghrib',n:'المغرب'},{k:'Isha',n:'العشاء'}];
+const LS='prayer_bot_v1';
+const KAABA={lat:21.4225,lon:39.8262};
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{city:'القاهرة، مصر',remindMin:10,remindOn:false,times:null,source:'',log:[],doneToday:{},doneOffsets:[]}}catch(e){return{city:'القاهرة، مصر',remindMin:10,remindOn:false,times:null,source:'',log:[],doneToday:{},doneOffsets:[]}}}
+function save(s){localStorage.setItem(LS,JSON.stringify(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toMinutes(t){const m=String(t).match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null;}
+function fmt12(t){const mins=toMinutes(t);if(mins==null)return t;let h=Math.floor(mins/60),m=mins%60;const ap=h>=12?'م':'ص';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap;}
+function qiblaBearing(lat,lon){
+  const toRad=function(d){return d*Math.PI/180}, toDeg=function(r){return r*180/Math.PI};
+  const dLon=toRad(KAABA.lon-lon);
+  const y=Math.sin(dLon)*Math.cos(toRad(KAABA.lat));
+  const x=Math.cos(toRad(lat))*Math.sin(toRad(KAABA.lat))-Math.sin(toRad(lat))*Math.cos(toRad(KAABA.lat))*Math.cos(dLon);
+  return (toDeg(Math.atan2(y,x))+360)%360;
+}
+function nextPrayer(times,nowMin){
+  if(!times) return null;
+  for(const p of PRAYERS){const m=toMinutes(times[p.k]);if(m!=null&&m>nowMin)return{...p,min:m};}
+  const m=toMinutes(times.Fajr);return m!=null?{k:'Fajr',n:'الفجر',min:m,tomorrow:true}:null;
+}
+function renderTimes(){
+  const s=load();
+  const box=document.getElementById('timesBox');
+  if(!s.times){box.innerHTML='<p style="color:#9db8d6">لسه مفيش مواقيت — اجلبها من فوق.</p>';return;}
+  const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
+  const nx=nextPrayer(s.times,nowMin);
+  box.innerHTML=PRAYERS.map(function(p){
+    const t=s.times[p.k];
+    const isNext=nx&&nx.k===p.k&&!nx.tomorrow;
+    const done=s.doneToday&&s.doneToday[p.k];
+    return '<div class="ptime'+(isNext?' next-p':'')+'"><div class="n">'+p.n+(isNext?' ⏰ التالية':'')+'</div><div class="t">'+esc(fmt12(t))+'</div>'+
+      (done?'<div class="done-mark">✓ صلّيتها '+esc(done)+'</div>':'<button class="btn-ghost markDone" data-k="'+p.k+'">✓ صلّيتها</button>')+'</div>';
+  }).join('');
+  box.querySelectorAll('.markDone').forEach(function(b){
+    b.onclick=function(){markDone(b.dataset.k);};
+  });
+  const nb=document.getElementById('nextBox');
+  if(nx){
+    const diff=nx.min-nowMin+(nx.tomorrow?1440:0);
+    const h=Math.floor(diff/60),m=diff%60;
+    nb.innerHTML='⏰ الصلاة التالية: <b>'+nx.n+'</b> — بعد '+(h?h+' ساعة و':'')+m+' دقيقة ('+esc(fmt12(s.times[nx.k]))+')';
+  }
+  document.getElementById('srcLine').innerHTML=s.source?('المصدر: '+esc(s.source)):'';
+  renderLog(); renderLearn();
+}
+function renderLog(){
+  const s=load();
+  const box=document.getElementById('logBox');
+  if(!s.log.length){box.innerHTML='<div style="color:#9db8d6">لسه مفيش صلوات مسجّلة.</div>';return;}
+  box.innerHTML=s.log.slice(-10).reverse().map(function(e){
+    return '• '+esc(e.prayer)+' — '+esc(e.time)+' <span style="color:#8fd6a0">✓ محفوظة</span>';
+  }).join('<br>');
+}
+function renderLearn(){
+  const s=load();
+  const box=document.getElementById('learnBox');
+  if(s.doneOffsets&&s.doneOffsets.length>=3){
+    const avg=Math.round(s.doneOffsets.reduce(function(a,b){return a+b},0)/s.doneOffsets.length);
+    box.innerHTML='🧠 <b>تعلّمت من عادتك:</b> بتصلّي عادةً بعد الأذان بحوالي <b>'+avg+' دقيقة</b>. اقتراحي: التذكير قبل الصلاة بـ '+Math.max(5,avg)+' دقيقة يناسبك. <button class="btn-ghost btn-small" id="applyLearn">طبّق الاقتراح</button>';
+    const b=document.getElementById('applyLearn');
+    if(b)b.onclick=function(){const st=load();st.remindMin=Math.max(5,avg);save(st);document.getElementById('remindMin').value=String(st.remindMin);renderLearn();alert('تم تطبيق التذكير قبل الصلاة بـ '+st.remindMin+' دقيقة');};
+  } else {
+    const left=3-(s.doneOffsets?s.doneOffsets.length:0);
+    box.innerHTML='🧠 لسه بيتعلّم عادتك — سجّل '+left+' صلاة كمان (زر «صلّيتها») عشان أقترح عليك وقت تذكير مناسب.';
+  }
+}
+/* الحفظ قبل الرد: نسجّل الصلاة أولًا ثم نؤكد */
+function markDone(k){
+  const s=load();
+  const p=PRAYERS.find(function(x){return x.k===k});
+  const now=new Date();
+  const timeStr=now.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  // 1) حفظ فوري قبل أي رد
+  s.doneToday=s.doneToday||{};
+  s.doneToday[k]=timeStr;
+  s.log=s.log||[];
+  s.log.push({prayer:p.n,time:timeStr,date:now.toLocaleDateString('ar-EG')});
+  if(s.times&&s.times[k]){
+    const off=now.getHours()*60+now.getMinutes()-toMinutes(s.times[k]);
+    if(off>=0&&off<=180){s.doneOffsets=s.doneOffsets||[];s.doneOffsets.push(off);}
+  }
+  try{save(s);}catch(e){alert('تعذّر الحفظ — جرّب تاني');return;}
+  // 2) الرد في نفس الجلسة مع تأكيد الحفظ
+  const chat=document.getElementById('chat');
+  const d=document.createElement('div');
+  d.className='msg user';
+  d.innerHTML='<b>📿 صلاة '+p.n+'</b> — '+timeStr+'<div class="saved">✓ تم الحفظ '+timeStr+'</div>';
+  chat.appendChild(d);
+  const r=document.createElement('div');
+  r.className='msg bot';
+  r.innerHTML='تقبّل الله منك يا باشا 🤲 صلاة '+p.n+' اتسجّلت الساعة '+timeStr+'، وهتفضل محفوظة حتى لو قفلت البوت وفتحته تاني.';
+  chat.appendChild(r);
+  renderTimes();
+}
+/* جلب المواقيت من مصدر حقيقي */
+async function fetchTimes(){
+  const city=document.getElementById('city').value.trim()||'القاهرة، مصر';
+  const btn=document.getElementById('fetchBtn');
+  btn.textContent='⏳ جاري الجلب...'; btn.disabled=true;
+  const s=load(); s.city=city;
+  try{
+    const url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=Egypt&method=5';
+    const res=await fetch(url);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    if(!data||!data.data||!data.data.timings) throw new Error('no timings');
+    const t=data.data.timings;
+    s.times={Fajr:t.Fajr,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha};
+    s.source='Aladhan Prayer Times API — '+esc(data.data.date?data.data.date.readable:'')+' — '+esc(city)+' (طريقة حساب: الهيئة المصرية العامة للمساحة، method=5)';
+    s.doneToday={};
+    save(s);
+    renderTimes();
+    const chat=document.getElementById('chat');
+    const d=document.createElement('div');
+    d.className='msg bot';
+    d.innerHTML='✅ جبت مواقيت اليوم من <b>Aladhan API</b> لمدينة <b>'+esc(city)+'</b> — المصدر مكتوب تحت المواقيت.';
+    chat.appendChild(d);
+  }catch(e){
+    // لا نخترع أوقاتًا: نطلب إدخالًا يدويًا صراحة
+    s.source='⚠️ تعذّر جلب المواقيت من Aladhan API ('+esc(e.message||'لا يوجد اتصال')+') — لم تُعرض أي أوقات. أدخلها يدويًا من زر «إدخال يدوي».';
+    save(s); renderTimes();
+    alert('مقدرتش أجلب المواقيت من الإنترنت — مش هعرض أوقات وهمية. أدخلها يدويًا من زر «إدخال يدوي».');
+  }finally{btn.textContent='📥 جلب مواقيت اليوم';btn.disabled=false;}
+}
+document.getElementById('fetchBtn').onclick=fetchTimes;
+document.getElementById('manualBtn').onclick=function(){
+  const b=document.getElementById('manualBox');
+  b.style.display=b.style.display==='none'?'block':'none';
+};
+document.getElementById('saveManual').onclick=function(){
+  const vals={Fajr:document.getElementById('m-fajr').value.trim(),Dhuhr:document.getElementById('m-dhuhr').value.trim(),Asr:document.getElementById('m-asr').value.trim(),Maghrib:document.getElementById('m-maghrib').value.trim(),Isha:document.getElementById('m-isha').value.trim()};
+  for(const k in vals){if(!/^\d{1,2}:\d{2}$/.test(vals[k])){alert('اكتب كل المواقيت بصيغة صحيحة مثل 05:12');return;}}
+  const s=load();
+  s.times=vals;
+  s.source='إدخال يدوي من المستخدم — '+esc(document.getElementById('city').value.trim()||'مدينة غير محددة');
+  s.doneToday={};
+  save(s); renderTimes();
+  document.getElementById('manualBox').style.display='none';
+  alert('تم حفظ المواقيت اليدوية ✓');
+};
+document.getElementById('remindMin').onchange=function(){
+  const s=load(); s.remindMin=+this.value; save(s);
+  document.getElementById('remindState').textContent='✓ تم حفظ التذكير: قبل الصلاة بـ '+s.remindMin+' دقيقة';
+};
+document.getElementById('enableRemind').onclick=function(){
+  const s=load();
+  if(!s.times){alert('اجلب المواقيت الأول');return;}
+  s.remindOn=true; s.remindMin=+document.getElementById('remindMin').value; save(s);
+  document.getElementById('remindState').textContent='🔔 التذكير مفعّل — قبل كل صلاة بـ '+s.remindMin+' دقيقة (تنبيه داخل المتصفح أثناء فتح الصفحة).';
+  if('Notification' in window&&Notification.permission==='default') Notification.requestPermission();
+};
+document.getElementById('disableRemind').onclick=function(){
+  const s=load(); s.remindOn=false; save(s);
+  document.getElementById('remindState').textContent='التذكير متوقف.';
+};
+document.getElementById('qiblaBtn').onclick=function(){
+  const info=document.getElementById('qiblaInfo');
+  if(!navigator.geolocation){info.textContent='متصفحك لا يدعم تحديد الموقع — اكتب مدينتك وسأحسب القبلة من إحداثياتها التقريبية.';return;}
+  info.textContent='⏳ جاري تحديد موقعك...';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    const b=qiblaBearing(pos.coords.latitude,pos.coords.longitude);
+    document.getElementById('needle').style.transform='rotate('+b+'deg)';
+    info.innerHTML='🧭 اتجاه القبلة من موقعك: <b>'+b.toFixed(1)+'°</b> من الشمال (باتجاه عقارب الساعة). أدر جهازك حتى تشير الإبرة الذهبية لأعلى.';
+  },function(){
+    info.textContent='تعذّر تحديد موقعك — تأكد من تفعيل إذن الموقع، أو احسبها من مدينة معروفة.';
+  });
+};
+document.getElementById('clearLog').onclick=function(){
+  if(confirm('تمسح سجل الصلوات؟')){const s=load();s.log=[];s.doneToday={};s.doneOffsets=[];save(s);renderTimes();}
+};
+/* منبّه دوري داخل الصفحة */
+setInterval(function(){
+  const s=load();
+  if(!s.remindOn||!s.times) return;
+  const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
+  PRAYERS.forEach(function(p){
+    const m=toMinutes(s.times[p.k]);
+    if(m!=null&&m-nowMin===s.remindMin){
+      const msg='⏰ صلاة '+p.n+' بعد '+s.remindMin+' دقيقة ('+fmt12(s.times[p.k])+')';
+      if('Notification' in window&&Notification.permission==='granted'){new Notification('منبه الصلوات', {body:msg});}
+      const chat=document.getElementById('chat');
+      const d=document.createElement('div');
+      d.className='msg bot'; d.innerHTML=msg;
+      chat.appendChild(d);
+    }
+  });
+},30000);
+(function init(){
+  const s=load();
+  document.getElementById('city').value=s.city||'القاهرة، مصر';
+  document.getElementById('remindMin').value=String(s.remindMin||10);
+  if(s.remindOn) document.getElementById('remindState').textContent='🔔 التذكير مفعّل — قبل كل صلاة بـ '+s.remindMin+' دقيقة.';
+  renderTimes();
+})();
+window.__prayerBot={qiblaBearing,toMinutes,nextPrayer,fmt12,PRAYERS};
+</script>
+</body>
+</html>

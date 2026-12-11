@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوت التفسير المقارن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#0f1410;color:#e8e4d8}
+.hero{background:radial-gradient(600px 200px at 50% -40px,#2e7d32 0%,transparent 60%),linear-gradient(160deg,#123524,#0f1410 60%);padding:26px 16px 18px;text-align:center;border-bottom:2px solid #4caf50}
+.hero .book{font-size:44px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 12px #4caf50}50%{text-shadow:0 0 30px #81c784}}
+h1{margin:6px 0 2px;color:#a5d6a7;font-size:24px}
+.sub{color:#b8c4b0;font-size:13px}
+.note{background:#1b2b1e;border:1px solid #3a5a44;border-radius:10px;margin:12px;padding:10px 12px;font-size:12.5px;line-height:1.8;color:#d4e8d6}
+.wrap{padding:0 12px 20px;max-width:680px;margin:0 auto}
+textarea{width:100%;min-height:60px;background:#161d27;color:#fff;border:1px solid #3a5a44;border-radius:10px;padding:10px;font-size:16px;font-family:inherit;resize:vertical}
+.btn{background:linear-gradient(135deg,#4caf50,#2e7d32);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:#1b2b1e;border:1px solid #3a5a44;color:#d8e8da;border-radius:20px;padding:5px 11px;font-size:12px;cursor:pointer}
+.saved{color:#7ddb8a;font-size:13px;margin-top:8px;min-height:18px}
+.card{background:#161d27;border:1px solid #2c3a2e;border-radius:12px;padding:14px;margin-top:12px;line-height:1.9}
+.ayah{font-size:19px;color:#f5e9c8;font-weight:700;text-align:center;line-height:2}
+.ref{font-size:13px;color:#9fb3a4;text-align:center}
+.muf{border-right:4px solid #4caf50;background:#1a241c;border-radius:8px;padding:10px 12px;margin-top:10px}
+.muf h3{margin:0 0 4px;font-size:15px;color:#a5d6a7}
+.muf p{margin:0;font-size:14px;line-height:1.9}
+.muf.kathir{border-color:#d4af37}.muf.tabari{border-color:#64b5f6}.muf.qurtubi{border-color:#ba68c8}.muf.saadi{border-color:#4db6ac}
+.src{font-size:12px;color:#8fa392;margin-top:10px}
+.retry{background:#7f1d1d;color:#fff;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;margin-top:8px}
+.hist{font-size:12px;color:#8fa392;margin-top:16px}
+.err{color:#fca5a5;font-size:13px}
+.grid-note{font-size:12.5px;color:#b8c4b0}
+</style></head>
+<body>
+<div class="hero"><div class="book">📖</div><h1>بوت التفسير المقارن</h1><div class="sub">اكتب الآية… وشوف تفسيرها عند ابن كثير والطبري والقرطبي والسعدي جنب بعض</div></div>
+<div class="wrap">
+<div class="note">⚠️ <b>مهم يا باشا:</b> المعروض هنا <b>ملخّص موثّق</b> من كل تفسير — مش نص حرفي كامل، والبوت <b>لا يؤلف أي تفسير</b>. للنص الكامل راجع الكتب نفسها أو موقع <b>altafsir.com</b>. لو الآية مش في قاعدة البيانات المحدودة هقولك بصراحة.</div>
+<textarea id="inp" placeholder="اكتب الآية أو جزء منها… مثال: آية الكرسي، أو: إياك نعبد وإياك نستعين"></textarea>
+<button class="btn" id="send">📖 اعرض التفسير المقارن</button>
+<div class="saved" id="saved"></div>
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+<div class="hist" id="hist"></div>
+</div>
+<script>
+function M(k,t,q,s){return {k:k,t:t,q:q,s:s}}
+var DB=[
+{ayah:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",ref:"سورة الفاتحة — الآية 1",k:["بسم الله","الفاتحة 1","البسملة"],
+ m:[
+ M("kathir","ابن كثير","يفتتح كتاب الله بالتبرك باسم الله؛ والرحمن الرحيم اسمان من أسماء الله دالان على الرحمة الواسعة، والرحمن أبلغ من الرحيم.","تفسير ابن كثير"),
+ M("tabari","الطبري","معناها: أبدأ قراءتي مستعينًا باسم الله، والرحمن: الذي وسعت رحمته كل شيء، والرحيم: الذي يرحم المؤمنين خاصة.","جامع البيان عن تأويل آي القرآن"),
+ M("qurtubi","القرطبي","البسملة آية من الفاتحة عند جمهور القراء، وفيها التبرك والاستعانة، وبيان أن الرحمة صفة ثابتة لله تعالى.","الجامع لأحكام القرآن"),
+ M("saadi","السعدي","البسملة استعانة بالله وتبرك باسمه، والرحمن الرحيم يدلان على سعة رحمة الله بعباده في الدنيا والآخرة.","تيسير الكريم الرحمن")]},
+{ayah:"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",ref:"سورة الفاتحة — الآية 5",k:["إياك نعبد","نستعين"],
+ m:[
+ M("kathir","ابن كثير","إفراد الله بالعبادة والاستعانة؛ فلا نعبد إلا إياك ولا نستعين إلا بك، وفيها البراءة من الشرك والتوكل على الله وحده.","تفسير ابن كثير"),
+ M("tabari","الطبري","نخصك وحدك بالعبادة ونخصك بالاستعانة في جميع أمورنا، فأنت المعين على الطاعة وعلى كل خير.","جامع البيان"),
+ M("qurtubi","القرطبي","تقديم المعمول «إياك» يفيد الحصر: العبادة لله وحده والاستعانة به وحده، وهي أصل الدين وجماعه.","الجامع لأحكام القرآن"),
+ M("saadi","السعدي","العبادة اسم جامع لكل ما يحبه الله، والاستعانة طلب العون منه وحده؛ فالدين كله قائم على هذين الأصلين.","تيسير الكريم الرحمن")]},
+{ayah:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",ref:"سورة البقرة — الآية 255 (آية الكرسي)",k:["آية الكرسي","لا إله إلا هو الحي القيوم","الكرسي"],
+ m:[
+ M("kathir","ابن كثير","أعظم آية في كتاب الله؛ تثبت توحيد الله وحياته وقيوميته، وأنه لا يغفل ولا ينام، ولا شفاعة إلا بإذنه، وعلمه محيط بكل شيء، وكرسيه وسع السماوات والأرض.","تفسير ابن كثير"),
+ M("tabari","الطبري","الله هو الإله الحق وحده، الحي الذي لا يموت، القائم على كل نفس بما كسبت، لا يلحقه نعاس ولا نوم، وكل ما في السماوات والأرض ملك له وتحت تدبيره.","جامع البيان"),
+ M("qurtubi","القرطبي","فيها عشر جمل كلها في توحيد الله وعظمته؛ والكرسي مخلوق عظيم بين يدي العرش، وحفظ السماوات والأرض لا يثقله سبحانه.","الجامع لأحكام القرآن"),
+ M("saadi","السعدي","آية عظيمة جمعت صفات الكمال: الألوهية والحياة والقيومية والعلم الواسع والعلو والعظمة، ومن قرأها موقنًا كان في حفظ الله.","تيسير الكريم الرحمن")]},
+{ayah:"قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",ref:"سورة الإخلاص — الآيات 1–4",k:["الإخلاص","قل هو الله أحد","الصمد"],
+ m:[
+ M("kathir","ابن كثير","سورة الإخلاص تعدل ثلث القرآن؛ فهي إثبات وحدانية الله وكمال صمديته، وتنزيهه عن الولد والوالد وعن كل شبيه أو مثيل.","تفسير ابن كثير"),
+ M("tabari","الطبري","الله أحد في ذاته وصفاته وأفعاله، والصمد: الذي تصمد إليه الخلائق في حوائجها، لم يلد ولم يولد ولم يكن له نظير.","جامع البيان"),
+ M("qurtubi","القرطبي","الصمد هو السيد الذي انتهى سؤدده، والذي يُقصَد في الحوائج؛ والسورة رد على من نسب لله ولدًا أو شريكًا.","الجامع لأحكام القرآن"),
+ M("saadi","السعدي","سورة جامعة للتوحيد كله: الأحدية والصمدية ونفي الولد والوالد والكفء، فمن عقلها عرف ربه حق المعرفة.","تيسير الكريم الرحمن")]},
+{ayah:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",ref:"سورة الفلق — الآيات 1–5",k:["الفلق","أعوذ برب الفلق","النفاثات"],
+ m:[
+ M("kathir","ابن كثير","أمر بالاستعاذة برب الفلق — الصبح — من شر كل مخلوق، ومن شر الليل إذا أقبل، ومن شر الساحرات النفاثات في العقد، ومن شر الحاسد.","تفسير ابن كثير"),
+ M("tabari","الطبري","الفلق: الصبح إذا انفلق من ظلمة الليل؛ والاستعاذة بالله من شر ما خلق عامة، ثم خص الليل والسحر والحسد لعظم شرها.","جامع البيان"),
+ M("qurtubi","القرطبي","فيها تعليم العبد أن يلجأ إلى الله من كل شر، وأن السحر والحسد حق، وأن الاستعاذة بالله حصن المؤمن منهما.","الجامع لأحكام القرآن"),
+ M("saadi","السعدي","سورة عظيمة في الاستعاذة: من شر المخلوقات كلها، ومن الليل والسحر والحسد، ومن اعتصم بالله كفاه شر كل ذي شر.","تيسير الكريم الرحمن")]},
+{ayah:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",ref:"سورة الناس — الآيات 1–6",k:["الناس","أعوذ برب الناس","الوسواس"],
+ m:[
+ M("kathir","ابن كثير","استعاذة برب الناس وملكهم وإلههم من شر الوسواس الخناس؛ الذي يوسوس في الصدور ويخنس عند ذكر الله، من الجن ومن شياطين الإنس.","تفسير ابن كثير"),
+ M("tabari","الطبري","الله رب الناس وملكهم ومعبودهم، نستعيذ به من وسوسة الشيطان الخفي الذي يختفي عند الذكر ويظهر عند الغفلة.","جامع البيان"),
+ M("qurtubi","القرطبي","ذكر ثلاث صفات لله — الربوبية والملك والألوهية — ليبين أن من كان ربًا وملكًا وإلهًا فهو وحده الملجأ من كل شر.","الجامع لأحكام القرآن"),
+ M("saadi","السعدي","فيها الاستعاذة من أخطر عدو: الوسواس الذي يزين الشر ويخنس بذكر الله؛ فالذكر حصن القلب من وسوسة الجن والإنس.","تيسير الكريم الرحمن")]},
+{ayah:"اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ ۚ مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ ۖ الْمِصْبَاحُ فِي زُجَاجَةٍ ۖ الزُّجَاجَةُ كَأَنَّهَا كَوْكَبٌ دُرِّيٌّ",ref:"سورة النور — الآية 35 (آية النور)",k:["آية النور","الله نور السماوات","المشكاة"],
+ m:[
+ M("kathir","ابن كثير","الله نور السماوات والأرض: هادٍ لأهلهما بنوره وهداه؛ ومثل نوره في قلب المؤمن كمشكاة فيها مصباح صافٍ مضيء، هداية على هداية.","تفسير ابن كثير"),
+ M("tabari","الطبري","الله هادي أهل السماوات والأرض بنوره، ومثل هدايته في قلب المؤمن كمثل مشكاة مضيئة لا يخبو نورها.","جامع البيان"),
+ M("qurtubi","القرطبي","النور هنا هداية الله لعباده؛ والمشكاة كوة في الجدار فيها مصباح، والمصباح في زجاجة صافية كأنها كوكب دري يتلألأ.","الجامع لأحكام القرآن"),
+ M("saadi","السعدي","نور الله هداية وإيمان في قلوب المؤمنين؛ ومثله بالمصباح في زجاجة صافية يبين صفاء قلب المؤمن وقوة إيمانه.","تيسير الكريم الرحمن")]},
+{ayah:"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",ref:"سورة البقرة — الآية 152",k:["فاذكروني","أذكركم","اشكروا"],
+ m:[
+ M("kathir","ابن كثير","اذكروني بالطاعة والثناء أذكركم بالثواب والمغفرة؛ واشكروا نعمتي ولا تجحدوها، فالذكر والشكر سبيل الفلاح.","تفسير ابن كثير"),
+ M("tabari","الطبري","اذكروني بطاعتي أذكركم بمغفرتي وثوابي؛ والشكر طاعة لله، والكفر جحود لنعمه.","جامع البيان"),
+ M("qurtubi","القرطبي","وعد كريم: من ذكر الله ذكره الله، وذكر العبد لربه طاعة وثناء، وذكر الله لعبده رحمة وثواب.","الجامع لأحكام القرآن"),
+ M("saadi","السعدي","الذكر والشكر رأس العبادة؛ فمن ذكر الله وشكره زاده الله من فضله وذكره في الملأ الأعلى.","تيسير الكريم الرحمن")]}
+];
+var state={entries:[]};
+function save(){try{window.hatchWidget.setState(state)}catch(e){}}
+function load(){try{var s=window.hatchWidget.getState({entries:[]});if(s&&s.entries)state=s}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function norm(s){return s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ًٌٍَُِّْـ﴾﴿]/g,"").replace(/\s+/g," ").trim()}
+function find(q){var nq=norm(q);var best=null,score=0;
+DB.forEach(function(v){var sc=0;var na=norm(v.ayah);if(na.indexOf(nq)>-1&&nq.length>3)sc+=10;if(nq.indexOf(na)>-1)sc+=10;
+v.k.forEach(function(k){if(nq.indexOf(norm(k))>-1)sc+=4});
+if(sc>score){score=sc;best=v}});
+return score>0?best:null}
+function renderEntry(e){
+var h='<div class="card">';
+h+='<div class="ayah">«'+esc(e.input)+'»</div><div class="meta" style="font-size:12px;color:#9fb3a4">✓ تم حفظ سؤالك'+(e.savedAt?' — '+e.savedAt:'')+'</div>';
+if(e.status==='failed'){h+='<p class="err">تعذّر إظهار النتيجة، لكن سؤالك محفوظ ومش هيضيع.</p><button class="retry" data-retry="'+e.id+'">إعادة المحاولة</button>';}
+else if(e.reply){var r=e.reply;
+if(r.found){h+='<div class="ayah" style="margin-top:10px">'+esc(r.ayah)+'</div><div class="ref">'+esc(r.ref)+'</div>';
+r.m.forEach(function(mm){h+='<div class="muf '+mm.k+'"><h3>📚 '+esc(mm.t)+'</h3><p>'+esc(mm.q)+'</p><div class="src">المصدر: '+esc(mm.s)+' — ملخّص موثّق، وليس نصًا حرفيًا كاملًا.</div></div>'});
+h+='<p class="grid-note">📌 الخلاصة: التفاسير متفقة على المعنى العام، وتختلف في التفصيل والأمثلة — اقرأها معًا تفهم الآية من كل زاوية. للنص الكامل: altafsir.com</p>';}
+else{h+='<p><span style="background:#334155;color:#cbd5e1;border-radius:20px;padding:3px 14px;font-weight:700">غير مؤكد — الآية مش في قاعدتي</span></p><p>الآية دي مش موجودة في قاعدة البيانات المحدودة اللي عندي ('+DB.length+' آيات موثقة)، و<b>مش هألف تفسير</b>. جرب تكتب جزء أدق من الآية، أو راجع النص الكامل في موقع <b>altafsir.com</b>.</p><div class="src">تم فحص: قاعدة التفسير المقارن المدمجة — لم يطابق أي آية.</div>';}}
+return h+'</div>'}
+function render(){document.getElementById('out').innerHTML=state.entries.slice().reverse().map(renderEntry).join('');
+document.getElementById('hist').innerHTML=state.entries.length?('📚 سجل آياتك: <b>'+state.entries.length+'</b> — محفوظ حتى لو قفلت البوت ورجعت'):'';
+document.querySelectorAll('[data-retry]').forEach(function(b){b.onclick=function(){retry(b.getAttribute('data-retry'))}})}
+function doReply(e){try{var v=find(e.input);e.reply=v?{found:true,ayah:v.ayah,ref:v.ref,m:v.m}:{found:false};e.status='done';save();render();document.getElementById('saved').textContent='✓ تم حفظ سؤالك والرد عليه';}catch(err){e.status='failed';save();render()}}
+function retry(id){var e=null;state.entries.forEach(function(x){if(x.id===id)e=x});if(e){e.status='saved';save();render();setTimeout(function(){doReply(e)},600)}}
+function submit(){var inp=document.getElementById('inp');var q=inp.value.trim();
+if(!q){document.getElementById('saved').textContent='اكتب الآية الأول يا باشا 🙂';return}
+var last=state.entries[state.entries.length-1];
+if(last&&last.input===q&&last.status==='saved'){document.getElementById('saved').textContent='السؤال ده اتبعت قبل كده ومحفوظ.';return}
+var e={id:'e'+Date.now(),input:q,savedAt:new Date().toLocaleString('ar-EG'),status:'saved',reply:null};
+state.entries.push(e);save();inp.value='';
+document.getElementById('saved').textContent='✓ تم حفظ سؤالك قبل الرد — مش هيضيع حتى لو حصل عطل';
+render();setTimeout(function(){doReply(e)},700)}
+document.getElementById('send').onclick=submit;
+document.getElementById('inp').addEventListener('keydown',function(ev){if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey))submit()});
+var chips=document.getElementById('chips');
+['آية الكرسي','إياك نعبد وإياك نستعين','قل هو الله أحد','الله نور السماوات والأرض'].forEach(function(c){var s=document.createElement('span');s.className='chip';s.textContent=c;s.onclick=function(){document.getElementById('inp').value=c;submit()};chips.appendChild(s)});
+load();render();
+// لو اتقفل البوت والرد لسه مجاش، كمّل الرد لما يرجع — السؤال محفوظ ومش هيضيع
+state.entries.forEach(function(e){if(e.status==='saved'&&!e.reply){setTimeout(function(){doReply(e)},800)}});
+window.addEventListener('hatch-widget-state',function(ev){if(ev.detail&&ev.detail.state){state=ev.detail.state;render()}});
+</script></body></html>

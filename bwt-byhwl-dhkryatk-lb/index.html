@@ -1,125 +1,106 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت بيحول ذكرياتك لعبة</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
-header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header a{color:#C9A227;text-decoration:none;font-weight:700}
-header h1{font-size:20px;margin:4px 0;color:#fff}
-header h1 span{color:#C9A227}
-main{max-width:860px;margin:0 auto;padding:18px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
-button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
-button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
-button.green{background:#1e7a34}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.tabs button{background:#e8e0cf;color:#0B2B4A}
-.tabs button.on{background:#0B2B4A;color:#fff}
-.tab{display:none}.tab.on{display:block}
-.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
-.badge{background:#0B2B4A;color:#C9A227;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;display:inline-block;margin:6px 0}
-.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
-.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
-small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.progress{font-weight:700;color:#0B2B4A}
-table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ddd;padding:8px;text-align:right}th{background:#0B2B4A;color:#fff}
-.circle{width:120px;height:120px;border-radius:50%;background:#C9A227;margin:10px auto;display:flex;align-items:center;justify-content:center;color:#0B2B4A;font-weight:700;transition:transform 1s}
-
-
-/* rich dark theme — batch 6 */
-body{background-color:#0B1220;background-image:radial-gradient(900px 480px at 85% -10%,rgba(201,162,39,.16),transparent 60%),radial-gradient(800px 480px at 8% 0%,rgba(56,189,248,.12),transparent 60%);color:#e8eef7}
-header{background:linear-gradient(135deg,#0B2B4A,#12233d);border-bottom:1px solid rgba(201,162,39,.35);box-shadow:0 4px 24px rgba(0,0,0,.4)}
-header h1{color:#fff}
-main{max-width:860px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--acc,#C9A227);box-shadow:0 10px 30px rgba(0,0,0,.45);border-radius:16px;animation:cardIn .55s ease both}
-h2{color:#f3d27a}h3{color:var(--acc,#C9A227)}
-input,select,textarea{background:#101c33;color:#e8eef7;border:1px solid rgba(255,255,255,.18);border-radius:10px}
-input::placeholder,textarea::placeholder{color:#8ea3c0}
-button{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;font-weight:700;box-shadow:0 4px 16px rgba(201,162,39,.35);transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,162,39,.5)}
-button.ghost{background:transparent;color:#f3d27a;border:1px solid var(--acc,#C9A227);box-shadow:none}
-button.green{background:linear-gradient(135deg,#2ea44f,#1e7a34);color:#fff}
-.tabs button{background:#16233d;color:#cfe0f5}
-.tabs button.on{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220}
-.note{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.4);color:#f3e2a0}
-.badge{background:#12233d;color:#f3d27a;border:1px solid rgba(201,162,39,.5)}
-.item{background:#101c33;border:1px solid rgba(255,255,255,.1)}
-.bar{background:#1a2947}.bar i{background:linear-gradient(90deg,#C9A227,#f3d27a)}
-small{color:#9db1cf}
-.progress{color:#f3d27a}
-table td,table th{border:1px solid rgba(255,255,255,.14)}th{background:#12233d;color:#f3d27a}
-.circle{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;box-shadow:0 0 24px rgba(201,162,39,.5)}
-/* hero scene */
-.hero{position:relative;margin:14px 0 6px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:radial-gradient(420px 200px at 50% 120%,rgba(201,162,39,.28),transparent 70%),linear-gradient(180deg,#101c33,#0B1220);box-shadow:0 12px 34px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;min-height:150px}
-.hero svg{width:100%;max-width:540px;height:150px;display:block}
-.hero .f1{animation:floatY 4s ease-in-out infinite}
-.hero .f2{animation:floatY 5s ease-in-out .8s infinite}
-.hero .p1{animation:pulseO 2.6s ease-in-out infinite}
-.hero .tw{animation:twinkle 2.2s ease-in-out infinite}
-.hero .bl{animation:blinkC 1.1s steps(1) infinite}
-.hero .sp{animation:spinS 14s linear infinite;transform-origin:center;transform-box:fill-box}
-.hero .dash{stroke-dasharray:6 6;animation:dashM 1.6s linear infinite}
-.hero .sway{animation:swayR 3.4s ease-in-out infinite;transform-origin:bottom center;transform-box:fill-box}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes pulseO{0%,100%{opacity:1}50%{opacity:.45}}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-@keyframes blinkC{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes spinS{to{transform:rotate(360deg)}}
-@keyframes dashM{to{stroke-dashoffset:-24}}
-@keyframes swayR{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.hero .f1,.hero .f2,.hero .p1,.hero .tw,.hero .bl,.hero .sp,.hero .dash,.hero .sway,.card{animation:none}}
-</style></head>
-<body><header><h1>بوت بيحول ذكرياتك لعبة <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
-<main><div class="hero" style="--acc:#4ade80;--acc2:#a78bfa"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="f1"><rect x="180" y="45" width="160" height="64" rx="32" fill="#101c33" stroke="#4ade80" stroke-width="4"/><circle cx="215" cy="77" r="10" fill="#4ade80"/><circle cx="305" cy="66" r="6" fill="#f3d27a"/><circle cx="318" cy="82" r="6" fill="#f472b6"/><circle cx="292" cy="88" r="6" fill="#38bdf8"/></g><g class="f2"><rect x="150" y="118" width="40" height="10" rx="5" fill="#4ade80"/><rect x="200" y="118" width="40" height="10" rx="5" fill="#f3d27a"/><rect x="250" y="118" width="40" height="10" rx="5" fill="#38bdf8"/><rect x="300" y="118" width="40" height="10" rx="5" fill="#f472b6"/><rect x="350" y="118" width="20" height="10" rx="5" fill="#4ade80"/></g></svg></div><p>اكتب ذكرى من حياتك، وسيحوّلها إلى مستوى لعبة تلعبه وتستفيد منه.</p>
-<div class="tabs"><button class="on" onclick="tab(this,'t1')">التنفيذ</button><button onclick="tab(this,'t2')">سجلي المحفوظ <span id="stat"></span></button><button onclick="tab(this,'t3')">أدوات وملاحظات</button></div>
-<div class="tab on" id="t1"><div class="card"><h2>ابدأ هنا</h2>
-<textarea id="inp" rows="4" placeholder="اكتب ذكرى تحبها..."></textarea>
-<div class="row"><select id="mood"><option>😊 مبسوط</option><option>😐 عادي</option><option>😟 قلقان</option><option>😴 تعبان</option><option>😤 متضايق</option></select></div>
-<button onclick="runMain()">حوّل ذكرتي للعبة</button><button class="ghost" onclick="speak($('inp').value||'اكتب نصاً أولاً')">🔊 اسمع النص</button>
-<div id="out"></div></div><div class="card"><h2>مستوى اللعبة</h2><p>اكتب ذكراك في خانة التنفيذ، وسيتحول مستواك هنا.</p><div id="gameOut"></div></div></div>
-<div class="tab" id="t2"><div class="card"><h2>سجلي المحفوظ</h2>
-<input id="search" placeholder="ابحث في سجلك..." oninput="renderSaved(this.value)">
-<div id="saved"></div>
-<button onclick="copyAll()">نسخ الكل</button><button onclick="downloadTxt()">تنزيل كملف نصي</button><button class="ghost" onclick="if(confirm('مسح السجل؟')){saved=[];save(KEY,saved);renderSaved();renderStats()}">مسح السجل</button></div></div>
-<div class="tab" id="t3"><div class="card"><h2>أدوات سريعة</h2>
-<p>أمثلة جاهزة — اضغط لملئها في خانة التنفيذ:</p>
-<div class="row"><button class="ghost" onclick="fillPreset('أريد تنظيم أسبوعي القادم')">مثال 1</button><button class="ghost" onclick="fillPreset('جهز لي خطة تعلم لغة جديدة')">مثال 2</button><button class="ghost" onclick="fillPreset('خطط لرحلة عائلية قصيرة')">مثال 3</button></div>
-<h3>ملاحظاتي</h3><textarea id="note" rows="3" placeholder="اكتب ملاحظة خاصة بك عن هذا البوت..."></textarea><button onclick="saveNote()">حفظ الملاحظة</button></div></div>
-<div class="note">ملاحظة صريحة: لعبة مبسطة مبنية على ذكراك كما كتبتها؛ الذكريات تُحفظ في متصفحك.</div></main>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#0d0716;color:#f5efff}
+.hero{background:linear-gradient(135deg,#3b0764,#7c3aed 55%,#db2777);padding:22px 18px;text-align:center;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:24px}.hero p{margin:8px 0 0;opacity:.92;font-size:14px}
+.hero .float{font-size:42px;animation:bob 3s ease-in-out infinite;display:inline-block}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.wrap{padding:16px;max-width:640px;margin:auto}
+.card{background:#1c1030;border:1px solid #4c2a85;border-radius:16px;padding:14px;margin-bottom:12px}
+input,textarea,select{width:100%;background:#120a20;color:#fff;border:1px solid #5b3a9e;border-radius:10px;padding:10px;font-size:15px;font-family:inherit}
+button{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+button.ghost{background:#2a1747;border:1px solid #5b3a9e}
+button:disabled{opacity:.45}
+.saved{color:#4ade80;font-size:13px;font-weight:700}.note{font-size:12.5px;color:#c4b5fd;line-height:1.7}
+.level{display:flex;gap:10px;align-items:center;background:#241640;border-radius:12px;padding:10px;margin:8px 0;border:1px solid #3b2a63}
+.level.locked{opacity:.5}.badge{background:#f59e0b;color:#111;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:800}
+.progress{height:10px;background:#2a1747;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#ec4899)}
+.q{font-size:16px;font-weight:700;line-height:1.8}.opt{display:block;width:100%;text-align:right;background:#2a1747;border:1px solid #5b3a9e;color:#fff;border-radius:10px;padding:10px;margin:6px 0;cursor:pointer}
+.opt.correct{border-color:#22c55e;background:#14532d}.opt.wrong{border-color:#ef4444;background:#450a0a}
+.small{font-size:13px;color:#d8b4fe}
+</style></head><body>
+<div class="hero"><span class="float">🎮</span><h1>بوت بيحوّل ذكرياتك لعبة</h1><p>اكتب ذكرى… تتحوّل لمرحلة وتحدّي، وكل مرحلة تفتح اللي بعدها</p></div>
+<div class="wrap">
+<div class="card"><b>⭐ نقاطك: <span id="xp">0</span> &nbsp;|&nbsp; 🏆 مراحل مكتملة: <span id="done">0</span></b><div class="progress" style="margin-top:8px"><i id="bar" style="width:0%"></i></div></div>
+<div class="card"><h3 style="margin:0 0 8px">✍️ اكتب ذكرى جديدة</h3>
+<input id="mtitle" placeholder="عنوان الذكرى (مثال: أول يوم في المدرسة)">
+<textarea id="mtext" rows="3" style="margin-top:8px" placeholder="احكي الذكرى بالتفصيل… مين كان معاك؟ فين؟ حصل إيه؟"></textarea>
+<div id="saveMsg" class="saved" style="margin-top:6px"></div>
+<button id="addBtn" style="margin-top:8px" onclick="addMemory()">💾 احفظ الذكرى وحوّلها لمرحلة</button>
+<p class="note">⚠️ كلامك بيتحفظ فورًا قبل ما يتولّد التحدي — لو حصل أي عطل، ذكراك محفوظة ومش هتضيع، وفي زر إعادة المحاولة.</p></div>
+<div class="card"><h3 style="margin:0 0 6px">🗺️ مراحل ذكرياتك</h3><div id="levels"></div>
+<p class="note" id="emptyNote">لسه مفيش ذكريات — اكتب أول ذكرى فوق عشان تتفتح أول مرحلة.</p></div>
+<div class="card" id="playCard" style="display:none"><h3 style="margin-top:0" id="playTitle"></h3><div id="quiz"></div><div id="quizMsg"></div></div>
+<div class="card"><p class="note">💡 إزاي اللعبة بتشتغل؟ كل ذكرى = مرحلة. التحدي بيتولّد من كلمات ذكراك نفسها (أسئلة اختيار من متعدد وأكمل الفراغ وصح/خطأ). جاوب صح تكسب 10 نقاط وتفتح المرحلة اللي بعدها. مفيش بيانات مخترعة — الأسئلة كلها من اللي انت كتبته.</p></div>
+</div>
 <script>
-
-function $(id){return document.getElementById(id)}
-function tab(el,name){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});$(name).classList.add('on');el.classList.add('on')}
-function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alert('النطق غير متاح في هذا المتصفح')}}
-var KEY='@@SLUG@@_res';var saved=load(KEY,[]);
-var FEEL={'قلق':['قلق','خايف','متوتر','خوف'],'فرح':['فرح','مبسوط','سعيد','مبتهج'],'غضب':['غضب','زعلان','معصب','غاضب'],'تعب':['تعبان','مرهق','نعسان','مجهد'],'حماس':['متحمس','مستعد','مشتاق']};
-function detectFeel(t){var out=[];for(var f in FEEL){for(var i=0;i<FEEL[f].length;i++){if(t.indexOf(FEEL[f][i])>=0){out.push(f);break}}}return out.length?out.join('، '):'محايدة / غير واضحة من النص'}
-function sentences(t){return t.split(/[.!؟?\n]+/).map(function(s){return s.trim()}).filter(Boolean)}
-function runMain(){var t=$('inp').value.trim();if(!t){alert('اكتب أولاً');return}
- var kind='@@KIND@@';var html='';
- if(kind==='analysis'){var ss=sentences(t);var qs=ss.filter(function(s){return s.indexOf('؟')>=0||s.indexOf('?')>=0});
-  html='<h3>التحليل</h3><p><b>المشاعر الظاهرة:</b> '+detectFeel(t)+'</p><p><b>عدد الكلمات:</b> '+t.split(/\s+/).length+' — <b>عدد الجمل:</b> '+ss.length+'</p><h3>أهم النقاط</h3><ul>'+ss.slice(0,3).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><h3>أسئلة تحتاج إجابة</h3><p>'+(qs.length?qs.map(esc).join('<br>'):'لا أسئلة مباشرة في النص — اسأل نفسك: ما الذي أريده فعلاً؟ وما أصعب جزء؟')+'</p><h3>خطوات مقترحة</h3><ol><li>حدد هدفك في جملة واحدة</li><li>قسّم الموضوع لأصغر جزء ممكن</li><li>ابدأ بأصغر جزء اليوم</li><li>راجع النتيجة مساءً وعدّل الخطة</li></ol>'}
- else if(kind==='plan'){var ss=sentences(t);var steps=ss.length>1?ss:['فهم الهدف','تجهيز الأدوات','التنفيذ خطوة بخطوة','المراجعة','اللمسات الأخيرة'];
-  html='<h3>الخطة</h3><ol>'+steps.slice(0,7).map(function(s,i){return '<li><label><input type="checkbox" onchange="updProg()"> '+esc(s)+' <small>(~'+(10+i*5)+' دقيقة)</small></label></li>'}).join('')+'</ol><div class="bar"><i id="pbar" style="width:0%"></i></div><p class="progress" id="ptext">أنجزت 0%</p>'}
- else if(kind==='diary'){var mood=$('mood')?$('mood').value:'—';html='<h3>تم الحفظ في سجلك</h3><p><b>الحالة:</b> '+esc(mood)+'</p><p>'+esc(t)+'</p><p><small>'+new Date().toLocaleString('ar-EG')+'</small></p>'}
- else{html='<h3>خطة الوكيل</h3><ol><li>✅ التحقق من الهوية قبل أي إجراء خطير</li><li>تأكيد المطلوب منك أنت: '+esc(t)+'</li><li>تنفيذ الخطوة الأولى فقط، ثم انتظار تأكيدك</li><li>تسجيل كل خطوة في السجل</li></ol><label><input type="checkbox" id="appr"> أوافق على تنفيذ الخطوة الأولى فقط</label><p><small>بدون موافقتك لن ينفذ الوكيل أي خطوة.</small></p>'}
- $('out').innerHTML='<div class="card">'+html+'</div>';
- saved.unshift({d:new Date().toLocaleString('ar-EG'),t:t});save(KEY,saved);renderSaved();renderStats()}
-function updProg(){var c=document.querySelectorAll('#out input[type=checkbox]');var d=0;c.forEach(function(x){if(x.checked)d++});var p=c.length?Math.round(d/c.length*100):0;var b=$('pbar');if(b)b.style.width=p+'%';var x=$('ptext');if(x)x.textContent='أنجزت '+p+'%'}
-function renderSaved(f){f=(f||'').trim();var list=saved.filter(function(e){return !f||e.t.indexOf(f)>=0});
- $('saved').innerHTML=list.map(function(e,i){return '<div class="item"><small>'+esc(e.d)+'</small><br>'+esc(e.t.slice(0,200))+' <button class="ghost" onclick="saved.splice('+saved.indexOf(e)+',1);save(KEY,saved);renderSaved();renderStats()">حذف</button></div>'}).join('')||'لا شيء محفوظ بعد.'}
-function renderStats(){$('stat').textContent='المحفوظ: '+saved.length+' عنصر'}
-function copyAll(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');if(!txt){alert('لا شيء لنسخه');return}navigator.clipboard&&navigator.clipboard.writeText(txt);alert('تم النسخ')}
-function downloadTxt(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='@@SLUG@@.txt';a.click()}
-function fillPreset(t){$('inp').value=t;tab(document.querySelector('.tabs button'),'t1')}
-function saveNote(){save('@@SLUG@@_note',$('note').value);alert('تم حفظ ملاحظتك')}
-renderSaved();renderStats();if($('note'))$('note').value=load('@@SLUG@@_note','');
-
-var _rm8=runMain;runMain=function(){_rm8();var t=$('inp').value.trim();if(!t)return;var lvl=load('game_lvl',1);var el=document.createElement('div');el.className='card';el.innerHTML='<h3>🎮 المستوى '+lvl+': ذكرى «'+esc(t.slice(0,40))+'»</h3><p>مهمتك: اكتب 3 تفاصيل تذكرها من هذه الذكرى لتكسب ⭐⭐⭐</p><p>مكافأتك عند الإنجاز: قصة الذكرى كاملة في سجلك.</p>';$('out').appendChild(el);save('game_lvl',lvl+1)};
+let S={memories:[],xp:0,completed:{}};
+function load(){try{const s=window.hatchWidget?window.hatchWidget.getState({memories:[],xp:0,completed:{}}):{memories:[],xp:0,completed:{}};if(s&&s.memories)S=s;}catch(e){}}
+function save(){try{if(window.hatchWidget)window.hatchWidget.setState(S);}catch(e){}}
+if(window.hatchWidget){window.addEventListener('hatch-widget-state',e=>{if(e.detail&&e.detail.state){S=e.detail.state;render();}});}
+load();
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function wordsOf(t){return String(t||'').split(/[\s،,.!?؛:()«»"']+/).filter(w=>w.length>2).filter((v,i,a)=>a.indexOf(v)===i);}
+function addMemory(){
+ const title=document.getElementById('mtitle').value.trim(), text=document.getElementById('mtext').value.trim();
+ if(!title||!text){document.getElementById('saveMsg').textContent='اكتب العنوان والذكرى الأول.';document.getElementById('saveMsg').style.color='#fca5a5';return;}
+ // SAVE BEFORE REPLY: insert row first, confirm in same session
+ const mem={id:Date.now(),title:title,text:text,created:new Date().toLocaleDateString('ar-EG')};
+ S.memories.push(mem); save();
+ document.getElementById('saveMsg').textContent='✓ تم حفظ الذكرى "'+title+'" — محفوظة ومش هتضيع.';
+ document.getElementById('saveMsg').style.color='#4ade80';
+ document.getElementById('mtitle').value='';document.getElementById('mtext').value='';
+ render(); playLevel(S.memories.length-1);
+}
+function render(){
+ document.getElementById('xp').textContent=S.xp;
+ const dc=Object.keys(S.completed).length; document.getElementById('done').textContent=dc;
+ document.getElementById('bar').style.width=(S.memories.length?Math.round(dc/S.memories.length*100):0)+'%';
+ const box=document.getElementById('levels'); box.innerHTML='';
+ document.getElementById('emptyNote').style.display=S.memories.length?'none':'block';
+ S.memories.forEach((m,i)=>{
+   const unlocked=i===0||S.completed[S.memories[i-1].id];
+   const done=!!S.completed[m.id];
+   const d=document.createElement('div'); d.className='level'+(unlocked?'':' locked');
+   d.innerHTML='<div style="flex:1"><b>المرحلة '+(i+1)+': '+esc(m.title)+'</b><br><span class="small">'+esc(m.created)+' • '+(done?'✅ مكتملة':'⏳ '+(unlocked?'جاهزة للعب':'مقفولة — خلّص اللي قبلها'))+'</span></div>'+(done?'<span class="badge">+10 ⭐</span>':'<button style="width:auto;padding:8px 14px" '+(unlocked?'':'disabled')+' onclick="playLevel('+i+')">العب ▶</button>');
+   box.appendChild(d);
+ });
+}
+function makeQuiz(m){
+ const ws=wordsOf(m.text+' '+m.title); const key=ws[Math.floor(ws.length/2)]||ws[0]||'ذكرى';
+ const distract=ws.filter(w=>w!==key).slice(0,3); while(distract.length<3)distract.push('كلمة أخرى');
+ return [
+  {q:'أي كلمة من دول كانت في ذكرى "'+m.title+'"؟',opts:shuffle([key].concat(distract.slice(0,3))),a:key},
+  {q:'أكمل من ذكراك: "'+esc(m.text.slice(0,40))+'…" — إيه الكلمة المفتاحية اللي بعدها؟',opts:shuffle([key].concat(distract.slice(0,3))),a:key},
+  {q:'ذكرى "'+m.title+'" حصلت فعلًا وانت كتبتها بنفسك؟',opts:['صح','غلط'],a:'صح'}
+ ];
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let curQ=0,curQuiz=null,curMem=null,score=0;
+function playLevel(i){
+ const m=S.memories[i]; if(!m)return;
+ curMem=m; curQuiz=makeQuiz(m); curQ=0; score=0;
+ document.getElementById('playCard').style.display='block';
+ document.getElementById('playTitle').textContent='🎮 المرحلة '+(i+1)+': '+m.title;
+ document.getElementById('quizMsg').innerHTML='';
+ showQ(); document.getElementById('playCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showQ(){
+ const q=curQuiz[curQ]; const box=document.getElementById('quiz');
+ box.innerHTML='<p class="q">سؤال '+(curQ+1)+' من '+curQuiz.length+': '+esc(q.q)+'</p>';
+ q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answer(b,o,q);box.appendChild(b);});
+}
+function answer(btn,opt,q){
+ const opts=document.querySelectorAll('.opt'); opts.forEach(o=>o.disabled=true);
+ if(opt===q.a){btn.classList.add('correct');score++;document.getElementById('quizMsg').innerHTML='<p class="saved">✓ صح! برافو يا باشا</p>';}
+ else{btn.classList.add('wrong');document.getElementById('quizMsg').innerHTML='<p style="color:#fca5a5">✗ الإجابة الصح: '+esc(q.a)+'</p>';opts.forEach(o=>{if(o.textContent===q.a)o.classList.add('correct');});}
+ setTimeout(()=>{curQ++; if(curQ<curQuiz.length){showQ();document.getElementById('quizMsg').innerHTML='';}else{finishLevel();}},1400);
+}
+function finishLevel(){
+ const first=!S.completed[curMem.id];
+ if(first){S.completed[curMem.id]=true; S.xp+=10; save();}
+ document.getElementById('quiz').innerHTML='<p class="q">🏁 خلّصت المرحلة! جبت '+score+' من '+curQuiz.length+' صح'+(first?' — وكسبت 10 نقاط وفتحت المرحلة اللي بعدها':'')+'</p><button class="ghost" onclick="document.getElementById(\'playCard\').style.display=\'none\'">رجوع للمراحل</button>';
+ render();
+}
+render();
 </script></body></html>

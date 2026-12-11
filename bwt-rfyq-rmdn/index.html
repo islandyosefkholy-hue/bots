@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوت رفيق رمضان</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#0b1220;color:#e8e4d8}
+.hero{background:radial-gradient(500px 180px at 50% -30px,#f59e0b 0%,transparent 60%),linear-gradient(160deg,#1e293b,#0b1220 65%);padding:26px 16px 18px;text-align:center;border-bottom:2px solid #f59e0b}
+.hero .moon{font-size:46px;animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1{margin:6px 0 2px;color:#fcd34d;font-size:24px}
+.sub{color:#b8c4d0;font-size:13px}
+.note{background:#1e293b;border:1px solid #475569;border-radius:10px;margin:12px;padding:10px 12px;font-size:12.5px;line-height:1.8;color:#dbe7f3}
+.wrap{padding:0 12px 20px;max-width:640px;margin:0 auto}
+.card{background:#16213a;border:1px solid #334155;border-radius:12px;padding:14px;margin-top:12px;line-height:1.9}
+label{font-size:13px;color:#cbd5e1;display:block;margin-top:8px}
+select,input[type=time],input[type=date],textarea{width:100%;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:10px;padding:9px;font-size:15px;font-family:inherit}
+textarea{min-height:56px;resize:vertical}
+.btn{background:linear-gradient(135deg,#f59e0b,#b45309);color:#1a1205;border:none;border-radius:10px;padding:11px 22px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn2{background:#1e293b;color:#fcd34d;border:1px solid #f59e0b;border-radius:10px;padding:8px 16px;cursor:pointer;font-size:14px;margin-top:8px}
+.bar{height:14px;background:#0f172a;border-radius:10px;overflow:hidden;border:1px solid #475569}
+.fill{height:100%;background:linear-gradient(90deg,#f59e0b,#fcd34d);width:0%;transition:width .5s}
+.day{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px dashed #334155;font-size:14px}
+.day input{width:18px;height:18px;accent-color:#f59e0b}
+.day .juz{color:#fcd34d;font-weight:700}
+.day.done{color:#94a3b8;text-decoration:line-through}
+.check{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px}
+.check input{width:18px;height:18px;accent-color:#f59e0b}
+.saved{color:#7ddb8a;font-size:13px;margin-top:8px;min-height:18px}
+.rem{font-size:14px}
+.rem b{color:#fcd34d}
+.count{font-size:15px;text-align:center}
+.count b{color:#fcd34d;font-size:20px}
+h2{font-size:17px;color:#fcd34d;margin:4px 0 8px}
+.small{font-size:12px;color:#94a3b8}
+</style></head>
+<body>
+<div class="hero"><div class="moon">🌙</div><h1>بوت رفيق رمضان</h1><div class="sub">ختمتك وعبادتك يوم بيوم — من أول رمضان لحد ليلة العيد</div></div>
+<div class="wrap">
+<div class="note">🕌 <b>رمضان 1447هـ</b> متوقع حوالي <b>19 فبراير 2027</b> — التاريخ يُؤكَّد برؤية الهلال. كل تقدمك محفوظ هنا، ولو قفلت البوت ورجعت هتلاقي كل حاجة زي ما هي. مواعيد السحور والإفطار بتظبطها بنفسك حسب مدينتك.</div>
+<div class="card"><div class="count" id="count"></div></div>
+<div class="card"><h2>⚙️ إعدادات ختمتك</h2>
+<label>كم جزء في اليوم؟</label>
+<select id="jpd">
+<option value="1">جزء واحد — ختمة في 30 يوم</option>
+<option value="2">جزآن — ختمة في 15 يوم</option>
+<option value="3">3 أجزاء — ختمة في 10 أيام</option>
+<option value="5">5 أجزاء — ختمة في 6 أيام</option>
+<option value="10">10 أجزاء — ختمة في 3 أيام</option>
+<option value="30">30 جزءًا — ختمة في يوم واحد</option>
+</select>
+<label>أول يوم رمضان (تقريبي)</label>
+<input type="date" id="start" value="2027-02-19">
+<label>⏰ تذكير السحور</label><input type="time" id="suhoor" value="04:30">
+<label>⏰ تذكير الإفطار</label><input type="time" id="iftar" value="17:45">
+<label>⏰ تذكير التراويح</label><input type="time" id="tarawih" value="19:30">
+<button class="btn" id="saveSet">💾 احفظ إعداداتي</button>
+<div class="saved" id="savedSet"></div>
+<div class="rem" id="rem"></div>
+<div class="small">التنبيهات محفوظة كمواعيد في خطتك؛ البوت لا يرسل إشعارات صوتية من نفسه — راجع مواعيدك هنا كل يوم.</div>
+</div>
+<div class="card"><h2>📖 خطة الختمة اليومية</h2>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div id="prog" style="font-size:13px;margin:6px 0"></div>
+<div id="plan"></div>
+<button class="btn2" id="reset">↺ إعادة الخطة من الأول</button>
+</div>
+<div class="card"><h2>✅ وردك اليومي</h2><div id="wird"></div></div>
+<div class="card"><h2>🤲 دعاء اليوم / ملاحظة</h2>
+<textarea id="note" placeholder="اكتب دعاءك أو ملاحظة اليوم… بتتحفظ قبل أي حاجة"></textarea>
+<button class="btn" id="saveNote">💾 احفظ دعائي</button>
+<div class="saved" id="savedNote"></div>
+<div id="notes"></div>
+</div>
+</div>
+<script>
+var WIRD=["صلاة الفجر","أذكار الصباح","ورد القرآن اليوم","صلاة التراويح","قيام الليل (ركعتان على الأقل)","صدقة اليوم","دعاء قبل الإفطار","أذكار المساء"];
+var state={jpd:1,start:"2027-02-19",suhoor:"04:30",iftar:"17:45",tarawih:"19:30",done:{},wird:{},notes:[]};
+function save(){try{window.hatchWidget.setState(state)}catch(e){}}
+function load(){try{var s=window.hatchWidget.getState(state);if(s)state=Object.assign(state,s)}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function planDays(){var n=30/Math.max(1,+state.jpd);return Math.ceil(n)}
+function juzRange(d){var per=+state.jpd;var a=d*per+1;var b=Math.min(30,(d+1)*per);return a===b?("الجزء "+a):("الأجزاء "+a+" – "+b)}
+function fmtDate(ds,add){var d=new Date(ds+"T12:00:00");d.setDate(d.getDate()+add);return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}
+function render(){
+document.getElementById('jpd').value=String(state.jpd);
+document.getElementById('start').value=state.start;
+document.getElementById('suhoor').value=state.suhoor;
+document.getElementById('iftar').value=state.iftar;
+document.getElementById('tarawih').value=state.tarawih;
+var days=planDays();
+var today=new Date();var sd=new Date(state.start+"T12:00:00");
+var diff=Math.floor((today-sd)/86400000);
+var cd=document.getElementById('count');
+if(diff<0)cd.innerHTML='باقي على رمضان <b>'+(-diff)+'</b> يوم 🌙';
+else if(diff<30)cd.innerHTML='اليوم <b>'+(diff+1)+'</b> من رمضان 🌙 — شد حيلك يا باشا';
+else cd.innerHTML='رمضان خلص، تقبّل الله منا ومنك 🤲 — جهّز ختمتك للسنة الجاية';
+document.getElementById('rem').innerHTML='⏰ سحورك: <b>'+esc(state.suhoor)+'</b> &nbsp;|&nbsp; إفطارك: <b>'+esc(state.iftar)+'</b> &nbsp;|&nbsp; تراويحك: <b>'+esc(state.tarawih)+'</b>';
+var doneCount=0;var plan=document.getElementById('plan');var html='';
+for(var d=0;d<days;d++){var done=!!state.done[d];if(done)doneCount++;
+html+='<div class="day'+(done?' done':'')+'"><input type="checkbox" data-day="'+d+'"'+(done?' checked':'')+'><span>اليوم '+(d+1)+' — '+fmtDate(state.start,d)+' — </span><span class="juz">'+juzRange(d)+'</span>'+(d===diff?'<b style="color:#fcd34d"> ← اليوم</b>':'')+'</div>'}
+plan.innerHTML=html;
+var pct=Math.round(doneCount/days*100);
+document.getElementById('fill').style.width=pct+'%';
+document.getElementById('prog').textContent='أنجزت '+doneCount+' من '+days+' يوم — '+pct+'% من الختمة ✓';
+plan.querySelectorAll('input[data-day]').forEach(function(cb){cb.onchange=function(){var i=+cb.getAttribute('data-day');if(cb.checked)state.done[i]=true;else delete state.done[i];save();render()}});
+var w=document.getElementById('wird');var wh='';
+WIRD.forEach(function(item,i){var on=!!state.wird[i];wh+='<label class="check"><input type="checkbox" data-w="'+i+'"'+(on?' checked':'')+'> '+item+'</label>'});
+w.innerHTML=wh;
+w.querySelectorAll('input[data-w]').forEach(function(cb){cb.onchange=function(){var i=+cb.getAttribute('data-w');if(cb.checked)state.wird[i]=true;else delete state.wird[i];save()}});
+var ns=document.getElementById('notes');ns.innerHTML=state.notes.slice().reverse().map(function(n){return '<div class="card" style="margin-top:8px"><div class="small">'+esc(n.at)+'</div><div>'+esc(n.text)+'</div></div>'}).join('');
+}
+document.getElementById('saveSet').onclick=function(){
+state.jpd=+document.getElementById('jpd').value;
+state.start=document.getElementById('start').value||state.start;
+state.suhoor=document.getElementById('suhoor').value;
+state.iftar=document.getElementById('iftar').value;
+state.tarawih=document.getElementById('tarawih').value;
+save();document.getElementById('savedSet').textContent='✓ تم حفظ إعداداتك — خطتك اتحدثت';render()};
+document.getElementById('saveNote').onclick=function(){
+var t=document.getElementById('note').value.trim();
+if(!t){document.getElementById('savedNote').textContent='اكتب الدعاء الأول يا باشا 🙂';return}
+var last=state.notes[state.notes.length-1];
+if(last&&last.text===t){document.getElementById('savedNote').textContent='الدعاء ده محفوظ قبل كده.';return}
+try{state.notes.push({text:t,at:new Date().toLocaleString('ar-EG')});save();
+document.getElementById('note').value='';
+document.getElementById('savedNote').textContent='✓ تم حفظ دعائك قبل أي حاجة — مش هيضيع';
+render()}catch(e){document.getElementById('savedNote').textContent='حصل عطل، بس دعائك لسه في الخانة — دوس احفظ تاني'}};
+document.getElementById('reset').onclick=function(){if(confirm('هتمسح علامات أيام الختمة وتبدأ من الأول؟')){state.done={};save();render()}};
+load();render();
+window.addEventListener('hatch-widget-state',function(ev){if(ev.detail&&ev.detail.state){state=Object.assign(state,ev.detail.state);render()}});
+</script></body></html>

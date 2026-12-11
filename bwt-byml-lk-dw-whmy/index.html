@@ -1,125 +1,189 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت بيعمل لك عدو وهمي</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
-header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header a{color:#C9A227;text-decoration:none;font-weight:700}
-header h1{font-size:20px;margin:4px 0;color:#fff}
-header h1 span{color:#C9A227}
-main{max-width:860px;margin:0 auto;padding:18px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
-button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
-button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
-button.green{background:#1e7a34}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.tabs button{background:#e8e0cf;color:#0B2B4A}
-.tabs button.on{background:#0B2B4A;color:#fff}
-.tab{display:none}.tab.on{display:block}
-.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
-.badge{background:#0B2B4A;color:#C9A227;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;display:inline-block;margin:6px 0}
-.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
-.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
-small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.progress{font-weight:700;color:#0B2B4A}
-table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ddd;padding:8px;text-align:right}th{background:#0B2B4A;color:#fff}
-.circle{width:120px;height:120px;border-radius:50%;background:#C9A227;margin:10px auto;display:flex;align-items:center;justify-content:center;color:#0B2B4A;font-weight:700;transition:transform 1s}
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوت بيعمل لك عدو وهمي</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0d0d14,#1d1030 45%,#2b0a1e);color:#f5eefc;min-height:100vh;padding:16px}
+.hero{text-align:center;padding:18px 10px 8px}
+.rival{font-size:60px;display:inline-block;animation:taunt 2.2s ease-in-out infinite;filter:drop-shadow(0 0 16px #ff4d6d)}
+@keyframes taunt{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+h1{font-size:25px;margin:8px 0 4px;color:#ffd166}
+.sub{color:#c9a8e0;font-size:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:#d9b8f0;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:64px;resize:vertical}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#ff4d6d,#7b2ff7);color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+button.secondary{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+button:disabled{opacity:.55;cursor:wait}
+.scoreboard{display:flex;gap:10px;margin:10px 0}
+.score{flex:1;text-align:center;background:rgba(0,0,0,.35);border-radius:12px;padding:12px 6px;border:1px solid rgba(255,255,255,.12)}
+.score b{font-size:28px;display:block}
+.score span{font-size:12px;color:#c9a8e0}
+.you b{color:#7dffb0}.rival-score b{color:#ff6b8a}
+.bar{height:10px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7dffb0,#ffd166);transition:width .5s}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.msg{padding:11px 13px;border-radius:14px;line-height:1.8;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.user{background:linear-gradient(90deg,#7b2ff7,#4a1d96);align-self:flex-start;max-width:92%;border-bottom-right-radius:4px}
+.msg.bot{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);align-self:flex-end;max-width:92%;border-bottom-left-radius:4px}
+.saved{font-size:11px;color:#9dffc4;margin-top:4px}
+.retry{background:rgba(255,255,255,.12);border:1px solid #ffb703;color:#ffd166;width:auto;padding:6px 14px;font-size:13px;margin-top:6px}
+.challenge{font-size:16px;line-height:1.9;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.4);border-radius:12px;padding:14px;margin:10px 0}
+.challenge b{color:#ffd166}
+.empty{color:#9d7fb5;text-align:center;padding:14px;font-size:14px}
+.note{font-size:12px;color:#c9a8e0;line-height:1.7}
+.tag{display:inline-block;background:rgba(125,255,176,.15);border:1px solid rgba(125,255,176,.4);color:#7dffb0;border-radius:20px;padding:3px 12px;font-size:12px;margin:2px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="rival">😈</div>
+  <h1>بوت بيعمل لك عدو وهمي</h1>
+  <p class="sub">خصمك الذكي بيتحداك كل يوم.. تكسبه ولا يعدّي عليك؟</p>
+</div>
 
+<div class="card">
+  <div class="scoreboard">
+    <div class="score you"><b id="youScore">0</b><span>نقطك يا باشا</span></div>
+    <div class="score rival-score"><b id="rivalScore">0</b><span>نقط الخصم</span></div>
+    <div class="score"><b id="level">1</b><span>المستوى</span></div>
+  </div>
+  <div class="bar"><i id="winBar" style="width:50%"></i></div>
+  <p class="note" id="levelNote">مستوى الخصم بيتغير حسب فوزك: تكسب كتير يصعّبها عليك، تخسر يخفّفها شوية — عشان التحدي يفضل عادل.</p>
+</div>
 
-/* rich dark theme — batch 6 */
-body{background-color:#0B1220;background-image:radial-gradient(900px 480px at 85% -10%,rgba(201,162,39,.16),transparent 60%),radial-gradient(800px 480px at 8% 0%,rgba(56,189,248,.12),transparent 60%);color:#e8eef7}
-header{background:linear-gradient(135deg,#0B2B4A,#12233d);border-bottom:1px solid rgba(201,162,39,.35);box-shadow:0 4px 24px rgba(0,0,0,.4)}
-header h1{color:#fff}
-main{max-width:860px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--acc,#C9A227);box-shadow:0 10px 30px rgba(0,0,0,.45);border-radius:16px;animation:cardIn .55s ease both}
-h2{color:#f3d27a}h3{color:var(--acc,#C9A227)}
-input,select,textarea{background:#101c33;color:#e8eef7;border:1px solid rgba(255,255,255,.18);border-radius:10px}
-input::placeholder,textarea::placeholder{color:#8ea3c0}
-button{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;font-weight:700;box-shadow:0 4px 16px rgba(201,162,39,.35);transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,162,39,.5)}
-button.ghost{background:transparent;color:#f3d27a;border:1px solid var(--acc,#C9A227);box-shadow:none}
-button.green{background:linear-gradient(135deg,#2ea44f,#1e7a34);color:#fff}
-.tabs button{background:#16233d;color:#cfe0f5}
-.tabs button.on{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220}
-.note{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.4);color:#f3e2a0}
-.badge{background:#12233d;color:#f3d27a;border:1px solid rgba(201,162,39,.5)}
-.item{background:#101c33;border:1px solid rgba(255,255,255,.1)}
-.bar{background:#1a2947}.bar i{background:linear-gradient(90deg,#C9A227,#f3d27a)}
-small{color:#9db1cf}
-.progress{color:#f3d27a}
-table td,table th{border:1px solid rgba(255,255,255,.14)}th{background:#12233d;color:#f3d27a}
-.circle{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;box-shadow:0 0 24px rgba(201,162,39,.5)}
-/* hero scene */
-.hero{position:relative;margin:14px 0 6px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:radial-gradient(420px 200px at 50% 120%,rgba(201,162,39,.28),transparent 70%),linear-gradient(180deg,#101c33,#0B1220);box-shadow:0 12px 34px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;min-height:150px}
-.hero svg{width:100%;max-width:540px;height:150px;display:block}
-.hero .f1{animation:floatY 4s ease-in-out infinite}
-.hero .f2{animation:floatY 5s ease-in-out .8s infinite}
-.hero .p1{animation:pulseO 2.6s ease-in-out infinite}
-.hero .tw{animation:twinkle 2.2s ease-in-out infinite}
-.hero .bl{animation:blinkC 1.1s steps(1) infinite}
-.hero .sp{animation:spinS 14s linear infinite;transform-origin:center;transform-box:fill-box}
-.hero .dash{stroke-dasharray:6 6;animation:dashM 1.6s linear infinite}
-.hero .sway{animation:swayR 3.4s ease-in-out infinite;transform-origin:bottom center;transform-box:fill-box}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes pulseO{0%,100%{opacity:1}50%{opacity:.45}}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-@keyframes blinkC{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes spinS{to{transform:rotate(360deg)}}
-@keyframes dashM{to{stroke-dashoffset:-24}}
-@keyframes swayR{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.hero .f1,.hero .f2,.hero .p1,.hero .tw,.hero .bl,.hero .sp,.hero .dash,.hero .sway,.card{animation:none}}
-</style></head>
-<body><header><h1>بوت بيعمل لك عدو وهمي <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
-<main><div class="hero" style="--acc:#fb7185;--acc2:#f3d27a"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="f1"><path d="M260 30l14 34 36 4-26 26 6 36-30-16-30 16 6-36-26-26 36-4z" fill="#f3d27a"/></g><g class="f2"><path d="M150 70l10 26 28 4-20 20 5 28-23-12-23 12 5-28-20-20 28-4z" fill="#334155" stroke="#94a3b8" stroke-width="2"/></g><g class="f2" style="animation-delay:.5s"><path d="M380 70l10 26 28 4-20 20 5 28-23-12-23 12 5-28-20-20 28-4z" fill="#334155" stroke="#94a3b8" stroke-width="2"/></g><path class="dash" d="M170 120h180" stroke="#fb7185" stroke-width="3"/></svg></div><p>اكتب هدفك، وسيصنع لك منافساً ذكياً يتحداك يومياً في الشغل أو الدراسة ليتطور مستواك أسرع.</p>
-<div class="tabs"><button class="on" onclick="tab(this,'t1')">التنفيذ</button><button onclick="tab(this,'t2')">سجلي المحفوظ <span id="stat"></span></button><button onclick="tab(this,'t3')">أدوات وملاحظات</button></div>
-<div class="tab on" id="t1"><div class="card"><h2>ابدأ هنا</h2>
-<textarea id="inp" rows="4" placeholder="اكتب هدفك: مثال تعلم لغة في 3 أشهر"></textarea>
-<div class="row"><select id="mood"><option>😊 مبسوط</option><option>😐 عادي</option><option>😟 قلقان</option><option>😴 تعبان</option><option>😤 متضايق</option></select></div>
-<button onclick="runMain()">اصنع منافسي</button><button class="ghost" onclick="speak($('inp').value||'اكتب نصاً أولاً')">🔊 اسمع النص</button>
-<div id="out"></div></div><div class="card"><h2>تحدي اليوم من منافسك</h2><button onclick="challenge()">تحدّاني اليوم</button><p id="chalOut"></p></div></div>
-<div class="tab" id="t2"><div class="card"><h2>سجلي المحفوظ</h2>
-<input id="search" placeholder="ابحث في سجلك..." oninput="renderSaved(this.value)">
-<div id="saved"></div>
-<button onclick="copyAll()">نسخ الكل</button><button onclick="downloadTxt()">تنزيل كملف نصي</button><button class="ghost" onclick="if(confirm('مسح السجل؟')){saved=[];save(KEY,saved);renderSaved();renderStats()}">مسح السجل</button></div></div>
-<div class="tab" id="t3"><div class="card"><h2>أدوات سريعة</h2>
-<p>أمثلة جاهزة — اضغط لملئها في خانة التنفيذ:</p>
-<div class="row"><button class="ghost" onclick="fillPreset('أريد تنظيم أسبوعي القادم')">مثال 1</button><button class="ghost" onclick="fillPreset('جهز لي خطة تعلم لغة جديدة')">مثال 2</button><button class="ghost" onclick="fillPreset('خطط لرحلة عائلية قصيرة')">مثال 3</button></div>
-<h3>ملاحظاتي</h3><textarea id="note" rows="3" placeholder="اكتب ملاحظة خاصة بك عن هذا البوت..."></textarea><button onclick="saveNote()">حفظ الملاحظة</button></div></div>
-<div class="note">ملاحظة صريحة: منافس وهمي للتحفيز فقط؛ التحديات مقترحات تنفذها أنت.</div></main>
+<div class="card">
+  <label>اسم خصمك الوهمي (سيبه فاضي وأنا أسميه)</label>
+  <input id="rivalName" type="text" placeholder="مثال: الظل، الوحش، الدكتور شديد...">
+  <label>مجال التحدي</label>
+  <select id="field">
+    <option value="شغل">شغل</option>
+    <option value="دراسة">دراسة / مذاكرة</option>
+    <option value="رياضة">رياضة وصحة</option>
+    <option value="قراءة">قراءة وتعلم</option>
+    <option value="عادات">عادات يومية</option>
+  </select>
+  <label>هدفك الأهم دلوقتي</label>
+  <input id="goal" type="text" placeholder="مثال: أخلص الماجستير، أتعلم إنجليزي...">
+  <button id="genBtn" onclick="newChallenge()">اطلب تحدي النهاردة</button>
+  <div id="challengeBox"></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-bottom:6px">🏆 بلّغ النتيجة</h3>
+  <p class="note">خلصت التحدي؟ قولي النتيجة بصراحة — الخصم بيسمع وبيحسب.</p>
+  <button onclick="reportResult(true)">✅ كسبت التحدي</button>
+  <button class="secondary" onclick="reportResult(false)">❌ الخصم كسبني النهاردة</button>
+</div>
+
+<div class="card">
+  <h3 style="margin-bottom:8px">💬 كلامك مع الخصم</h3>
+  <p class="note">اكتبله رسالة — هيرد عليك بتحدي أو بتريقة خفيفة. كلامك بيتحفظ قبل الرد.</p>
+  <textarea id="msgInput" placeholder="مثال: أنا جاهزلك النهاردة، هات أصعب تحدي عندك..."></textarea>
+  <button id="sendBtn" onclick="sendMsg()">ابعت للخصم</button>
+  <div id="savedNote"></div>
+  <div class="chat" id="chat"><div class="empty">الخصم مستنيك.. ابعتله أول رسالة.</div></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-bottom:8px">📜 سجل المنافسة</h3>
+  <div id="history"><div class="empty">لسه مفيش جولات — أول تحدي هيتكتب هنا.</div></div>
+</div>
+
 <script>
-
-function $(id){return document.getElementById(id)}
-function tab(el,name){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});$(name).classList.add('on');el.classList.add('on')}
-function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alert('النطق غير متاح في هذا المتصفح')}}
-var KEY='@@SLUG@@_res';var saved=load(KEY,[]);
-var FEEL={'قلق':['قلق','خايف','متوتر','خوف'],'فرح':['فرح','مبسوط','سعيد','مبتهج'],'غضب':['غضب','زعلان','معصب','غاضب'],'تعب':['تعبان','مرهق','نعسان','مجهد'],'حماس':['متحمس','مستعد','مشتاق']};
-function detectFeel(t){var out=[];for(var f in FEEL){for(var i=0;i<FEEL[f].length;i++){if(t.indexOf(FEEL[f][i])>=0){out.push(f);break}}}return out.length?out.join('، '):'محايدة / غير واضحة من النص'}
-function sentences(t){return t.split(/[.!؟?\n]+/).map(function(s){return s.trim()}).filter(Boolean)}
-function runMain(){var t=$('inp').value.trim();if(!t){alert('اكتب أولاً');return}
- var kind='@@KIND@@';var html='';
- if(kind==='analysis'){var ss=sentences(t);var qs=ss.filter(function(s){return s.indexOf('؟')>=0||s.indexOf('?')>=0});
-  html='<h3>التحليل</h3><p><b>المشاعر الظاهرة:</b> '+detectFeel(t)+'</p><p><b>عدد الكلمات:</b> '+t.split(/\s+/).length+' — <b>عدد الجمل:</b> '+ss.length+'</p><h3>أهم النقاط</h3><ul>'+ss.slice(0,3).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><h3>أسئلة تحتاج إجابة</h3><p>'+(qs.length?qs.map(esc).join('<br>'):'لا أسئلة مباشرة في النص — اسأل نفسك: ما الذي أريده فعلاً؟ وما أصعب جزء؟')+'</p><h3>خطوات مقترحة</h3><ol><li>حدد هدفك في جملة واحدة</li><li>قسّم الموضوع لأصغر جزء ممكن</li><li>ابدأ بأصغر جزء اليوم</li><li>راجع النتيجة مساءً وعدّل الخطة</li></ol>'}
- else if(kind==='plan'){var ss=sentences(t);var steps=ss.length>1?ss:['فهم الهدف','تجهيز الأدوات','التنفيذ خطوة بخطوة','المراجعة','اللمسات الأخيرة'];
-  html='<h3>الخطة</h3><ol>'+steps.slice(0,7).map(function(s,i){return '<li><label><input type="checkbox" onchange="updProg()"> '+esc(s)+' <small>(~'+(10+i*5)+' دقيقة)</small></label></li>'}).join('')+'</ol><div class="bar"><i id="pbar" style="width:0%"></i></div><p class="progress" id="ptext">أنجزت 0%</p>'}
- else if(kind==='diary'){var mood=$('mood')?$('mood').value:'—';html='<h3>تم الحفظ في سجلك</h3><p><b>الحالة:</b> '+esc(mood)+'</p><p>'+esc(t)+'</p><p><small>'+new Date().toLocaleString('ar-EG')+'</small></p>'}
- else{html='<h3>خطة الوكيل</h3><ol><li>✅ التحقق من الهوية قبل أي إجراء خطير</li><li>تأكيد المطلوب منك أنت: '+esc(t)+'</li><li>تنفيذ الخطوة الأولى فقط، ثم انتظار تأكيدك</li><li>تسجيل كل خطوة في السجل</li></ol><label><input type="checkbox" id="appr"> أوافق على تنفيذ الخطوة الأولى فقط</label><p><small>بدون موافقتك لن ينفذ الوكيل أي خطوة.</small></p>'}
- $('out').innerHTML='<div class="card">'+html+'</div>';
- saved.unshift({d:new Date().toLocaleString('ar-EG'),t:t});save(KEY,saved);renderSaved();renderStats()}
-function updProg(){var c=document.querySelectorAll('#out input[type=checkbox]');var d=0;c.forEach(function(x){if(x.checked)d++});var p=c.length?Math.round(d/c.length*100):0;var b=$('pbar');if(b)b.style.width=p+'%';var x=$('ptext');if(x)x.textContent='أنجزت '+p+'%'}
-function renderSaved(f){f=(f||'').trim();var list=saved.filter(function(e){return !f||e.t.indexOf(f)>=0});
- $('saved').innerHTML=list.map(function(e,i){return '<div class="item"><small>'+esc(e.d)+'</small><br>'+esc(e.t.slice(0,200))+' <button class="ghost" onclick="saved.splice('+saved.indexOf(e)+',1);save(KEY,saved);renderSaved();renderStats()">حذف</button></div>'}).join('')||'لا شيء محفوظ بعد.'}
-function renderStats(){$('stat').textContent='المحفوظ: '+saved.length+' عنصر'}
-function copyAll(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');if(!txt){alert('لا شيء لنسخه');return}navigator.clipboard&&navigator.clipboard.writeText(txt);alert('تم النسخ')}
-function downloadTxt(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='@@SLUG@@.txt';a.click()}
-function fillPreset(t){$('inp').value=t;tab(document.querySelector('.tabs button'),'t1')}
-function saveNote(){save('@@SLUG@@_note',$('note').value);alert('تم حفظ ملاحظتك')}
-renderSaved();renderStats();if($('note'))$('note').value=load('@@SLUG@@_note','');
-
-var chals=['أنجز مهمة كنت تؤجلها منذ أسبوع — قبل الظهر.','اقرأ 10 صفحات من كتاب واكتب أهم فكرة فيها.','تحدث بالإنجليزية 5 دقائق اليوم.','امشِ 30 دقيقة بدون هاتف.','تعلم شيئاً جديداً واحداً وعلّمه لشخص آخر.'];function challenge(){$('chalOut').textContent='😈 منافسك يقول: '+chals[Math.floor(Math.random()*chals.length)]+' — هل تقبل التحدي؟'}
-</script></body></html>
+var state={you:0,rival:0,level:1,name:'',sessions:[],rounds:[],streak:0};
+var NAMES=['الظل','الوحش','الدكتور شديد','المنافس الخفي','الذئب','العقرب'];
+var TAUNTS=['هه.. فاكر نفسك هتكسبني؟ أنا لسه سخن بس.','شكلك بطيء النهاردة يا باشا.','أنا مش عدوك.. أنا مرايتك اللي بتورّيك قوتك الحقيقية.','جرب تاني، أنا مستنيك بكره.'];
+var CHALLENGES={
+ 'شغل':['خلّص أصعب مهمة عندك قبل الساعة 12 الظهر من غير ما تفتح سوشيال.','رتّب أولويات بكرة في 15 دقيقة واكتبها.','اشتغل 50 دقيقة متواصلة من غير موبايل.','ابعت الإيميل اللي مأجّله بقالك أسبوع.'],
+ 'دراسة':['ذاكر 45 دقيقة ولخّص اللي ذاكرته في 5 سطور.','حل 10 أسئلة من غير ما ترجع للكتاب.','اشرح درس النهاردة لنفسك بصوت عالي في 3 دقايق.','راجع ملخصات الأسبوع كله في ساعة.'],
+ 'رياضة':['امشِ 30 دقيقة النهاردة من غير توقف.','اعمل 20 ضغطة و20 سكوات على 3 مجموعات.','اشرب 2 لتر ميه وخلّص يومك من غير سكر.'],
+ 'قراءة':['اقرأ 20 صفحة ولخّص فكرة واحدة منها.','اتعلم 5 كلمات جديدة واستخدمهم في جمل.','اسمع حلقة بودكاست تعليمية كاملة واكتب 3 نقاط منها.'],
+ 'عادات':['اصحى بدري ساعة عن معادك واعمل روتين صباحي.','نام قبل 12 الليلة من غير موبايل آخر ساعة.','اعمل حاجة واحدة كنت مأجلها بقالك أكتر من أسبوع.']
+};
+function load(){try{if(window.hatchWidget){var s=window.hatchWidget.getState(state);if(s&&s.sessions!==undefined)state=s;}}catch(e){}}
+function save(){try{if(window.hatchWidget)window.hatchWidget.setState(state);}catch(e){}}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function rivalName(){return state.name||'الظل';}
+function render(){
+  document.getElementById('youScore').textContent=state.you;
+  document.getElementById('rivalScore').textContent=state.rival;
+  document.getElementById('level').textContent=state.level;
+  var total=state.you+state.rival;
+  document.getElementById('winBar').style.width=(total?Math.round(state.you/total*100):50)+'%';
+  document.getElementById('levelNote').textContent='مستوى الخصم: '+state.level+' — '+(state.streak>=3?'سلسلة فوز '+state.streak+'! الخصم بيصعّب التحديات عليك.':state.streak<=-2?'الخصم خفّف الصعوبة شوية عشان ترجع تكسب.':'التحدي عادل دلوقتي — اكسب وارفع المستوى.');
+  var chat=document.getElementById('chat');
+  if(!state.sessions.length){chat.innerHTML='<div class="empty">الخصم مستنيك.. ابعتله أول رسالة.</div>';}
+  else{chat.innerHTML=state.sessions.map(function(s){
+    var h='<div class="msg user">'+esc(s.text)+'</div><div class="saved">✓ اتحفظت '+esc(s.time)+'</div>';
+    if(s.reply){h+='<div class="msg bot">'+esc(s.reply)+'</div>';}
+    else if(s.failed){h+='<div class="msg bot">الخصم سكت فجأة — بس كلامك محفوظ. جرّب تاني.</div><button class="retry" onclick="retryReply('+s.id+')">إعادة المحاولة</button>';}
+    else{h+='<div class="msg bot">... الخصم بيرد ...</div>';}
+    return h;
+  }).join('');}
+  var hist=document.getElementById('history');
+  if(!state.rounds.length){hist.innerHTML='<div class="empty">لسه مفيش جولات — أول تحدي هيتكتب هنا.</div>';}
+  else{hist.innerHTML=state.rounds.slice(-8).reverse().map(function(r){
+    return '<div>'+(r.won?'✅ كسبت':'❌ خسرت')+' — '+esc(r.text)+' <span class="tag">مستوى '+r.level+'</span> — '+esc(r.time)+'</div>';
+  }).join('');}
+}
+function pickChallenge(field){
+  var list=CHALLENGES[field]||CHALLENGES['شغل'];
+  var idx=(state.rounds.length+state.level)%list.length;
+  var diff=state.level<=2?'سهل نسبيًا':state.level<=4?'متوسط':'صعب — للمحترفين';
+  return {text:list[idx],diff:diff};
+}
+function newChallenge(){
+  var name=document.getElementById('rivalName').value.trim();
+  if(name)state.name=name;
+  var field=document.getElementById('field').value;
+  var goal=document.getElementById('goal').value.trim();
+  var c=pickChallenge(field);
+  document.getElementById('challengeBox').innerHTML='<div class="challenge">⚔️ <b>تحدي '+esc(field)+' — مستوى '+state.level+' ('+c.diff+')</b><br>'+esc(c.text)+'<br><span style="font-size:13px;color:#c9a8e0">من '+esc(rivalName())+(goal?' — وده بيقرّبك من هدفك: '+esc(goal):'')+'</span></div>';
+  state.rounds.push({text:c.text,level:state.level,won:null,pending:true,time:new Date().toLocaleString('ar-EG')});
+  save();render();
+}
+function reportResult(won){
+  var pending=null;
+  for(var i=state.rounds.length-1;i>=0;i--){if(state.rounds[i].pending){pending=state.rounds[i];break;}}
+  if(!pending){alert('اطلب تحدي النهاردة الأول يا باشا.');return;}
+  pending.pending=false;pending.won=won;
+  if(won){state.you+=10;state.streak=(state.streak>0?state.streak:0)+1;if(state.streak>=3&&state.level<6)state.level++;alert('🔥 كسبت! +10 نقط. '+rivalName()+' بيقول: '+(state.streak>=3?'إنت خطير.. هصعّبها عليك بكره.':'مبروك الجولة دي.. بس الحرب لسه طويلة.'));}
+  else{state.rival+=10;state.streak=(state.streak<0?state.streak:0)-1;if(state.streak<=-2&&state.level>1)state.level--;alert(rivalName()+' كسب الجولة دي 😈 +10 ليه. متزعلش — الخصم بيخفّف الصعوبة عشان ترجع تكسب.');}
+  save();render();
+}
+function replyFor(text){
+  var t=text.toLowerCase();
+  if(t.indexOf('جاهز')>-1||t.indexOf('هات')>-1||t.indexOf('تحدي')>-1)return rivalName()+' بيقول: جاهز؟ طيب.. اطلب تحدي النهاردة من فوق ووريني نفسك. أنا مش هرحمك بس هخليك أقوى.';
+  if(t.indexOf('تعب')>-1||t.indexOf('زهق')>-1||t.indexOf('مش قادر')>-1)return 'اسمع يا باشا.. التعب ده هو التدريب نفسه. خد راحة 10 دقايق وبعدين اعمل نص التحدي بس — النص أحسن من صفر.';
+  if(t.indexOf('كسبت')>-1||t.indexOf('خلصت')>-1)return 'أيوه كده! بلّغ النتيجة من زرار «كسبت التحدي» عشان تتسجل في سجل المنافسة.';
+  return TAUNTS[(state.sessions.length)%TAUNTS.length]+' — مستواك '+state.level+'، ونقطك '+state.you+' مقابل '+state.rival+' ليا. اطلب تحدي وخلّينا نشوف.';
+}
+function sendMsg(){
+  var input=document.getElementById('msgInput');
+  var text=input.value.trim();
+  if(!text){alert('اكتب رسالة للخصم الأول.');return;}
+  var entry={id:Date.now(),text:text,time:new Date().toLocaleString('ar-EG'),reply:null,failed:false};
+  state.sessions.push(entry);save();render();
+  document.getElementById('savedNote').innerHTML='<div class="saved">✓ رسالتك اتحفظت قبل ما الخصم يرد.</div>';
+  document.getElementById('sendBtn').disabled=true;input.value='';
+  setTimeout(function(){
+    try{entry.reply=replyFor(text);save();render();}
+    catch(e){entry.failed=true;save();render();}
+    document.getElementById('sendBtn').disabled=false;
+  },800);
+}
+function retryReply(id){
+  var entry=null;state.sessions.forEach(function(s){if(s.id===id)entry=s;});
+  if(!entry)return;entry.failed=false;save();render();
+  setTimeout(function(){try{entry.reply=replyFor(entry.text);save();render();}catch(e){entry.failed=true;save();render();}},600);
+}
+if(window.hatchWidget){window.addEventListener('hatch-widget-state',function(e){if(e.detail&&e.detail.state)state=e.detail.state;render();});}
+load();render();
+</script>
+</body>
+</html>

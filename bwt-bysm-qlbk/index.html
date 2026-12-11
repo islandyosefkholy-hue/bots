@@ -1,125 +1,165 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت بيسمع قلبك</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
-header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header a{color:#C9A227;text-decoration:none;font-weight:700}
-header h1{font-size:20px;margin:4px 0;color:#fff}
-header h1 span{color:#C9A227}
-main{max-width:860px;margin:0 auto;padding:18px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
-button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
-button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
-button.green{background:#1e7a34}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.tabs button{background:#e8e0cf;color:#0B2B4A}
-.tabs button.on{background:#0B2B4A;color:#fff}
-.tab{display:none}.tab.on{display:block}
-.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
-.badge{background:#0B2B4A;color:#C9A227;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;display:inline-block;margin:6px 0}
-.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
-.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
-small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.progress{font-weight:700;color:#0B2B4A}
-table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ddd;padding:8px;text-align:right}th{background:#0B2B4A;color:#fff}
-.circle{width:120px;height:120px;border-radius:50%;background:#C9A227;margin:10px auto;display:flex;align-items:center;justify-content:center;color:#0B2B4A;font-weight:700;transition:transform 1s}
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوت بيسمع قلبك</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#12041f,#2a0a3d 45%,#12041f);color:#f5eefc;min-height:100vh;padding:16px}
+.hero{text-align:center;padding:18px 10px 8px}
+.heart{font-size:64px;animation:beat 1.1s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 0 18px #ff2e63)}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.25)}24%{transform:scale(1)}36%{transform:scale(1.18)}48%{transform:scale(1)}}
+h1{font-size:26px;margin:8px 0 4px;color:#ffd6e7}
+.sub{color:#c9a8e0;font-size:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;margin:14px 0;backdrop-filter:blur(6px)}
+label{display:block;font-size:13px;color:#d9b8f0;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#ff2e63,#ff7a59);color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+button.secondary{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+button:disabled{opacity:.55;cursor:wait}
+.note{font-size:12px;color:#e8b4d0;background:rgba(255,46,99,.12);border:1px solid rgba(255,46,99,.35);border-radius:10px;padding:10px;margin-top:12px;line-height:1.7}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.msg{padding:11px 13px;border-radius:14px;line-height:1.8;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.user{background:linear-gradient(90deg,#ff2e63,#c9184a);align-self:flex-start;max-width:92%;border-bottom-right-radius:4px}
+.msg.bot{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);align-self:flex-end;max-width:92%;border-bottom-left-radius:4px}
+.saved{font-size:11px;color:#9dffc4;margin-top:4px}
+.retry{background:rgba(255,255,255,.12);border:1px solid #ffb703;color:#ffd166;width:auto;padding:6px 14px;font-size:13px;margin-top:6px}
+.gauge{display:flex;justify-content:space-around;text-align:center;margin:8px 0}
+.gauge b{font-size:26px;color:#ff8fb1;display:block}
+.gauge span{font-size:12px;color:#c9a8e0}
+.breath-wrap{text-align:center;padding:10px}
+.breath-circle{width:130px;height:130px;margin:12px auto;border-radius:50%;background:radial-gradient(circle,#ff2e63,#7b2ff7);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:17px;transition:transform 4s ease-in-out;box-shadow:0 0 40px rgba(255,46,99,.5)}
+.breath-circle.in{transform:scale(1.35)}
+.breath-circle.out{transform:scale(.8)}
+.hist{font-size:13px;line-height:1.9;color:#d9c2ec}
+.hist b{color:#ff8fb1}
+.empty{color:#9d7fb5;text-align:center;padding:14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="heart">♥</div>
+  <h1>بوت بيسمع قلبك</h1>
+  <p class="sub">اسمع نبضك قبل أي موقف صعب.. واهدى قبل ما تدخل</p>
+</div>
 
+<div class="card">
+  <div class="note">⚠️ تنبيه صادق: البوت ده <b>مش تشخيص طبي</b> ومش جهاز قياس حقيقي — مفيش حساس نبض هنا. التحليل مبني على اللي <b>إنت بتكتبه وب تدخّله بنفسك</b> (نبضك لو قسته، وإحساسك)، وبساعدك تهدى قبل المواقف الصعبة. لو حاسس بألم في الصدر أو أعراض خطيرة، روح لدكتور فورًا. قراءة Apple Health / Health Connect ممكن تتضاف لما يتوصل الحساب — دلوقتي الإدخال يدوي.</div>
+  <label>نبضك دلوقتي (عدد ضربات القلب في الدقيقة — لو قسته، لو مش قايسه سيبه فاضي)</label>
+  <input id="pulse" type="number" min="40" max="200" placeholder="مثال: 92">
+  <label>إيه الموقف الصعب اللي داخل عليه؟</label>
+  <input id="situation" type="text" placeholder="مثال: مقابلة شغل بكرة، امتحان، مكالمة مهمة...">
+  <label>اوصف إحساسك دلوقتي بكلامك</label>
+  <textarea id="feeling" placeholder="مثال: قلبي بيدق بسرعة ومش عارف أنام من القلق..."></textarea>
+  <button id="sendBtn" onclick="sendMsg()">اسمع قلبي وحلّل</button>
+  <div id="savedNote"></div>
+</div>
 
-/* rich dark theme — batch 6 */
-body{background-color:#0B1220;background-image:radial-gradient(900px 480px at 85% -10%,rgba(201,162,39,.16),transparent 60%),radial-gradient(800px 480px at 8% 0%,rgba(56,189,248,.12),transparent 60%);color:#e8eef7}
-header{background:linear-gradient(135deg,#0B2B4A,#12233d);border-bottom:1px solid rgba(201,162,39,.35);box-shadow:0 4px 24px rgba(0,0,0,.4)}
-header h1{color:#fff}
-main{max-width:860px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--acc,#C9A227);box-shadow:0 10px 30px rgba(0,0,0,.45);border-radius:16px;animation:cardIn .55s ease both}
-h2{color:#f3d27a}h3{color:var(--acc,#C9A227)}
-input,select,textarea{background:#101c33;color:#e8eef7;border:1px solid rgba(255,255,255,.18);border-radius:10px}
-input::placeholder,textarea::placeholder{color:#8ea3c0}
-button{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;font-weight:700;box-shadow:0 4px 16px rgba(201,162,39,.35);transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,162,39,.5)}
-button.ghost{background:transparent;color:#f3d27a;border:1px solid var(--acc,#C9A227);box-shadow:none}
-button.green{background:linear-gradient(135deg,#2ea44f,#1e7a34);color:#fff}
-.tabs button{background:#16233d;color:#cfe0f5}
-.tabs button.on{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220}
-.note{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.4);color:#f3e2a0}
-.badge{background:#12233d;color:#f3d27a;border:1px solid rgba(201,162,39,.5)}
-.item{background:#101c33;border:1px solid rgba(255,255,255,.1)}
-.bar{background:#1a2947}.bar i{background:linear-gradient(90deg,#C9A227,#f3d27a)}
-small{color:#9db1cf}
-.progress{color:#f3d27a}
-table td,table th{border:1px solid rgba(255,255,255,.14)}th{background:#12233d;color:#f3d27a}
-.circle{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;box-shadow:0 0 24px rgba(201,162,39,.5)}
-/* hero scene */
-.hero{position:relative;margin:14px 0 6px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:radial-gradient(420px 200px at 50% 120%,rgba(201,162,39,.28),transparent 70%),linear-gradient(180deg,#101c33,#0B1220);box-shadow:0 12px 34px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;min-height:150px}
-.hero svg{width:100%;max-width:540px;height:150px;display:block}
-.hero .f1{animation:floatY 4s ease-in-out infinite}
-.hero .f2{animation:floatY 5s ease-in-out .8s infinite}
-.hero .p1{animation:pulseO 2.6s ease-in-out infinite}
-.hero .tw{animation:twinkle 2.2s ease-in-out infinite}
-.hero .bl{animation:blinkC 1.1s steps(1) infinite}
-.hero .sp{animation:spinS 14s linear infinite;transform-origin:center;transform-box:fill-box}
-.hero .dash{stroke-dasharray:6 6;animation:dashM 1.6s linear infinite}
-.hero .sway{animation:swayR 3.4s ease-in-out infinite;transform-origin:bottom center;transform-box:fill-box}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes pulseO{0%,100%{opacity:1}50%{opacity:.45}}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-@keyframes blinkC{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes spinS{to{transform:rotate(360deg)}}
-@keyframes dashM{to{stroke-dashoffset:-24}}
-@keyframes swayR{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.hero .f1,.hero .f2,.hero .p1,.hero .tw,.hero .bl,.hero .sp,.hero .dash,.hero .sway,.card{animation:none}}
-</style></head>
-<body><header><h1>بوت بيسمع قلبك <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
-<main><div class="hero" style="--acc:#f472b6;--acc2:#fb7185"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="f1"><path d="M260 115s-62-38-62-72a32 32 0 0 1 62-12 32 32 0 0 1 62 12c0 34-62 72-62 72z" fill="#f472b6"/></g><path class="dash" d="M140 130h60l10-16 12 26 10-18 8 8h80" stroke="#fb7185" stroke-width="4" fill="none" stroke-linecap="round"/><circle class="tw" cx="420" cy="45" r="3" fill="#fff"/><circle class="tw" cx="100" cy="40" r="3" fill="#fff" style="animation-delay:.6s"/></svg></div><p>اكتب كيف تشعر ونبضك وتنفسك قبل موقف صعب، وسيعطيك تمرين تهدئة وخطوات لتستعيد هدوءك.</p>
-<div class="tabs"><button class="on" onclick="tab(this,'t1')">التنفيذ</button><button onclick="tab(this,'t2')">سجلي المحفوظ <span id="stat"></span></button><button onclick="tab(this,'t3')">أدوات وملاحظات</button></div>
-<div class="tab on" id="t1"><div class="card"><h2>ابدأ هنا</h2>
-<textarea id="inp" rows="4" placeholder="مثال: قلبي سريع قبل مقابلة مهمة"></textarea>
-<div class="row"><select id="mood"><option>😊 مبسوط</option><option>😐 عادي</option><option>😟 قلقان</option><option>😴 تعبان</option><option>😤 متضايق</option></select></div>
-<button onclick="runMain()">هدّئ قلبي</button><button class="ghost" onclick="speak($('inp').value||'اكتب نصاً أولاً')">🔊 اسمع النص</button>
-<div id="out"></div></div><div class="card"><h2>تمرين تنفس 4-7-8</h2><div class="circle" id="breath">جاهز؟</div><button class="green" onclick="breathe()">ابدأ التمرين</button><button class="ghost" onclick="clearInterval(brT);$('breath').textContent='جاهز؟'">إيقاف</button><p><small>شهيق 4 ثوانٍ، احبس 7 ثوانٍ، زفير 8 ثوانٍ — كرر 4 مرات.</small></p></div></div>
-<div class="tab" id="t2"><div class="card"><h2>سجلي المحفوظ</h2>
-<input id="search" placeholder="ابحث في سجلك..." oninput="renderSaved(this.value)">
-<div id="saved"></div>
-<button onclick="copyAll()">نسخ الكل</button><button onclick="downloadTxt()">تنزيل كملف نصي</button><button class="ghost" onclick="if(confirm('مسح السجل؟')){saved=[];save(KEY,saved);renderSaved();renderStats()}">مسح السجل</button></div></div>
-<div class="tab" id="t3"><div class="card"><h2>أدوات سريعة</h2>
-<p>أمثلة جاهزة — اضغط لملئها في خانة التنفيذ:</p>
-<div class="row"><button class="ghost" onclick="fillPreset('ما الذي يقلقني هذه الأيام؟')">مثال 1</button><button class="ghost" onclick="fillPreset('أريد أن أفهم مشكلتي مع إدارة الوقت')">مثال 2</button><button class="ghost" onclick="fillPreset('كيف أتخذ قراراً صعباً؟')">مثال 3</button></div>
-<h3>ملاحظاتي</h3><textarea id="note" rows="3" placeholder="اكتب ملاحظة خاصة بك عن هذا البوت..."></textarea><button onclick="saveNote()">حفظ الملاحظة</button></div></div>
-<div class="note">ملاحظة صريحة: تمارين تهدئة عامة، وليست قياساً طبياً للنبض ولا بديلاً عن طبيب.</div></main>
+<div class="card">
+  <h3 style="margin-bottom:8px">🫁 جلسة تهدئة — تنفّس 4-7-8</h3>
+  <div class="breath-wrap">
+    <div class="breath-circle" id="breathCircle">جاهز؟</div>
+    <p id="breathText" style="color:#c9a8e0;font-size:14px">دوس «ابدأ التنفس» واتبع الدايرة</p>
+    <button class="secondary" onclick="startBreath()">ابدأ التنفس</button>
+    <button class="secondary" onclick="stopBreath()">إيقاف</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-bottom:8px">💬 جلستك</h3>
+  <div class="chat" id="chat"><div class="empty">لسه مفيش كلام.. احكيلي إحساسك وأنا هسمعك.</div></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-bottom:8px">📈 سجل نبضك</h3>
+  <div class="hist" id="history"></div>
+</div>
+
 <script>
-
-function $(id){return document.getElementById(id)}
-function tab(el,name){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});$(name).classList.add('on');el.classList.add('on')}
-function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alert('النطق غير متاح في هذا المتصفح')}}
-var KEY='@@SLUG@@_res';var saved=load(KEY,[]);
-var FEEL={'قلق':['قلق','خايف','متوتر','خوف'],'فرح':['فرح','مبسوط','سعيد','مبتهج'],'غضب':['غضب','زعلان','معصب','غاضب'],'تعب':['تعبان','مرهق','نعسان','مجهد'],'حماس':['متحمس','مستعد','مشتاق']};
-function detectFeel(t){var out=[];for(var f in FEEL){for(var i=0;i<FEEL[f].length;i++){if(t.indexOf(FEEL[f][i])>=0){out.push(f);break}}}return out.length?out.join('، '):'محايدة / غير واضحة من النص'}
-function sentences(t){return t.split(/[.!؟?\n]+/).map(function(s){return s.trim()}).filter(Boolean)}
-function runMain(){var t=$('inp').value.trim();if(!t){alert('اكتب أولاً');return}
- var kind='@@KIND@@';var html='';
- if(kind==='analysis'){var ss=sentences(t);var qs=ss.filter(function(s){return s.indexOf('؟')>=0||s.indexOf('?')>=0});
-  html='<h3>التحليل</h3><p><b>المشاعر الظاهرة:</b> '+detectFeel(t)+'</p><p><b>عدد الكلمات:</b> '+t.split(/\s+/).length+' — <b>عدد الجمل:</b> '+ss.length+'</p><h3>أهم النقاط</h3><ul>'+ss.slice(0,3).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><h3>أسئلة تحتاج إجابة</h3><p>'+(qs.length?qs.map(esc).join('<br>'):'لا أسئلة مباشرة في النص — اسأل نفسك: ما الذي أريده فعلاً؟ وما أصعب جزء؟')+'</p><h3>خطوات مقترحة</h3><ol><li>حدد هدفك في جملة واحدة</li><li>قسّم الموضوع لأصغر جزء ممكن</li><li>ابدأ بأصغر جزء اليوم</li><li>راجع النتيجة مساءً وعدّل الخطة</li></ol>'}
- else if(kind==='plan'){var ss=sentences(t);var steps=ss.length>1?ss:['فهم الهدف','تجهيز الأدوات','التنفيذ خطوة بخطوة','المراجعة','اللمسات الأخيرة'];
-  html='<h3>الخطة</h3><ol>'+steps.slice(0,7).map(function(s,i){return '<li><label><input type="checkbox" onchange="updProg()"> '+esc(s)+' <small>(~'+(10+i*5)+' دقيقة)</small></label></li>'}).join('')+'</ol><div class="bar"><i id="pbar" style="width:0%"></i></div><p class="progress" id="ptext">أنجزت 0%</p>'}
- else if(kind==='diary'){var mood=$('mood')?$('mood').value:'—';html='<h3>تم الحفظ في سجلك</h3><p><b>الحالة:</b> '+esc(mood)+'</p><p>'+esc(t)+'</p><p><small>'+new Date().toLocaleString('ar-EG')+'</small></p>'}
- else{html='<h3>خطة الوكيل</h3><ol><li>✅ التحقق من الهوية قبل أي إجراء خطير</li><li>تأكيد المطلوب منك أنت: '+esc(t)+'</li><li>تنفيذ الخطوة الأولى فقط، ثم انتظار تأكيدك</li><li>تسجيل كل خطوة في السجل</li></ol><label><input type="checkbox" id="appr"> أوافق على تنفيذ الخطوة الأولى فقط</label><p><small>بدون موافقتك لن ينفذ الوكيل أي خطوة.</small></p>'}
- $('out').innerHTML='<div class="card">'+html+'</div>';
- saved.unshift({d:new Date().toLocaleString('ar-EG'),t:t});save(KEY,saved);renderSaved();renderStats()}
-function updProg(){var c=document.querySelectorAll('#out input[type=checkbox]');var d=0;c.forEach(function(x){if(x.checked)d++});var p=c.length?Math.round(d/c.length*100):0;var b=$('pbar');if(b)b.style.width=p+'%';var x=$('ptext');if(x)x.textContent='أنجزت '+p+'%'}
-function renderSaved(f){f=(f||'').trim();var list=saved.filter(function(e){return !f||e.t.indexOf(f)>=0});
- $('saved').innerHTML=list.map(function(e,i){return '<div class="item"><small>'+esc(e.d)+'</small><br>'+esc(e.t.slice(0,200))+' <button class="ghost" onclick="saved.splice('+saved.indexOf(e)+',1);save(KEY,saved);renderSaved();renderStats()">حذف</button></div>'}).join('')||'لا شيء محفوظ بعد.'}
-function renderStats(){$('stat').textContent='المحفوظ: '+saved.length+' عنصر'}
-function copyAll(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');if(!txt){alert('لا شيء لنسخه');return}navigator.clipboard&&navigator.clipboard.writeText(txt);alert('تم النسخ')}
-function downloadTxt(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='@@SLUG@@.txt';a.click()}
-function fillPreset(t){$('inp').value=t;tab(document.querySelector('.tabs button'),'t1')}
-function saveNote(){save('@@SLUG@@_note',$('note').value);alert('تم حفظ ملاحظتك')}
-renderSaved();renderStats();if($('note'))$('note').value=load('@@SLUG@@_note','');
-
-var brT=null;function breathe(){var steps=[['شهيق...',4],['احبس...',7],['زفير...',8]];var round=0,si=0,sec=0;$('breath').textContent='شهيق...';clearInterval(brT);brT=setInterval(function(){sec++;if(sec>=steps[si][1]){sec=0;si++;if(si>=steps.length){si=0;round++;if(round>=4){clearInterval(brT);$('breath').textContent='أحسنت 🌿';return}}}$('breath').textContent=steps[si][0]+' '+(steps[si][1]-sec);$('breath').style.transform='scale('+(si===0?1.15:si===2?0.9:1)+')'},1000)}
-</script></body></html>
+var state={sessions:[],history:[]};
+function load(){try{if(window.hatchWidget){var s=window.hatchWidget.getState(state);if(s&&s.sessions!==undefined)state=s;}}catch(e){}}
+function save(){try{if(window.hatchWidget)window.hatchWidget.setState(state);}catch(e){}}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(){
+  var chat=document.getElementById('chat');
+  if(!state.sessions.length){chat.innerHTML='<div class="empty">لسه مفيش كلام.. احكيلي إحساسك وأنا هسمعك.</div>';}
+  else{chat.innerHTML=state.sessions.map(function(s){
+    var h='<div class="msg user">'+esc(s.text)+'</div><div class="saved">✓ اتحفظت '+esc(s.time)+'</div>';
+    if(s.reply){h+='<div class="msg bot">'+esc(s.reply)+'</div>';}
+    else if(s.failed){h+='<div class="msg bot">حصلت مشكلة والرد موصلش — بس كلامك محفوظ. دوس إعادة المحاولة.</div><button class="retry" onclick="retryReply('+s.id+')">إعادة المحاولة</button>';}
+    else{h+='<div class="msg bot">... بيسمع قلبك ...</div>';}
+    return h;
+  }).join('');}
+  var hist=document.getElementById('history');
+  if(!state.history.length){hist.innerHTML='<div class="empty">لسه مفيش قياسات محفوظة.</div>';}
+  else{hist.innerHTML=state.history.slice(-8).reverse().map(function(r){
+    return '<div>♥ <b>'+esc(r.pulse||'—')+'</b> نبضة/دقيقة — '+esc(r.label)+' — '+esc(r.time)+'</div>';
+  }).join('');}
+}
+function analyze(pulse,situation,feeling){
+  var p=parseInt(pulse,10);
+  var level='هادي',advice='',score=50;
+  var txt=(feeling+' '+(situation||'')).toLowerCase();
+  var stressWords=['قلق','خايف','خوف','متوتر','مش عارف أنام','بيدق','سريع','عرق','دوخة','رعشة','ضيق','مخنوق','عصبي','قلقان'];
+  var hits=0;stressWords.forEach(function(w){if(txt.indexOf(w)>-1)hits++;});
+  if(!isNaN(p)){if(p<60){level='هادي جدًا';score=15;}else if(p<=80){level='هادي';score=30;}else if(p<=100){level='متوتر شوية';score=60;}else{level='متوتر جدًا';score=85;}}
+  score=Math.min(95,score+hits*6);
+  if(score>=70){level='متوتر جدًا';advice='خد 3 دورات تنفس 4-7-8 من الجلسة اللي تحت قبل الموقف، واشرب ميه، ومتدخلش الموقف وإنت جعان أو مرهق. قسّم الموقف لخطوة أولى صغيرة بس.';}
+  else if(score>=45){level='متوتر شوية';advice='تنفس عميق 4-7-8 مرتين، واكتب أول جملة هتقولها في الموقف، وافتكر إن التوتر ده طاقة جسمك بيجهزك بيها.';}
+  else{advice='قلبك هادي ومستعد — استغل الهدوء ده وجهّز نقطة قوة واحدة تدخل بيها الموقف واثق.';}
+  var sit=situation?('الموقف اللي داخل عليه: «'+situation+'» — '):'';
+  return 'سمعت قلبك يا باشا ♥\n'+sit+'\nقراءة النبض: '+(isNaN(p)?'مش مدخل نبض — التحليل من كلامك بس':p+' نبضة/دقيقة')+'\nحالتي: '+level+' (مؤشر التوتر حوالي '+score+'٪)\n\n'+advice+'\n\nدي قراءة استرشادية من كلامك وإدخالك، مش قياس طبي. لو التوتر مستمر أيام، جرّب جلسة تنفس كل يوم قبل النوم.';
+}
+function sendMsg(){
+  var pulse=document.getElementById('pulse').value.trim();
+  var situation=document.getElementById('situation').value.trim();
+  var feeling=document.getElementById('feeling').value.trim();
+  if(!feeling&&!pulse&&!situation){alert('اكتب إحساسك أو دخّل نبضك الأول يا باشا.');return;}
+  var text=(situation?'الموقف: '+situation+'\n':'')+(pulse?'النبض: '+pulse+'\n':'')+(feeling?feeling:'(من غير وصف)');
+  // SAVE BEFORE REPLY — insert row first
+  var entry={id:Date.now(),text:text,time:new Date().toLocaleString('ar-EG'),reply:null,failed:false};
+  state.sessions.push(entry);save();render();
+  document.getElementById('savedNote').innerHTML='<div class="saved">✓ كلامك اتحفظ في الجلسة قبل الرد.</div>';
+  document.getElementById('sendBtn').disabled=true;
+  var p=parseInt(pulse,10);
+  if(!isNaN(p)){
+    var lab=p<=80?'هادي':p<=100?'متوتر شوية':'متوتر جدًا';
+    state.history.push({pulse:p,label:lab,time:new Date().toLocaleString('ar-EG')});save();
+  }
+  document.getElementById('pulse').value='';document.getElementById('situation').value='';document.getElementById('feeling').value='';
+  setTimeout(function(){
+    try{
+      entry.reply=analyze(pulse,situation,feeling);
+      save();render();
+    }catch(e){entry.failed=true;save();render();}
+    document.getElementById('sendBtn').disabled=false;
+  },900);
+}
+function retryReply(id){
+  var entry=null;state.sessions.forEach(function(s){if(s.id===id)entry=s;});
+  if(!entry)return;entry.failed=false;save();render();
+  setTimeout(function(){try{entry.reply=analyze('','','كلامك المحفوظ: '+entry.text);save();render();}catch(e){entry.failed=true;save();render();}},700);
+}
+var breathTimer=null,breathStep=0;
+function startBreath(){
+  stopBreath();
+  var c=document.getElementById('breathCircle'),t=document.getElementById('breathText');
+  var steps=[['شهيق 4 ثواني...','in'],['احبس 7 ثواني...','in'],['زفير 8 ثواني...','out']];
+  breathStep=0;
+  function next(){
+    var idx=breathStep%3;
+    var s=steps[idx];
+    t.textContent=s[0];c.textContent=s[0].split(' ')[0];c.className='breath-circle '+s[1];
+    breathStep++;
+    breathTimer=setTimeout(next,idx===0?4000:idx===1?7000:8000);
+  }
+  next();
+}
+function stopBreath(){if(breathTimer){clearTimeout(breathTimer);breathTimer=null;}var c=document.getElementById('breathCircle');c.className='breath-circle';c.textContent='جاهز؟';document.getElementById('breathText').textContent='دوس «ابدأ التنفس» واتبع الدايرة';}
+if(window.hatchWidget){window.addEventListener('hatch-widget-state',function(e){if(e.detail&&e.detail.state)state=e.detail.state;render();});}
+load();render();
+</script>
+</body>
+</html>

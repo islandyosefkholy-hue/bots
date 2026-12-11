@@ -1,125 +1,158 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت بيقرأ مستقبل علاقتك</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#f6f1e7;color:#222;margin:0;padding:0}
-header{background:#0B2B4A;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header a{color:#C9A227;text-decoration:none;font-weight:700}
-header h1{font-size:20px;margin:4px 0;color:#fff}
-header h1 span{color:#C9A227}
-main{max-width:860px;margin:0 auto;padding:18px}
-.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;border-top:4px solid #C9A227;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{color:#0B2B4A;margin-top:0}h3{color:#7a4a00}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit}
-button{background:#7a4a00;color:#fff;border:0;padding:11px 16px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 2px}
-button.ghost{background:#fff;color:#0B2B4A;border:1px solid #0B2B4A}
-button.green{background:#1e7a34}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.tabs button{background:#e8e0cf;color:#0B2B4A}
-.tabs button.on{background:#0B2B4A;color:#fff}
-.tab{display:none}.tab.on{display:block}
-.note{background:#fff8d6;border:1px solid #e5cf7a;border-radius:9px;padding:10px;margin:10px 0;font-size:14px}
-.badge{background:#0B2B4A;color:#C9A227;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;display:inline-block;margin:6px 0}
-.item{background:#faf6ec;border:1px solid #e0d6c0;border-radius:9px;padding:10px;margin:8px 0}
-.bar{height:12px;background:#eee;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
-small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.progress{font-weight:700;color:#0B2B4A}
-table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ddd;padding:8px;text-align:right}th{background:#0B2B4A;color:#fff}
-.circle{width:120px;height:120px;border-radius:50%;background:#C9A227;margin:10px auto;display:flex;align-items:center;justify-content:center;color:#0B2B4A;font-weight:700;transition:transform 1s}
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوت بيقرأ مستقبل علاقتك</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0a0a1e,#1b1040 45%,#2d0a3d);color:#f5eefc;min-height:100vh;padding:16px}
+.hero{text-align:center;padding:18px 10px 8px}
+.orbit{font-size:58px;display:inline-block;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 16px #b388ff)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.stars{letter-spacing:8px;color:#ffd166;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.4}50%{opacity:1}}
+h1{font-size:25px;margin:8px 0 4px;color:#e0c8ff}
+.sub{color:#c9a8e0;font-size:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:#d9b8f0;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:120px;resize:vertical}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#7b2ff7,#b388ff);color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+button.secondary{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+button:disabled{opacity:.55;cursor:wait}
+.note{font-size:12px;color:#e8c8ff;background:rgba(179,136,255,.12);border:1px solid rgba(179,136,255,.35);border-radius:10px;padding:10px;margin-top:12px;line-height:1.7}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.msg{padding:11px 13px;border-radius:14px;line-height:1.8;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.user{background:linear-gradient(90deg,#7b2ff7,#4a1d96);align-self:flex-start;max-width:92%;border-bottom-right-radius:4px}
+.msg.bot{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);align-self:flex-end;max-width:92%;border-bottom-left-radius:4px}
+.saved{font-size:11px;color:#9dffc4;margin-top:4px}
+.retry{background:rgba(255,255,255,.12);border:1px solid #ffb703;color:#ffd166;width:auto;padding:6px 14px;font-size:13px;margin-top:6px}
+.meter{height:14px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;transition:width .6s}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.axis{background:rgba(0,0,0,.3);border-radius:10px;padding:10px;font-size:13px;text-align:center}
+.axis b{font-size:20px;display:block}
+.empty{color:#9d7fb5;text-align:center;padding:14px;font-size:14px}
+.warn{color:#ffb703;font-weight:bold}
+.good{color:#7dffb0;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="stars">✦ ✧ ✦</div>
+  <div class="orbit">🔮</div>
+  <h1>بوت بيقرأ مستقبل علاقتك</h1>
+  <p class="sub">الصق محادثة أو اوصف العلاقة.. وأنا أقولك رايحة على فين</p>
+</div>
 
+<div class="card">
+  <div class="note">⚠️ تنبيه صادق: ده <b>تحليل إشارات</b> من الكلام اللي إنت بتديهولي — <b>مش تنجيم ولا عرافة</b>، ومفيش أي توقّع مضمون. العلاقات بتتغير بقرارات الطرفين، والتحليل هنا عشان ينبّهك بدري وتتصرف، مش عشان يحكم على حد. كلامك بيتحفظ على جهازك بس، ومش بيتبعت لأي حد.</div>
+  <label>نوع العلاقة</label>
+  <select id="relType">
+    <option value="عاطفية">عاطفية (خطوبة / ارتباط)</option>
+    <option value="صداقة">صداقة</option>
+    <option value="شغل">شغل / زميل</option>
+    <option value="عائلية">عائلية</option>
+  </select>
+  <label>مدة العلاقة</label>
+  <select id="duration">
+    <option value="أقل من شهر">أقل من شهر</option>
+    <option value="من شهر لـ 6 شهور">من شهر لـ 6 شهور</option>
+    <option value="من 6 شهور لسنة">من 6 شهور لسنة</option>
+    <option value="أكتر من سنة">أكتر من سنة</option>
+  </select>
+  <label>الصق جزء من المحادثة أو اوصف اللي بيحصل (من غير أسماء حقيقية لو تحب)</label>
+  <textarea id="convo" placeholder="مثال: بقى بيرد متأخر أوي، وأنا اللي ببدأ الكلام دايمًا، ولما أسأله عن حاجة يرد بكلمة واحدة..."></textarea>
+  <button id="sendBtn" onclick="sendMsg()">حلّل العلاقة</button>
+  <div id="savedNote"></div>
+</div>
 
-/* rich dark theme — batch 6 */
-body{background-color:#0B1220;background-image:radial-gradient(900px 480px at 85% -10%,rgba(201,162,39,.16),transparent 60%),radial-gradient(800px 480px at 8% 0%,rgba(56,189,248,.12),transparent 60%);color:#e8eef7}
-header{background:linear-gradient(135deg,#0B2B4A,#12233d);border-bottom:1px solid rgba(201,162,39,.35);box-shadow:0 4px 24px rgba(0,0,0,.4)}
-header h1{color:#fff}
-main{max-width:860px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--acc,#C9A227);box-shadow:0 10px 30px rgba(0,0,0,.45);border-radius:16px;animation:cardIn .55s ease both}
-h2{color:#f3d27a}h3{color:var(--acc,#C9A227)}
-input,select,textarea{background:#101c33;color:#e8eef7;border:1px solid rgba(255,255,255,.18);border-radius:10px}
-input::placeholder,textarea::placeholder{color:#8ea3c0}
-button{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;font-weight:700;box-shadow:0 4px 16px rgba(201,162,39,.35);transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,162,39,.5)}
-button.ghost{background:transparent;color:#f3d27a;border:1px solid var(--acc,#C9A227);box-shadow:none}
-button.green{background:linear-gradient(135deg,#2ea44f,#1e7a34);color:#fff}
-.tabs button{background:#16233d;color:#cfe0f5}
-.tabs button.on{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220}
-.note{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.4);color:#f3e2a0}
-.badge{background:#12233d;color:#f3d27a;border:1px solid rgba(201,162,39,.5)}
-.item{background:#101c33;border:1px solid rgba(255,255,255,.1)}
-.bar{background:#1a2947}.bar i{background:linear-gradient(90deg,#C9A227,#f3d27a)}
-small{color:#9db1cf}
-.progress{color:#f3d27a}
-table td,table th{border:1px solid rgba(255,255,255,.14)}th{background:#12233d;color:#f3d27a}
-.circle{background:linear-gradient(135deg,#C9A227,#8a6d1f);color:#0B1220;box-shadow:0 0 24px rgba(201,162,39,.5)}
-/* hero scene */
-.hero{position:relative;margin:14px 0 6px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:radial-gradient(420px 200px at 50% 120%,rgba(201,162,39,.28),transparent 70%),linear-gradient(180deg,#101c33,#0B1220);box-shadow:0 12px 34px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;min-height:150px}
-.hero svg{width:100%;max-width:540px;height:150px;display:block}
-.hero .f1{animation:floatY 4s ease-in-out infinite}
-.hero .f2{animation:floatY 5s ease-in-out .8s infinite}
-.hero .p1{animation:pulseO 2.6s ease-in-out infinite}
-.hero .tw{animation:twinkle 2.2s ease-in-out infinite}
-.hero .bl{animation:blinkC 1.1s steps(1) infinite}
-.hero .sp{animation:spinS 14s linear infinite;transform-origin:center;transform-box:fill-box}
-.hero .dash{stroke-dasharray:6 6;animation:dashM 1.6s linear infinite}
-.hero .sway{animation:swayR 3.4s ease-in-out infinite;transform-origin:bottom center;transform-box:fill-box}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes pulseO{0%,100%{opacity:1}50%{opacity:.45}}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-@keyframes blinkC{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes spinS{to{transform:rotate(360deg)}}
-@keyframes dashM{to{stroke-dashoffset:-24}}
-@keyframes swayR{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.hero .f1,.hero .f2,.hero .p1,.hero .tw,.hero .bl,.hero .sp,.hero .dash,.hero .sway,.card{animation:none}}
-</style></head>
-<body><header><h1>بوت بيقرأ مستقبل علاقتك <span>— حبظلم</span></h1><a href="../">← كل البوتات</a></header>
-<main><div class="hero" style="--acc:#f472b6;--acc2:#38bdf8"><svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="f1"><circle cx="220" cy="75" r="34" fill="none" stroke="#f472b6" stroke-width="6"/><circle cx="300" cy="75" r="34" fill="none" stroke="#38bdf8" stroke-width="6"/></g><path d="M260 62s-14-9-14-16a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 7-14 16-14 16z" fill="#fb7185" class="p1"/><circle class="tw" cx="120" cy="45" r="3" fill="#fff"/><circle class="tw" cx="400" cy="45" r="3" fill="#fff" style="animation-delay:.8s"/></svg></div><p>اكتب كيف تسير علاقتك مؤخراً، وسيحلل اتجاهها ويحذرك مبكراً من نقاط ضعفها.</p>
-<div class="tabs"><button class="on" onclick="tab(this,'t1')">التنفيذ</button><button onclick="tab(this,'t2')">سجلي المحفوظ <span id="stat"></span></button><button onclick="tab(this,'t3')">أدوات وملاحظات</button></div>
-<div class="tab on" id="t1"><div class="card"><h2>ابدأ هنا</h2>
-<textarea id="inp" rows="4" placeholder="اكتب وصف علاقتك مؤخراً..."></textarea>
-<div class="row"><select id="mood"><option>😊 مبسوط</option><option>😐 عادي</option><option>😟 قلقان</option><option>😴 تعبان</option><option>😤 متضايق</option></select></div>
-<button onclick="runMain()">اقرأ مستقبل علاقتي</button><button class="ghost" onclick="speak($('inp').value||'اكتب نصاً أولاً')">🔊 اسمع النص</button>
-<div id="out"></div></div><div class="card"><h2>مقياس العلاقة</h2><p>قيّم علاقتك من 1 إلى 10 في كل محور:</p><div class="row"><input id="r1" type="number" min="1" max="10" placeholder="التواصل"><input id="r2" type="number" min="1" max="10" placeholder="الثقة"><input id="r3" type="number" min="1" max="10" placeholder="الاهتمام"></div><button onclick="relScore()">احسب النتيجة</button><p id="relOut"></p></div></div>
-<div class="tab" id="t2"><div class="card"><h2>سجلي المحفوظ</h2>
-<input id="search" placeholder="ابحث في سجلك..." oninput="renderSaved(this.value)">
-<div id="saved"></div>
-<button onclick="copyAll()">نسخ الكل</button><button onclick="downloadTxt()">تنزيل كملف نصي</button><button class="ghost" onclick="if(confirm('مسح السجل؟')){saved=[];save(KEY,saved);renderSaved();renderStats()}">مسح السجل</button></div></div>
-<div class="tab" id="t3"><div class="card"><h2>أدوات سريعة</h2>
-<p>أمثلة جاهزة — اضغط لملئها في خانة التنفيذ:</p>
-<div class="row"><button class="ghost" onclick="fillPreset('ما الذي يقلقني هذه الأيام؟')">مثال 1</button><button class="ghost" onclick="fillPreset('أريد أن أفهم مشكلتي مع إدارة الوقت')">مثال 2</button><button class="ghost" onclick="fillPreset('كيف أتخذ قراراً صعباً؟')">مثال 3</button></div>
-<h3>ملاحظاتي</h3><textarea id="note" rows="3" placeholder="اكتب ملاحظة خاصة بك عن هذا البوت..."></textarea><button onclick="saveNote()">حفظ الملاحظة</button></div></div>
-<div class="note">ملاحظة صريحة: تحليل تقديري من وصفك أنت؛ ليس توقعاً حقيقياً ولا بديلاً عن الحوار الصريح.</div></main>
+<div class="card">
+  <h3 style="margin-bottom:8px">🔮 تحليلاتك</h3>
+  <div class="chat" id="chat"><div class="empty">لسه مفيش تحليل.. الصق محادثة أو اوصف العلاقة فوق.</div></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-bottom:8px">📜 سجل العلاقات اللي حللتها</h3>
+  <div id="history"><div class="empty">لسه مفيش تحليلات محفوظة.</div></div>
+</div>
+
 <script>
-
-function $(id){return document.getElementById(id)}
-function tab(el,name){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});$(name).classList.add('on');el.classList.add('on')}
-function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alert('النطق غير متاح في هذا المتصفح')}}
-var KEY='@@SLUG@@_res';var saved=load(KEY,[]);
-var FEEL={'قلق':['قلق','خايف','متوتر','خوف'],'فرح':['فرح','مبسوط','سعيد','مبتهج'],'غضب':['غضب','زعلان','معصب','غاضب'],'تعب':['تعبان','مرهق','نعسان','مجهد'],'حماس':['متحمس','مستعد','مشتاق']};
-function detectFeel(t){var out=[];for(var f in FEEL){for(var i=0;i<FEEL[f].length;i++){if(t.indexOf(FEEL[f][i])>=0){out.push(f);break}}}return out.length?out.join('، '):'محايدة / غير واضحة من النص'}
-function sentences(t){return t.split(/[.!؟?\n]+/).map(function(s){return s.trim()}).filter(Boolean)}
-function runMain(){var t=$('inp').value.trim();if(!t){alert('اكتب أولاً');return}
- var kind='@@KIND@@';var html='';
- if(kind==='analysis'){var ss=sentences(t);var qs=ss.filter(function(s){return s.indexOf('؟')>=0||s.indexOf('?')>=0});
-  html='<h3>التحليل</h3><p><b>المشاعر الظاهرة:</b> '+detectFeel(t)+'</p><p><b>عدد الكلمات:</b> '+t.split(/\s+/).length+' — <b>عدد الجمل:</b> '+ss.length+'</p><h3>أهم النقاط</h3><ul>'+ss.slice(0,3).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><h3>أسئلة تحتاج إجابة</h3><p>'+(qs.length?qs.map(esc).join('<br>'):'لا أسئلة مباشرة في النص — اسأل نفسك: ما الذي أريده فعلاً؟ وما أصعب جزء؟')+'</p><h3>خطوات مقترحة</h3><ol><li>حدد هدفك في جملة واحدة</li><li>قسّم الموضوع لأصغر جزء ممكن</li><li>ابدأ بأصغر جزء اليوم</li><li>راجع النتيجة مساءً وعدّل الخطة</li></ol>'}
- else if(kind==='plan'){var ss=sentences(t);var steps=ss.length>1?ss:['فهم الهدف','تجهيز الأدوات','التنفيذ خطوة بخطوة','المراجعة','اللمسات الأخيرة'];
-  html='<h3>الخطة</h3><ol>'+steps.slice(0,7).map(function(s,i){return '<li><label><input type="checkbox" onchange="updProg()"> '+esc(s)+' <small>(~'+(10+i*5)+' دقيقة)</small></label></li>'}).join('')+'</ol><div class="bar"><i id="pbar" style="width:0%"></i></div><p class="progress" id="ptext">أنجزت 0%</p>'}
- else if(kind==='diary'){var mood=$('mood')?$('mood').value:'—';html='<h3>تم الحفظ في سجلك</h3><p><b>الحالة:</b> '+esc(mood)+'</p><p>'+esc(t)+'</p><p><small>'+new Date().toLocaleString('ar-EG')+'</small></p>'}
- else{html='<h3>خطة الوكيل</h3><ol><li>✅ التحقق من الهوية قبل أي إجراء خطير</li><li>تأكيد المطلوب منك أنت: '+esc(t)+'</li><li>تنفيذ الخطوة الأولى فقط، ثم انتظار تأكيدك</li><li>تسجيل كل خطوة في السجل</li></ol><label><input type="checkbox" id="appr"> أوافق على تنفيذ الخطوة الأولى فقط</label><p><small>بدون موافقتك لن ينفذ الوكيل أي خطوة.</small></p>'}
- $('out').innerHTML='<div class="card">'+html+'</div>';
- saved.unshift({d:new Date().toLocaleString('ar-EG'),t:t});save(KEY,saved);renderSaved();renderStats()}
-function updProg(){var c=document.querySelectorAll('#out input[type=checkbox]');var d=0;c.forEach(function(x){if(x.checked)d++});var p=c.length?Math.round(d/c.length*100):0;var b=$('pbar');if(b)b.style.width=p+'%';var x=$('ptext');if(x)x.textContent='أنجزت '+p+'%'}
-function renderSaved(f){f=(f||'').trim();var list=saved.filter(function(e){return !f||e.t.indexOf(f)>=0});
- $('saved').innerHTML=list.map(function(e,i){return '<div class="item"><small>'+esc(e.d)+'</small><br>'+esc(e.t.slice(0,200))+' <button class="ghost" onclick="saved.splice('+saved.indexOf(e)+',1);save(KEY,saved);renderSaved();renderStats()">حذف</button></div>'}).join('')||'لا شيء محفوظ بعد.'}
-function renderStats(){$('stat').textContent='المحفوظ: '+saved.length+' عنصر'}
-function copyAll(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');if(!txt){alert('لا شيء لنسخه');return}navigator.clipboard&&navigator.clipboard.writeText(txt);alert('تم النسخ')}
-function downloadTxt(){var txt=saved.map(function(e){return e.d+' — '+e.t}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='@@SLUG@@.txt';a.click()}
-function fillPreset(t){$('inp').value=t;tab(document.querySelector('.tabs button'),'t1')}
-function saveNote(){save('@@SLUG@@_note',$('note').value);alert('تم حفظ ملاحظتك')}
-renderSaved();renderStats();if($('note'))$('note').value=load('@@SLUG@@_note','');
-
-function relScore(){var a=parseInt($('r1').value)||5,b=parseInt($('r2').value)||5,c=parseInt($('r3').value)||5;var avg=((a+b+c)/3).toFixed(1);$('relOut').textContent='متوسط علاقتك: '+avg+'/10 — '+(avg>=8?'علاقة قوية، حافظ عليها.':avg>=5?'علاقة جيدة تحتاج اهتماماً أكثر بالتواصل.':'يوجد ضعف واضح — ابدأ بحوار صريح قريباً.')}
-</script></body></html>
+var state={sessions:[],history:[]};
+var WARM=['بحبك','وحشتني','حبيبي','حبيبتي','مشتاق','يا عمري','صباح الخير يا','مساء الخير يا','عامل إيه','طمني','بحب','قمر','جميل','تسلم','شكرا','ربنا يخليك','❤','♥'];
+var COLD=['مش فاضي','بعدين','تمام','اوك','اه','لا','مش عارف','سيبني','مش مهم','مليش مزاج','براحتك','زي ما تحب','مش وقته'];
+var NEGLECT=['بيرد متأخر','متأخر','مش بيرد','مبيردش','بيتجاهل','بيتجاهلني','مش بيسأل','مبيسألش','بارد','بقت بارد','كلمة واحدة','كلمة واحده','مش مهتم','مبقاش','بطل','قليل','اختفى','بيختفي'];
+var INITIATIVE=['أنا اللي ببدأ','انا اللي ببدأ','أنا اللي ببادر','دايما أنا','دايمًا أنا','انا اللي بسأل','أنا اللي بسأل'];
+function load(){try{if(window.hatchWidget){var s=window.hatchWidget.getState(state);if(s&&s.sessions!==undefined)state=s;}}catch(e){}}
+function save(){try{if(window.hatchWidget)window.hatchWidget.setState(state);}catch(e){}}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function countHits(text,list){var n=0;list.forEach(function(w){if(text.indexOf(w)>-1)n++;});return n;}
+function analyze(text,type,duration){
+  var t=text;
+  var warm=countHits(t,WARM),cold=countHits(t,COLD),neg=countHits(t,NEGLECT),init=countHits(t,INITIATIVE);
+  var len=t.length;
+  var warmth=Math.max(5,Math.min(95,50+warm*12-cold*10-neg*12));
+  var initiative=Math.max(5,Math.min(95,50-init*14+warm*4));
+  var stability=Math.max(5,Math.min(95,55-neg*10-cold*6+warm*5));
+  var overall=Math.round((warmth+initiative+stability)/3);
+  var verdict,advice,warnings=[];
+  if(overall>=70){verdict='الاتجاه إيجابي — العلاقة دي ماشية في طريق كويس.';advice='كمّل على نفس الوتيرة، وحافظ على المبادرة المتبادلة. جرّب تعملوا حاجة جديدة سوا قريب — النمو المشترك بيقوّي العلاقة.';}
+  else if(overall>=45){verdict='العلاقة في منطقة رمادية — فيها حاجات كويسة وحاجات محتاجة انتباه.';advice='اتكلم بصراحة عن اللي مضايقك بجملة «أنا بحس بـ...» بدل الاتهام، وادّيها أسبوعين وشوف هل في تغيير فعلًا ولا كلام بس.';}
+  else{verdict='في إشارات حمرا واضحة — العلاقة دي بتتراجع لو مفيش تغيير.';advice='متستناش أكتر من كده: كلام واضح وهادي عن احتياجاتك، وحدّد لنفسك مهلة. لو مفيش تغيير حقيقي بعدها، احمي نفسك وقلّل استثمارك العاطفي.';}
+  if(neg>0)warnings.push('⚠️ إشارة إهمال: في كلام عن تأخير رد أو تجاهل — دي أكتر إشارة بتسبق البرود.');
+  if(init>0)warnings.push('⚠️ المبادرة من طرف واحد: إنت اللي بتبدأ دايمًا — العلاقة الصحية المبادرة فيها متبادلة.');
+  if(cold>=2)warnings.push('⚠️ ردود قصيرة وباردة: «تمام / اوك» الكتير معناها غالبًا انشغال أو انسحاب، مش رضا.');
+  if(warm>=2)warnings.push('✅ في دفء واضح في الكلام — دي نقطة قوة ابني عليها.');
+  var warnText=warnings.length?warnings.join('\n'):'مفيش إشارات حمرا واضحة في اللي كتبته — بس كمّل الملاحظة.';
+  return '🔮 تحليل علاقة '+type+' — المدة: '+duration+'\n\n'+verdict+'\nمؤشر الصحة العامة: '+overall+'٪\n\n📊 المحاور:\n• الدفء والاهتمام: '+warmth+'٪\n• المبادرة المتبادلة: '+initiative+'٪\n• الاستقرار: '+stability+'٪\n\n'+warnText+'\n\n💡 نصيحتي:\n'+advice+'\n\nتذكير: ده تحليل إشارات من كلامك إنت، مش حكم نهائي ولا توقّع مضمون — الطرف التاني عنده ظروف ممكن متكونش باينة في المحادثة. اسأله قبل ما تحكم.';
+}
+function sendMsg(){
+  var type=document.getElementById('relType').value;
+  var duration=document.getElementById('duration').value;
+  var convo=document.getElementById('convo').value.trim();
+  if(!convo){alert('الصق محادثة أو اوصف العلاقة الأول يا باشا.');return;}
+  var entry={id:Date.now(),text:'علاقة '+type+' — '+duration+'\n'+convo,time:new Date().toLocaleString('ar-EG'),reply:null,failed:false,score:null};
+  state.sessions.push(entry);save();render();
+  document.getElementById('savedNote').innerHTML='<div class="saved">✓ كلامك اتحفظ في الجلسة قبل التحليل.</div>';
+  document.getElementById('sendBtn').disabled=true;document.getElementById('convo').value='';
+  setTimeout(function(){
+    try{
+      entry.reply=analyze(convo,type,duration);
+      var m=entry.reply.match(/الصحة العامة: (\d+)/);entry.score=m?parseInt(m[1],10):null;
+      state.history.push({type:type,score:entry.score,time:entry.time});
+      save();render();
+    }catch(e){entry.failed=true;save();render();}
+    document.getElementById('sendBtn').disabled=false;
+  },900);
+}
+function retryReply(id){
+  var entry=null;state.sessions.forEach(function(s){if(s.id===id)entry=s;});
+  if(!entry)return;entry.failed=false;save();render();
+  setTimeout(function(){try{entry.reply=analyze(entry.text,'علاقة','—');save();render();}catch(e){entry.failed=true;save();render();}},700);
+}
+function render(){
+  var chat=document.getElementById('chat');
+  if(!state.sessions.length){chat.innerHTML='<div class="empty">لسه مفيش تحليل.. الصق محادثة أو اوصف العلاقة فوق.</div>';}
+  else{chat.innerHTML=state.sessions.map(function(s){
+    var h='<div class="msg user">'+esc(s.text)+'</div><div class="saved">✓ اتحفظت '+esc(s.time)+'</div>';
+    if(s.reply){
+      var scoreHtml='';
+      if(s.score!==null&&s.score!==undefined){var col=s.score>=70?'#7dffb0':s.score>=45?'#ffd166':'#ff6b8a';scoreHtml='<div class="meter"><i style="width:'+s.score+'%;background:'+col+'"></i></div>';}
+      h+='<div class="msg bot">'+scoreHtml+esc(s.reply)+'</div>';
+    }
+    else if(s.failed){h+='<div class="msg bot">التحليل موصلش — بس كلامك محفوظ. دوس إعادة المحاولة.</div><button class="retry" onclick="retryReply('+s.id+')">إعادة المحاولة</button>';}
+    else{h+='<div class="msg bot">... بيقرأ الإشارات ...</div>';}
+    return h;
+  }).join('');}
+  var hist=document.getElementById('history');
+  if(!state.history.length){hist.innerHTML='<div class="empty">لسه مفيش تحليلات محفوظة.</div>';}
+  else{hist.innerHTML=state.history.slice(-8).reverse().map(function(r){
+    return '<div>🔮 علاقة '+esc(r.type)+' — الصحة: <b>'+(r.score===null?'—':r.score+'٪')+'</b> — '+esc(r.time)+'</div>';
+  }).join('');}
+}
+if(window.hatchWidget){window.addEventListener('hatch-widget-state',function(e){if(e.detail&&e.detail.state)state=e.detail.state;render();});}
+load();render();
+</script>
+</body>
+</html>

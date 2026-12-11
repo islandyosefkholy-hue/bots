@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوت قصص السيرة للأطفال</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#1a1033,#2d1b4e 45%,#3b1f5e);color:#f5f0ff;min-height:100vh}
+.hero{text-align:center;padding:26px 16px 8px;overflow:hidden}
+.hero .anim{font-size:60px;display:inline-block;animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.stars{font-size:20px;letter-spacing:6px;animation:twinkle 2s infinite}
+@keyframes twinkle{0%,100%{opacity:.4}50%{opacity:1}}
+.hero h1{font-size:27px;color:#ffd76a;margin-top:6px}
+.hero p{color:#d6c8f5;font-size:15px;margin-top:6px}
+.progress-bar{max-width:760px;margin:14px auto 0;background:rgba(255,255,255,.12);border-radius:20px;height:22px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#ffd76a,#ff9d5c);width:0%;transition:width .5s;display:flex;align-items:center;justify-content:center;font-size:12px;color:#3a2400;font-weight:bold}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.badge{background:rgba(255,215,106,.15);border:1px solid #ffd76a;color:#ffd76a;border-radius:20px;padding:5px 12px;font-size:13px}
+.badge.locked{opacity:.35;border-color:#888;color:#aaa}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,215,106,.35);border-radius:16px;padding:16px;margin-top:14px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:560px){.story-grid{grid-template-columns:1fr}}
+.story{background:rgba(255,255,255,.06);border:1px solid rgba(255,215,106,.3);border-radius:14px;padding:14px;cursor:pointer;transition:transform .2s}
+.story:hover{transform:translateY(-3px);border-color:#ffd76a}
+.story .ic{font-size:34px}
+.story h3{color:#ffd76a;margin:6px 0 4px;font-size:17px}
+.story p{font-size:13.5px;color:#d6c8f5;line-height:1.7}
+.story .done{color:#8fd6a0;font-size:13px;font-weight:bold}
+button{cursor:pointer;border:none;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:bold;font-family:inherit}
+.btn-main{background:linear-gradient(135deg,#ffd76a,#ff9d5c);color:#3a2400}
+.btn-ghost{background:transparent;border:1px solid #ffd76a;color:#ffd76a}
+.story-body{font-size:18px;line-height:2.1}
+.story-body p{margin-bottom:12px}
+.q{margin-top:14px}
+.q h4{color:#ffd76a;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:right;background:rgba(255,255,255,.07);border:1px solid rgba(255,215,106,.4);color:#fff;border-radius:10px;padding:12px;margin-bottom:8px;font-size:16px}
+.opt:hover{border-color:#ffd76a}
+.opt.correct{background:#14532d;border-color:#4ade80}
+.opt.wrong{background:#5c1212;border-color:#ff9d9d}
+.feedback{font-size:17px;font-weight:bold;margin-top:8px}
+.saved{font-size:12px;color:#8fd6a0;margin-top:6px}
+.chat{margin-top:16px}
+.msg{border-radius:14px;padding:14px;margin-bottom:12px;line-height:1.9;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.user{background:#3b2a6e;border:1px solid #7c5cbf}
+.msg.bot{background:rgba(255,255,255,.07);border:1px solid rgba(255,215,106,.4)}
+.note{background:#2a1f08;border:1px solid #8a6d1f;color:#ffe9a8;border-radius:12px;padding:12px 14px;margin:14px auto;max-width:760px;font-size:13.5px;line-height:1.8}
+footer{text-align:center;color:#a894d6;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="stars">✨ ⭐ 🌙 ✨</div>
+  <div class="anim">📖</div>
+  <h1>بوت قصص السيرة للأطفال</h1>
+  <p>قصص من حياة النبي ﷺ وأصحابه بلغة بسيطة، وبعد كل قصة سؤال — اجمع النجوم واكسب الأوسمة!</p>
+  <div class="progress-bar"><div class="progress-fill" id="pfill">0%</div></div>
+  <div class="badges" id="badges"></div>
+</div>
+
+<div class="note">📚 القصص هنا مبسّطة للأطفال من السيرة النبوية الثابتة في كتب السيرة المعتمدة (سيرة ابن هشام، الرحيق المختوم). لو عايز التفاصيل الكاملة ارجع للكتب دي مع ولدك.</div>
+
+<div class="wrap">
+  <div class="card">
+    <label style="color:#ffd76a;font-weight:bold">👦 اسم الطفل (اختياري — عشان نحفظ تقدّمه):</label>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input id="childName" placeholder="مثال: يوسف" style="flex:1;background:#1a1033;color:#fff;border:1px solid #7c5cbf;border-radius:10px;padding:12px;font-size:16px;font-family:inherit">
+      <button class="btn-main" id="saveName">حفظ الاسم</button>
+    </div>
+    <div class="saved" id="nameSaved"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="color:#ffd76a">📚 اختار قصة:</h2>
+    <div class="story-grid" id="grid"></div>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="card">
+    <b>🏆 أوسمتك:</b>
+    <div id="badgeList" style="margin-top:8px;line-height:2"></div>
+    <button class="btn-ghost" id="resetProg" style="margin-top:10px">↺ إعادة التقدّم من الأول</button>
+  </div>
+</div>
+<footer>بوت قصص السيرة للأطفال — قصص مبسّطة من السيرة الثابتة، وليست فتاوى.</footer>
+
+<script>
+'use strict';
+const STORIES=[
+{id:'birth',ic:'🌟',t:'مولد النبي ﷺ',d:'قصة ولادة سيدنا محمد في مكة، وعام الفيل، وحليمة السعدية.',body:[
+'في يوم جميل في مكة، وُلد طفل جميل اسمه محمد ﷺ، في سنة سمّاها العرب «عام الفيل»، لأن أبرهة جاء بجيش فيه فيل كبير ليهدم الكعبة، فأرسل الله عليهم طيورًا صغيرة تحمل حجارة فهزمتهم وحفظت الكعبة.',
+'أم النبي ﷺ اسمها آمنة بنت وهب، وأبوه عبد الله. ولما وُلد أخذته السيدة حليمة السعدية لترضعه في البادية، وهناك نزلت البركة على بيتها: غنمها صارت كثيرة، ولبنها زاد، وكل شيء صار أفضل.',
+'كبر محمد ﷺ وصار شابًا صادقًا وأمينًا، حتى لقّبه أهل مكة بـ«الصادق الأمين»، وكانوا يضعون عنده أماناتهم لأنه لا يكذب أبدًا.'],
+q:'في أي سنة وُلد النبي ﷺ؟',opts:['عام الفيل','عام الهجرة','عام الفتح'],a:0,lesson:'الصدق والأمانة بيخلّوا الناس تحبك وتثق فيك.'},
+{id:'revelation',ic:'📜',t:'نزول الوحي في غار حراء',d:'أول مرة ينزل جبريل على النبي ﷺ ويقول له: اقرأ.',body:[
+'كان النبي ﷺ يحب أن يجلس وحده في غار حراء، وهو كهف صغير في جبل قرب مكة، يفكّر في الله وفي خلق السماوات والأرض.',
+'وفي ليلة من ليالي رمضان، نزل عليه جبريل عليه السلام وقال له: «اقرأ». فقال النبي ﷺ: «ما أنا بقارئ». فضمّه جبريل وقال: «اقرأ باسم ربك الذي خلق، خلق الإنسان من علق، اقرأ وربك الأكرم، الذي علّم بالقلم».',
+'رجع النبي ﷺ إلى زوجته خديجة رضي الله عنها وهو خائف، فطمأنته وقالت: «والله لا يخزيك الله أبدًا، إنك لتصل الرحم، وتحمل الكلّ، وتكسب المعدوم، وتقري الضيف».'],
+q:'ما أول كلمة نزلت من القرآن؟',opts:['اقرأ','صلِّ','اكتب'],a:0,lesson:'العلم أول طريق الخير، وأول أمر في الإسلام كان «اقرأ».'},
+{id:'hijra',ic:'🐫',t:'الهجرة إلى المدينة',d:'رحلة النبي ﷺ وأبي بكر من مكة إلى المدينة، وقصة الغار والعنكبوت.',body:[
+'لما اشتد أذى أهل مكة للمسلمين، أمر الله النبي ﷺ أن يهاجر إلى المدينة. خرج مع صاحبه أبي بكر الصديق رضي الله عنه في الليل، ومشوا في طريق صعب.',
+'اختبأ النبي ﷺ وأبو بكر في غار ثور ثلاثة أيام، ونسج العنكبوت خيوطه على باب الغار، فظن المشركون أن لا أحد فيه، وحفظ الله نبيّه.',
+'وصل النبي ﷺ إلى المدينة فاستقبله أهلها بالفرح والأناشيد، وبنى المسجد، وآخى بين المهاجرين والأنصار، فصاروا إخوة متحابين.'],
+q:'من كان رفيق النبي ﷺ في الهجرة؟',opts:['أبو بكر الصديق','عمر بن الخطاب','بلال بن رباح'],a:0,lesson:'الصديق الحقيقي يقف جنبك في أصعب الأوقات.'},
+{id:'bilal',ic:'🔔',t:'بلال بن رباح والمؤذن الأول',d:'قصة بلال وصبره على الأذى، وصوته الجميل في الأذان.',body:[
+'كان بلال بن رباح رضي الله عنه عبدًا عند رجل ظالم في مكة، يعذّبه لأنه آمن بالله. كانوا يضعون عليه الحجارة الثقيلة في حرّ الشمس، وهو يقول: «أحدٌ أحد».',
+'اشتراه أبو بكر الصديق رضي الله عنه وأعتقه، فصار حرًا. ولما هاجر النبي ﷺ إلى المدينة، اختار بلالًا ليكون أول مؤذن في الإسلام، لأن صوته كان جميلًا وقويًا.',
+'لما فُتحت مكة، صعد بلال على الكعبة وأذّن، فسمع أهل مكة صوته الجميل، وكان يومًا عظيمًا.'],
+q:'ماذا كان يقول بلال وهو يُعذَّب؟',opts:['أحدٌ أحد','سأهرب','لا أعرف'],a:0,lesson:'الصبر على الحق ينتهي بالنصر والكرامة.'},
+{id:'khadija',ic:'💛',t:'السيدة خديجة رضي الله عنها',d:'أول من آمن، وسند النبي ﷺ في أصعب الأيام.',body:[
+'كانت السيدة خديجة رضي الله عنها تاجرة ذكية وأمينة، وسمعت عن صدق محمد ﷺ وأمانته فطلبت منه أن يعمل في تجارتها، ثم تزوجته.',
+'ولما نزل الوحي على النبي ﷺ كانت أول من آمن به، وطمأنته وشجّعته، ووقفت جنبه بمالها وقلبها في كل الأوقات الصعبة.',
+'قال النبي ﷺ عنها: «ما أبدلني الله خيرًا منها»، لأنها آمنت به حين كذّبه الناس، وواسته حين تركه الناس.'],
+q:'من أول من آمن بالنبي ﷺ من النساء؟',opts:['السيدة خديجة','السيدة عائشة','السيدة فاطمة'],a:0,lesson:'الزوجة الصالحة سندٌ عظيم في الحياة.'},
+{id:'umar',ic:'⚖️',t:'عمر بن الخطاب والعدل',d:'قصة إسلام عمر، وعدله الشهير حتى لقّب بالفاروق.',body:[
+'كان عمر بن الخطاب رضي الله عنه قويًا وشجاعًا، وخرج يومًا غاضبًا يريد إيذاء النبي ﷺ، فسمع أخته تقرأ القرآن، فتأثر قلبه وذهب إلى النبي ﷺ وأعلن إسلامه.',
+'صار المسلمون بعد إسلامه يصلّون عند الكعبة علنًا، وسمّاه النبي ﷺ «الفاروق» لأنه فرّق بين الحق والباطل.',
+'لما صار خليفة، كان عادلًا جدًا: يمشي في الليل يتفقّد الفقراء، ويحمل الطعام على ظهره للجياع، ويقول: «لو تعثّرت بغلة في العراق لسُئلت عنها».'],
+q:'بماذا لقّب النبي ﷺ عمر بن الخطاب؟',opts:['الفاروق','الصديق','ذو النورين'],a:0,lesson:'العدل يجعل الحاكم محبوبًا، والقوة في الحق لا في الظلم.'}
+];
+const BADGES=[
+ {id:'first',t:'🌟 أول قصة',need:1},
+ {id:'three',t:'📚 قارئ صغير (3 قصص)',need:3},
+ {id:'all',t:'🏆 بطل السيرة (كل القصص)',need:6},
+ {id:'quiz',t:'🧠 عبقري الأسئلة',needQuiz:3}
+];
+const LS='seerah_kids_v1';
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{done:{},quiz:0,name:''}}catch(e){return{done:{},quiz:0,name:''}}}
+function save(s){localStorage.setItem(LS,JSON.stringify(s))}
+function earnedBadges(s){
+  const n=Object.keys(s.done).length;
+  return BADGES.filter(function(b){
+    if(b.need) return n>=b.need;
+    return (s.quiz||0)>=b.needQuiz;
+  }).map(function(b){return b.id});
+}
+function renderProgress(){
+  const s=load();
+  const n=Object.keys(s.done).length;
+  const pct=Math.round(n/STORIES.length*100);
+  const pf=document.getElementById('pfill');
+  pf.style.width=pct+'%'; pf.textContent=pct+'% ('+n+'/'+STORIES.length+')';
+  const eb=earnedBadges(s);
+  document.getElementById('badges').innerHTML=BADGES.map(function(b){
+    return '<span class="badge'+(eb.includes(b.id)?'':' locked')+'">'+b.t+'</span>';
+  }).join('');
+  document.getElementById('badgeList').innerHTML=BADGES.map(function(b){
+    return (eb.includes(b.id)?'✅ ':'🔒 ')+b.t;
+  }).join('<br>');
+  document.getElementById('grid').innerHTML=STORIES.map(function(st){
+    return '<div class="story" data-id="'+st.id+'"><div class="ic">'+st.ic+'</div><h3>'+st.t+'</h3><p>'+st.d+'</p>'+(s.done[st.id]?'<div class="done">✓ تمت قراءتها</div>':'')+'</div>';
+  }).join('');
+  document.querySelectorAll('.story').forEach(function(el){el.onclick=function(){openStory(el.dataset.id);};});
+}
+function renderChatMsg(html,cls){
+  const chat=document.getElementById('chat');
+  const d=document.createElement('div');
+  d.className='msg '+cls;
+  d.innerHTML=html;
+  chat.appendChild(d);
+  chat.scrollTop=chat.scrollHeight;
+  return d;
+}
+/* الحفظ قبل الرد: نسجّل اختيار القصة أولًا ثم نعرضها */
+function openStory(id){
+  const st=STORIES.find(function(x){return x.id===id});
+  if(!st) return;
+  // 1) حفظ اختيار الطفل قبل عرض القصة
+  const s=load();
+  const isNew=!s.done[id];
+  s.done[id]=s.done[id]||{ts:Date.now()};
+  try{save(s);}catch(e){alert('تعذّر حفظ التقدّم — جرّب تاني');return;}
+  renderProgress();
+  // 2) عرض القصة في نفس الجلسة مع تأكيد الحفظ
+  renderChatMsg('<b>'+st.ic+' '+st.t+'</b><div class="saved">✓ تم حفظ اختيارك — تقدّمك محفوظ</div>','user');
+  let body='<div class="story-body">'+st.body.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div>';
+  body+='<div class="q"><h4>❓ سؤال بعد القصة:</h4><p style="font-size:17px">'+st.q+'</p>';
+  st.opts.forEach(function(o,i){body+='<button class="opt" data-i="'+i+'">'+o+'</button>';});
+  body+='<div class="feedback" id="fb-'+st.id+'"></div></div>';
+  body+='<p style="margin-top:10px;color:#ffd76a">💡 <b>الدرس:</b> '+st.lesson+'</p>';
+  const msgEl=renderChatMsg(body,'bot');
+  msgEl.querySelectorAll('.opt').forEach(function(btn){
+    btn.onclick=function(){
+      const chosen=+btn.dataset.i;
+      const ok=chosen===st.a;
+      msgEl.querySelectorAll('.opt').forEach(function(b){b.disabled=true;});
+      btn.classList.add(ok?'correct':'wrong');
+      if(!ok) msgEl.querySelector('.opt[data-i="'+st.a+'"]').classList.add('correct');
+      const fb=msgEl.querySelector('#fb-'+st.id);
+      fb.textContent=ok?'🎉 إجابة صحيحة! أحسنت يا بطل! ⭐':'😊 إجابة قريبة! الإجابة الصحيحة مظللة بالأخضر.';
+      // حفظ نتيجة السؤال قبل إظهار النتيجة النهائية
+      const s2=load();
+      if(ok && !s2.done[id].quizOk){ s2.done[id].quizOk=true; s2.quiz=(s2.quiz||0)+1; save(s2); renderProgress(); }
+      if(ok && isNew){ /* تقدّم محفوظ بالفعل */ }
+    };
+  });
+}
+document.getElementById('saveName').onclick=function(){
+  const n=document.getElementById('childName').value.trim();
+  if(!n){alert('اكتب اسم الطفل الأول');return;}
+  const s=load(); s.name=n; save(s);
+  document.getElementById('nameSaved').textContent='✓ تم حفظ الاسم: '+n+' — تقدّمه هيتحفظ باسمه';
+};
+document.getElementById('resetProg').onclick=function(){
+  if(confirm('تعيد التقدّم والأوسمة من الأول؟')){localStorage.removeItem(LS);renderProgress();document.getElementById('chat').innerHTML='';}
+};
+(function init(){
+  const s=load();
+  if(s.name){document.getElementById('childName').value=s.name;document.getElementById('nameSaved').textContent='✓ أهلًا '+s.name+'! تقدّمك محفوظ.';}
+  renderProgress();
+})();
+window.__seerahBot={STORIES,earnedBadges,load};
+</script>
+</body>
+</html>

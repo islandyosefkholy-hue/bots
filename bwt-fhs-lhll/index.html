@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوت فاحص الحلال</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0b1f14,#0d2b1a 45%,#123524);color:#f3efe4;min-height:100vh}
+.hero{text-align:center;padding:28px 16px 10px;position:relative;overflow:hidden}
+.moon{font-size:64px;animation:float 4s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 0 18px rgba(212,175,55,.7))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.hero h1{font-size:28px;color:#ffd76a;margin-top:6px}
+.hero p{color:#bcd8c2;font-size:15px;margin-top:6px}
+.badge{display:inline-block;margin-top:10px;background:#1d5c33;border:1px solid #d4af37;color:#ffd76a;padding:5px 14px;border-radius:20px;font-size:13px}
+.note{background:#2a1f08;border:1px solid #8a6d1f;color:#ffe9a8;border-radius:12px;padding:12px 14px;margin:14px auto;max-width:760px;font-size:13.5px;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:16px;margin-top:14px}
+label{display:block;margin-bottom:6px;color:#ffd76a;font-weight:bold}
+textarea{width:100%;min-height:90px;background:#0b1f14;color:#fff;border:1px solid #3a7d4f;border-radius:10px;padding:12px;font-size:16px;font-family:inherit;resize:vertical}
+textarea:focus{outline:2px solid #d4af37}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{cursor:pointer;border:none;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:bold;font-family:inherit}
+.btn-main{background:linear-gradient(135deg,#d4af37,#b8860b);color:#1a1200;flex:1}
+.btn-ghost{background:transparent;border:1px solid #d4af37;color:#ffd76a}
+.btn-small{padding:8px 14px;font-size:14px}
+input[type=file]{display:none}
+.photo-thumb{max-width:120px;border-radius:10px;margin-top:10px;border:2px solid #d4af37}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#123524;border:1px solid #3a7d4f;color:#cfe8d4;border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:#d4af37;color:#ffd76a}
+.chat{margin-top:16px}
+.msg{border-radius:14px;padding:14px;margin-bottom:12px;line-height:1.9;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.user{background:#1d5c33;border:1px solid #3a7d4f}
+.msg.bot{background:rgba(255,255,255,.07);border:1px solid rgba(212,175,55,.4)}
+.saved{font-size:12px;color:#8fd6a0;margin-top:6px}
+.saved.fail{color:#ff9d9d}
+.verdict{font-size:20px;font-weight:bold;padding:10px 14px;border-radius:10px;margin:8px 0;text-align:center}
+.v-halal{background:#14532d;color:#b7f5c8}
+.v-doubt{background:#5c3d00;color:#ffe1a1}
+.v-haram{background:#5c1212;color:#ffc4c4}
+.flag{border-right:4px solid #d4af37;background:rgba(212,175,55,.08);padding:10px 12px;border-radius:8px;margin:8px 0}
+.flag h4{color:#ffd76a;margin-bottom:4px}
+.alt{background:rgba(143,214,160,.08);border:1px dashed #3a7d4f;padding:10px 12px;border-radius:8px;margin:8px 0}
+.alt h4{color:#8fd6a0;margin-bottom:4px}
+.hist{font-size:13px;color:#bcd8c2}
+.hist button{background:none;color:#ffd76a;text-decoration:underline;padding:2px 4px;font-size:13px}
+.retry{background:#5c1212;color:#ffc4c4;border:1px solid #ff9d9d}
+footer{text-align:center;color:#7fae8a;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="moon">🌙</div>
+  <h1>بوت فاحص الحلال</h1>
+  <p>اكتب مكوّنات أي منتج أو صوّرها، وأنا أقولك حلال ولا فيه شك — وأقترح عليك بديل حلال</p>
+  <span class="badge">✓ فحص سريع من قائمة المكوّنات</span>
+</div>
+
+<div class="note">⚠️ <b>تنبيه صادق:</b> هذا الفحص يعتمد على قائمة المكوّنات اللي بتكتبها وعلى قاعدة بيانات معروفة للمكوّنات المشكوك فيها، وليس شهادة حلال رسمية من جهة اعتماد. المكوّنات اللي مصدرها غير واضح بعلّمها «مشكوك فيه» مع السبب، ولو شاكك اسأل الشركة المصنّعة أو دار الإفتاء.</div>
+
+<div class="wrap">
+  <div class="card">
+    <label for="ing">📋 اكتب مكوّنات المنتج (افصل بينها بفاصلة):</label>
+    <textarea id="ing" placeholder="مثال: سكر، جيلاتين، نكهة طبيعية، إي 120، زيت نباتي..."></textarea>
+    <div class="row">
+      <button class="btn-main" id="checkBtn">🔍 افحص المنتج</button>
+      <button class="btn-ghost" id="photoBtn">📷 أرفق صورة المكوّنات</button>
+      <input type="file" id="photoInput" accept="image/*">
+    </div>
+    <div id="photoBox"></div>
+    <div class="chips" id="samples">
+      <span class="chip">جرّب: جيلي فراولة</span>
+      <span class="chip">جرّب: شوكولاتة بالحليب</span>
+      <span class="chip">جرّب: مشروب غازي</span>
+      <span class="chip">جرّب: بسكوت بالكريمة</span>
+    </div>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="card hist">
+    <b>🕘 الفحوصات السابقة المحفوظة:</b>
+    <div id="history"></div>
+    <button class="btn-ghost btn-small" id="clearHist" style="margin-top:8px">مسح السجل</button>
+  </div>
+</div>
+<footer>بوت فاحص الحلال — فحص إرشادي من المكوّنات، وليس فتوى ولا شهادة اعتماد رسمية.</footer>
+
+<script>
+'use strict';
+/* قاعدة بيانات المكوّنات: haram = محرّم/مشتق من خنزير أو كحول، doubt = مشكوك فيه (مصدره قد يكون حيوانيًا) */
+const DB = [
+ {k:['خنزير','لحم خنزير','دهن خنزير','شحم خنزير','لارد','lard'],s:'haram',n:'مشتقات الخنزير',e:'لحم الخنزير ودهنه وشحمه محرّمة بإجماع العلماء، وأي منتج يحتويها لا يجوز أكله.',a:'ابحث عن منتج مكتوب عليه «حلال» أو يستخدم دهنًا نباتيًا (زيت نخيل/دوار الشمس).'},
+ {k:['جيلاتين','جيلاتين خنزير','gelatin','gelatine','e441'],s:'doubt',n:'الجيلاتين',e:'الجيلاتين يُصنع غالبًا من عظام وجلود الحيوانات؛ إن كان من خنزير فهو محرّم، وإن كان من بقرة مذبوحة حلالًا فهو حلال، والمصدر غالبًا غير مكتوب على العبوة.',a:'جيلاتين بقري حلال معتمد، أو بديل نباتي مثل الأجار أجار (Agar) أو البكتين.'},
+ {k:['كحول','إيثانول','ايثانول','ethanol','نبيذ','بيرة','خمر','alcohol'],s:'haram',n:'الكحول',e:'الكحول المسكر محرّم في الطعام والشراب. (الكحول المستخدم كمذيب بكميات ضئيلة في النكهات محل خلاف بين العلماء، والأحوط تجنّبه).',a:'منتجات بنكهات خالية من الكحول أو مكتوب عليها «بدون كحول».'},
+ {k:['e120','إي 120','قرمزي','كوشينيل','cochineal','carmine','كارمين'],s:'doubt',n:'اللون القرمزي E120',e:'يُستخرج من حشرة الكوشينيل؛ جمهور العلماء المعاصرين يرى تحريم أكل الحشرات، وبعض الهيئات تجيزه. محل خلاف — يُعلَّم مشكوكًا فيه.',a:'ألوان طبيعية بديلة مثل الشمندر (الباربا) أو الكركديه.'},
+ {k:['e471','إي 471','أحادي الجليسريد','ثنائي الجليسريد','مونو','mono- and diglycerides'],s:'doubt',n:'أحادي وثنائي الجليسريدات E471',e:'قد تُصنع من دهون حيوانية (منها الخنزير) أو نباتية، والمصدر غير موضّح غالبًا.',a:'منتجات مكتوب عليها «E471 نباتي» أو «حلال».'},
+ {k:['e472','إي 472'],s:'doubt',n:'إسترات الجليسريدات E472',e:'مثل E471: مصدرها قد يكون حيوانيًا أو نباتيًا.',a:'بديل نباتي معتمد أو منتج حلال موثّق.'},
+ {k:['e422','إي 422','جليسرين','جلسرين','glycerin','glycerol'],s:'doubt',n:'الجليسرين E422',e:'قد يكون من دهن حيواني أو نباتي أو صناعي؛ المصدر غير موضّح غالبًا.',a:'جليسرين نباتي معتمد.'},
+ {k:['e322','إي 322','ليسيثين','ليثيسين','lecithin'],s:'doubt',n:'الليسيثين E322',e:'غالبًا من الصويا (حلال) لكنه قد يكون من صفار البيض أو دهن حيواني.',a:'ليسيثين الصويا أو دوار الشمس.'},
+ {k:['e904','إي 904','شيلاك','shellac'],s:'doubt',n:'الشيلاك E904',e:'مادّة لامعة تُستخرج من حشرة اللك؛ حكم أكل الحشرات محل خلاف.',a:'طلاء نباتي بديل مثل شمع الكرنوبا.'},
+ {k:['e913','إي 913','لانولين','lanolin'],s:'doubt',n:'اللانولين E913',e:'من صوف الغنم؛ حلال عند كثير من العلماء لأنه ليس لحمًا، لكن بعضهم يتحفّظ.',a:'بدائل نباتية للملمّع.'},
+ {k:['e921','إي 921','سيستين','cysteine','l-cysteine'],s:'doubt',n:'السيستين E921',e:'قد يُستخرج من شعر الإنسان أو ريش البط أو يُصنّع صناعيًا؛ المصدر غير موضّح غالبًا.',a:'سيستين صناعي أو منتج حلال موثّق.'},
+ {k:['e542','إي 542','فوسفات عظام','bone phosphate'],s:'doubt',n:'فوسفات العظام E542',e:'يُصنع من عظام الحيوانات؛ مصدره غير موضّح.',a:'فوسفات نباتي/معدني بديل.'},
+ {k:['e631','إي 631','إينوزينات','inosinate','e635','غوانيلات','guanylate'],s:'doubt',n:'محسّنات النكهة E631 / E635',e:'قد تُستخرج من اللحم أو السمك أو تُصنّع من التخمير النباتي.',a:'منتجات بمحسّنات نكهة نباتية موثّقة.'},
+ {k:['منفحة','رينيت','rennet','إنزيم حيواني','أنزيم حيواني'],s:'doubt',n:'المنفحة (رينيت)',e:'إنزيم من معدة العجل لصنع الجبن؛ إن كان من حيوان غير مذبوح حلالًا فحكمه محل خلاف.',a:'جبن بمنفحة نباتية أو ميكروبية، أو جبن حلال معتمد.'},
+ {k:['نكهة طبيعية','نكهات طبيعية','natural flavor','natural flavour'],s:'doubt',n:'نكهة طبيعية (غير محددة)',e:'«طبيعية» لا تعني حلالًا بالضرورة؛ قد تُستخلص من مصادر حيوانية أو تحتوي كحولًا كمذيب.',a:'نكهات مكتوب مصدرها صراحة (نباتية) أو منتج حلال موثّق.'},
+ {k:['دهن حيواني','شحم حيواني','دهن بقري','شحم بقري','animal fat','tallow'],s:'doubt',n:'دهن حيواني غير محدد المصدر',e:'قد يكون من حيوان غير مذبوح حلالًا؛ المصدر غير موضّح.',a:'دهن نباتي أو منتج حلال موثّق.'},
+ {k:['كازين','casein','كازينات','مصل اللبن','whey'],s:'ok',n:'مشتقات الحليب (كازين/مصل اللبن)',e:'مشتقات الحليب حلال في الأصل، ما لم تُصنع بإنزيمات حيوانية غير حلال.',a:'لا بديل مطلوب — حلال في الأصل.'},
+ {k:['بيبسين','pepsin'],s:'doubt',n:'البيبسين',e:'إنزيم من معدة الخنزير أو العجل غالبًا؛ مصدره يحدد الحكم.',a:'بدائل إنزيمية نباتية أو ميكروبية.'},
+ {k:['e101','إي 101','ريبوفلافين','riboflavin'],s:'doubt',n:'الريبوفلافين E101',e:'قد يكون من مصادر حيوانية أو صناعية.',a:'ريبوفلافين صناعي موثّق.'}
+];
+const SAMPLES = {
+ 'جرّب: جيلي فراولة':'جيلاتين، سكر، نكهة فراولة طبيعية، إي 120، حمض الستريك',
+ 'جرّب: شوكولاتة بالحليب':'سكر، زبدة كاكاو، حليب مجفف، ليسيثين الصويا، نكهة فانيليا',
+ 'جرّب: مشروب غازي':'ماء غازي، سكر، نكهة طبيعية، لون كراميل، حمض الفوسفوريك',
+ 'جرّب: بسكوت بالكريمة':'دقيق قمح، سكر، زيت نباتي، إي 471، نكهة فانيليا، مسحوق كاكاو'
+};
+/* --- منطق الفحص (دوال نقية قابلة للاختبار) --- */
+function normalize(s){return (s||'').toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
+function classifyIngredients(text){
+  const norm = normalize(text);
+  const found = [];
+  DB.forEach(function(item){
+    for (const kw of item.k){
+      if (norm.includes(normalize(kw))) { found.push(item); break; }
+    }
+  });
+  let verdict = 'halal';
+  if (found.some(f=>f.s==='haram')) verdict='haram';
+  else if (found.some(f=>f.s==='doubt')) verdict='doubt';
+  return {verdict, found};
+}
+function verdictText(v){
+  if(v==='haram') return {cls:'v-haram',t:'⛔ مشكوك فيه بشدة — يحتوي مكوّنًا محرّمًا'};
+  if(v==='doubt') return {cls:'v-doubt',t:'⚠️ مشكوك فيه — يحتاج تأكّد قبل الأكل'};
+  return {cls:'v-halal',t:'✅ حلال على الأغلب — لا مكوّنات مشكوك فيها'};
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* --- التخزين: الحفظ قبل الرد --- */
+const LS_KEY='halal_bot_sessions_v1';
+function loadSessions(){try{return JSON.parse(localStorage.getItem(LS_KEY))||[]}catch(e){return[]}}
+function saveSessions(s){localStorage.setItem(LS_KEY,JSON.stringify(s))}
+function renderHistory(){
+  const box=document.getElementById('history');
+  const s=loadSessions();
+  if(!s.length){box.innerHTML='<div style="margin-top:6px">لسه مفيش فحوصات محفوظة.</div>';return;}
+  box.innerHTML=s.slice(-8).reverse().map(function(it,i){
+    const v=verdictText(it.verdict);
+    return '<div style="margin-top:6px">• '+esc(it.text.slice(0,60))+' — <b>'+v.t+'</b> <button data-i="'+(s.length-1-i)+'" class="reopen">عرض</button></div>';
+  }).join('');
+  box.querySelectorAll('.reopen').forEach(function(b){
+    b.onclick=function(){const it=loadSessions()[+b.dataset.i]; if(it) renderEntry(it);};
+  });
+}
+function renderEntry(entry){
+  const chat=document.getElementById('chat');
+  const div=document.createElement('div');
+  div.className='msg user';
+  div.innerHTML='<b>🧾 مكوّناتك:</b> '+esc(entry.text)+(entry.photo?'<br><img class="photo-thumb" src="'+entry.photo+'">':'')+'<div class="saved">✓ تم الحفظ '+new Date(entry.ts).toLocaleString('ar-EG')+'</div>';
+  chat.appendChild(div);
+  const r=document.createElement('div');
+  r.className='msg bot';
+  r.innerHTML=buildReplyHtml(entry);
+  chat.appendChild(r);
+  chat.scrollTop=chat.scrollHeight;
+}
+function buildReplyHtml(entry){
+  const res=classifyIngredients(entry.text);
+  const v=verdictText(res.verdict);
+  let h='<div class="verdict '+v.cls+'">'+v.t+'</div>';
+  if(!res.found.length){
+    h+='<p>مفيش أي مكوّن مشكوك فيه في القائمة اللي كتبتها. ده فحص إرشادي من المكوّنات المكتوبة بس — لو المنتج مستورد أو فيه مكوّنات مش مكتوبة، اسأل الشركة المصنّعة.</p>';
+  } else {
+    res.found.forEach(function(f){
+      h+='<div class="flag"><h4>'+(f.s==='haram'?'⛔ ':'⚠️ ')+esc(f.n)+'</h4><p>'+esc(f.e)+'</p></div>';
+      if(f.a) h+='<div class="alt"><h4>💡 البديل الحلال:</h4><p>'+esc(f.a)+'</p></div>';
+    });
+  }
+  h+='<p style="font-size:13px;color:#bcd8c2;margin-top:8px">📌 تذكير: الحكم النهائي للمكوّنات المشكوك فيها بيرجع لمصدر المكوّن الفعلي؛ اسأل الشركة أو دار الإفتاء عند الشك.</p>';
+  return h;
+}
+/* --- الإرسال: حفظ أولًا ثم الرد --- */
+function doCheck(){
+  const ta=document.getElementById('ing');
+  const text=ta.value.trim();
+  if(!text){alert('اكتب مكوّنات المنتج الأول يا باشا 😊');return;}
+  const photo=document.getElementById('photoBox').dataset.img||'';
+  // 1) الحفظ قبل الرد
+  const entry={text,photo,ts:Date.now(),verdict:classifyIngredients(text).verdict};
+  const sessions=loadSessions();
+  sessions.push(entry);
+  try{ saveSessions(sessions); }catch(e){ alert('تعذّر الحفظ في المتصفح — جرّب تاني'); return; }
+  // 2) عرض المدخل مع تأكيد الحفظ، ثم الرد في نفس الجلسة
+  renderEntry(entry);
+  renderHistory();
+  ta.value='';
+  document.getElementById('photoBox').innerHTML='';
+  delete document.getElementById('photoBox').dataset.img;
+}
+document.getElementById('checkBtn').onclick=doCheck;
+document.getElementById('ing').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))doCheck();});
+document.getElementById('photoBtn').onclick=function(){document.getElementById('photoInput').click();};
+document.getElementById('photoInput').addEventListener('change',function(e){
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=function(){
+    const box=document.getElementById('photoBox');
+    box.dataset.img=rd.result;
+    box.innerHTML='<img class="photo-thumb" src="'+rd.result+'"><div class="saved">📷 الصورة محفوظة مع الفحص — التحليل يتم من المكوّنات المكتوبة (لا يوجد قراءة نصوص من الصور حاليًا).</div>';
+  };
+  rd.readAsDataURL(f);
+});
+document.querySelectorAll('#samples .chip').forEach(function(c){
+  c.onclick=function(){document.getElementById('ing').value=SAMPLES[c.textContent]||'';};
+});
+document.getElementById('clearHist').onclick=function(){if(confirm('تمسح سجل الفحوصات؟')){localStorage.removeItem(LS_KEY);renderHistory();}};
+renderHistory();
+window.__halalBot={classifyIngredients,verdictText,normalize,DB};
+</script>
+</body>
+</html>
